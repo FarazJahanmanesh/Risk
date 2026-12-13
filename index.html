@@ -212,7 +212,7 @@ body.dealing .tok.dealt .troops,body.dealing .tok.dealt .badge{opacity:1;transfo
 #map{position:relative;z-index:1}
 #wx{z-index:2;container-type:size;overflow:hidden}
 body.nofx #wx{display:none}
-body.moving #wx *{animation-play-state:paused!important}   /* frozen while the map scrolls or zooms: much less to redraw */
+#wx>.off,#wx>.off *{animation-play-state:paused!important;visibility:hidden}   /* weather scrolled out of view rests */
 .zoomCtl #fxBtn{font-size:17px}
 .zoomCtl #fxBtn.off{opacity:.45;text-decoration:line-through}
 #wx>div{position:absolute;transform:translate(-50%,-50%) scale(var(--s,1))}
@@ -317,6 +317,9 @@ input[type=range]{accent-color:var(--color);width:100%}
 dialog{color:inherit;width:min(520px,94vw);padding:24px;overflow:auto;line-height:1.95}
 dialog::backdrop{background:#020a11c9;backdrop-filter:blur(5px)}
 .mapPick{display:flex;gap:8px}
+#turnClock{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;background:#0b1d29e8;border:1px solid #375062;border-radius:999px;padding:3px 14px;font-weight:800;font-size:15px;color:#eaf1f3;pointer-events:none;box-shadow:0 4px 14px #0007;font-variant-numeric:tabular-nums}
+#turnClock.low{border-color:#ff9078;color:#ffb4a4;animation:pulse 1s infinite}
+@media (max-width:650px), (max-height:520px) and (max-width:1100px){#turnClock{top:calc(var(--topH, 52px) + 6px);font-size:14px}}
 .mapPick button{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;padding:8px;border-radius:11px;border:1px solid #375062;background:#122536;color:#eaf1f3;font-weight:700}
 .mapPick button i{font-style:normal;font-size:22px}
 .mapPick button small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
@@ -508,6 +511,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
       <form class="chForm" onsubmit="event.preventDefault();sendChat()"><input id="chatIn" maxlength="200" autocomplete="off" placeholder="پیام…" dir="auto"><button class="btn primary btn-sm">ارسال</button></form>
     </div>
     <div class="sea" id="sea"><canvas id="terrain" aria-hidden="true"></canvas><svg id="map" aria-label="نقشهٔ جهان"></svg><div id="wx" aria-hidden="true"></div></div>
+    <div id="turnClock" role="timer" hidden></div>
     <div class="zoomCtl" aria-label="بزرگ‌نمایی نقشه">
       <button id="zIn" onclick="zoomBy(1.4)" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">+</button>
       <button id="zOut" onclick="zoomBy(1/1.4)" title="کوچک‌نمایی" aria-label="کوچک‌نمایی" disabled>−</button>
@@ -651,7 +655,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
 <div id="toast" role="status"></div>
 
 <!-- turn hand-off (hot seat) -->
-<dialog id="handoff"><h2 id="passTitle"></h2><p id="passText"></p><button class="btn primary w-100" onclick="handoff.close()">شروع نوبت</button></dialog>
+<dialog id="handoff" onclose="if (S && !S.over) S.deadline = Date.now() + TURN_MS"><h2 id="passTitle"></h2><p id="passText"></p><button class="btn primary w-100" onclick="handoff.close()">شروع نوبت</button></dialog>
 
 <!-- move armies after conquest -->
 <dialog id="moveDlg">
@@ -685,6 +689,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <h3>چیدمان اولیه</h3>
   <p>در آغاز، کل نقشه نشان داده می‌شود، سپس سرزمین‌ها بُر می‌خورند و به‌طور تصادفی میان بازیکنان پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، هر بازیکن و ارتش بی‌طرف حدود یک‌سوم نقشه را می‌گیرند و هر سرزمین بی‌طرف ۲ سرباز دارد. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند: هر دو بازیکن تعداد برابری دژ می‌گیرند (این سربازها جدا از سربازهای اولیه است) و حدود یک‌سوم سرزمین‌های بی‌طرف هم ۳ سرباز دارند. روی هر سرزمین شما ۱ سرباز قرار می‌گیرد؛ سپس بازیکنان به نوبت باقی سربازهای اولیه را سه‌تا‌سه‌تا می‌چینند. بازیکن ۱ نوبت اول را بازی می‌کند.</p>
   <h3>۱. تقویت</h3>
+  <p>⏱ هر نوبت (و هر دست از چیدن اولیه) <b>۲ دقیقه</b> وقت دارد. اگر وقت تمام شود نوبت خودبه‌خود تمام می‌شود و سربازهای مانده به‌طور تصادفی چیده می‌شوند. بازیکنی که <b>دو نوبت پشت سر هم هیچ کاری نکند، می‌بازد</b>. «چیدن تصادفی» فقط سربازهای خود شما را می‌چیند.</p>
   <p>تعداد سرزمین‌های شما تقسیم بر ۳ (رو به پایین، دست‌کم ۳) به‌علاوهٔ پاداش هر قاره‌ای که کامل در اختیار دارید:</p>
   <div id="regionRules" class="mb-2"></div>
   <p>یکی از سربازهای خود را انتخاب کنید، تعداد را تعیین کنید و «استقرار نیرو» را بزنید. پیش از حمله باید همهٔ نیروها مستقر شوند.</p>
@@ -1019,6 +1024,43 @@ function newGame(names, useNeutral, startArmies, mode = 'local', level = 1, spee
   render();
 }
 
+/* ===================== TURN CLOCK =====================
+   Every turn (and every hand of the opening placement) has two minutes. When time runs out the device of the player
+   on turn finishes it for them. A player who lets two turns in a row run out without doing anything loses. */
+const TURN_MS = 120000;
+function clockLeft() { return S && S.deadline ? Math.max(0, S.deadline - Date.now()) : TURN_MS; }
+function clockRuns() { return !!S && !S.over && !isBot(S.cur) && !dealing && !(handoff.open && (S.mode || 'local') === 'local'); }
+function timeoutTurn() {
+  const p = S.cur;
+  if (S.phase === 'setup') return autoSetup(true);
+  const idle = S.idle = S.idle || [0, 0];
+  idle[p] = S.acted ? 0 : idle[p] + 1;
+  if (idle[p] >= 2) {
+    S.cur = 1 - p;   // the winner's name goes on the last line
+    return gameOver(1 - p, p, `⏱ ${pspan(p)} دو نوبت پشت سر هم کاری نکرد و بازی را باخت. ${pspan(1 - p)} برنده شد!`);
+  }
+  if (S.phase === 'reinforce') {   // what must happen anyway: trade a full hand, place the soldiers at random
+    if (mustTrade()) { const set = findSet(S.players[p].cards); if (set) { pickedCards = new Set(set); tradeSelected(true); } }
+    const mine = territoriesOf(p);
+    while (S.reinf > 0) { S.armies[mine[Math.floor(Math.random() * mine.length)]]++; S.reinf--; }
+  }
+  log(`⏱ زمان نوبت تمام شد${S.acted ? '' : ` (نوبت بی‌کار ${fa(idle[p])} از ۲)`}.`);
+  S.sel = S.tgt = null;
+  endTurn(true);
+}
+function tickClock() {
+  const el = $('turnClock');
+  if (!clockRuns()) { el.hidden = true; return; }
+  if (S.mode !== 'online' && (handoff.open || setupDlg.open)) S.deadline = Math.max(S.deadline || 0, Date.now() + 1000);   // on one device the clock waits while a window covers the board
+  const ms = clockLeft(), s = Math.ceil(ms / 1000);
+  el.hidden = false;
+  el.textContent = `⏱ ${fa(Math.floor(s / 60))}:${fa(String(s % 60).padStart(2, '0'))}`;
+  el.classList.toggle('low', s <= 20);
+  el.title = S.mode === 'online' && S.cur !== NET.me ? 'زمان باقی‌ماندهٔ نوبت حریف' : 'زمان باقی‌ماندهٔ نوبت شما';
+  if (ms <= 0 && !S.busy && !locked()) timeoutTurn();   // only the device that plays this turn ends it
+}
+setInterval(() => { if (S) tickClock(); else $('turnClock').hidden = true; }, 500);
+
 /* ===================== HELPERS ===================== */
 function territoriesOf(p) { return IDS.filter(id => S.owner[id]===p); }
 function armiesOf(p) { return territoriesOf(p).reduce((s,id)=>s+S.armies[id],0); }
@@ -1052,6 +1094,7 @@ function log(html) { S.log.unshift([S.cur, S.turn, html]); if (S.log.length > 40
 /* ===================== TURN FLOW ===================== */
 function beginTurn(p) {
   S.cur = p; S.turn++; S.phase = 'reinforce'; S.sold = []; S.moves = 0;
+  S.deadline = Date.now() + TURN_MS; S.acted = false;
   S.reinf = income(p); S.sel = S.tgt = null; S.conquered = false; S.lastDice = null;
   pickedCards.clear();
   const regs = regionsOwned(p).map(r=>REGIONS[r].name);
@@ -1070,8 +1113,9 @@ function toAttack() {
   S.phase = 'attack'; S.sel = S.tgt = null; render();
 }
 function toFortify() { if (S.busy) return; S.phase = 'fortify'; S.sel = S.tgt = null; render(); }
-function endTurn() {
+function endTurn(timedOut) {
   if (S.busy) return;
+  if (!timedOut) (S.idle = S.idle || [0, 0])[S.cur] = 0;   // ending the turn yourself counts as playing
   let won = null;
   if (S.conquered) {
     if (!S.deck.length && S.discard.length) { S.deck = shuffle(S.discard); S.discard = []; }
@@ -1083,6 +1127,7 @@ function endTurn() {
 }
 function act() {
   if (!S || S.busy || locked()) return;
+  if (S.phase !== 'over') S.acted = true;
   switch (S.phase) {
     case 'setup': return autoSetup();
     case 'reinforce': {
@@ -1109,6 +1154,7 @@ function act() {
 }
 function advance() {
   if (!S || S.busy || locked()) return;
+  S.acted = true;
   if (S.phase === 'reinforce') toAttack();
   else if (S.phase === 'attack') toFortify();
   else if (S.phase === 'fortify') endTurn();
@@ -1140,12 +1186,13 @@ function onTerritory(id) {
 }
 function setupPlace(id) {   // one army of the opening placement, three per hand
     if (S.owner[id] !== S.cur || S.pool[S.cur] <= 0) return;
+    S.acted = true;
     S.armies[id]++; S.pool[S.cur]--; S.setupLeft--;
     if (S.setupLeft <= 0 || S.pool[S.cur] <= 0) {
       if (S.pool[0] === 0 && S.pool[1] === 0) { log('چیدمان تمام شد. جنگ آغاز شد!'); beginTurn(0); return; }
       const other = 1 - S.cur;
       if (S.pool[other] > 0) S.cur = other;
-      S.setupLeft = Math.min(3, S.pool[S.cur]);
+      S.setupLeft = Math.min(3, S.pool[S.cur]); S.deadline = Date.now() + TURN_MS;
     }
     return render();
 }
@@ -1174,6 +1221,7 @@ function noteBattle(from, to, al, dl, rounds, won) {
 }
 function blitz() {
   if (!S || !S.sel || !S.tgt || S.busy || locked()) return;
+  S.acted = true;
   const from = S.sel, to = S.tgt;
   let r, rounds = 0, AL = 0, DL = 0;
   do { r = attackOnce(3); rounds++; AL += r.al; DL += r.dl; } while (!r.won && S.armies[from] > 1);
@@ -1208,9 +1256,9 @@ function conquer(from, to, diceUsed) {
 }
 $('moveRange').oninput = e => $('moveVal').textContent = fa(e.target.value);
 $('moveDlg').oncancel = e => e.preventDefault();
-function gameOver(winner, loser) {
+function gameOver(winner, loser, why) {
   S.over = true; S.phase = 'over'; S.winner = winner; S.sel = S.tgt = null;
-  log(`🏆 ${pspan(loser)} را نابود کرد و برندهٔ جنگ شد!`);
+  log(why || `🏆 ${pspan(loser)} را نابود کرد و برندهٔ جنگ شد!`);
   render();
   if (ANIM) showWin();
 }
@@ -1271,7 +1319,7 @@ function tradeSelected(byBot) {
   const hand = S.players[S.cur].cards;
   const idx = [...pickedCards].sort((a,b)=>b-a), cards = idx.map(i=>hand[i]);
   if (S.phase !== 'reinforce' || !isValidSet(cards)) return;
-  const val = tradeValue(); S.trades++; S.reinf += val; qty = S.reinf;
+  const val = tradeValue(); S.trades++; S.reinf += val; qty = S.reinf; if (!byBot) S.acted = true;
   let msg = `یک دست کارت را با ${fa(val)} سرباز معاوضه کرد.`;
   const owned = cards.find(c => c.terr && S.owner[c.terr] === S.cur);
   if (owned) { S.armies[owned.terr] += 2; msg += ` ${fa(2)} سرباز اضافه در ${tname(owned.terr)}.`; }
@@ -1290,6 +1338,7 @@ function singleCard() {   // the one picked card, if it can be used right now
 function useCard() {
   const u = singleCard(); if (!u) return;
   const { i, c } = u, n = CARD_POWER[c.type];
+  S.acted = true;
   S.armies[c.terr] += n;
   S.discard.push(S.players[S.cur].cards.splice(i, 1)[0]);
   pickedCards.clear();
@@ -1404,7 +1453,7 @@ function introSlides() {
     { t: `نقشه و ${RW}‌ها`, a: `<div class="ichips">${regions}</div>`,
       b: `${MAPDEF.blurb || 'جهان ۶۰ سرزمین در ۷ قاره دارد.'} در بازی بعدی می‌توانید نقشهٔ <b>جهان</b> یا <b>ایران</b> را انتخاب کنید. فقط به <b>همسایه</b> می‌توانید حمله کنید: سرزمینی که با شما مرز دارد یا با <b>خط‌چین دریایی</b> وصل است.<br>اگر <b>همهٔ</b> سرزمین‌های یک قاره مال شما باشد، هر نوبت سرباز پاداش می‌گیرید (عددهای بالا).` },
     { t: 'آغاز بازی', a: `<div class="irow"><span class="ibig">🔀</span>${figSvg('infantry', 0)}<span class="ibadge" style="background:${COLORS[0]}">${fa(3)}</span></div>`,
-      b: `اول کل نقشه نشان داده می‌شود، بعد سرزمین‌ها <b>بُر می‌خورند</b> و پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، یک‌سوم نقشه بی‌طرف است. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند.<br>سپس هر بازیکن سربازهای اولیه را <b>سه‌تا‌سه‌تا</b> روی سرزمین‌های خودش می‌چیند (یا «چیدن تصادفی» را می‌زند).` },
+      b: `اول کل نقشه نشان داده می‌شود، بعد سرزمین‌ها <b>بُر می‌خورند</b> و پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، یک‌سوم نقشه بی‌طرف است. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند.<br>سپس هر بازیکن سربازهای اولیه را <b>سه‌تا‌سه‌تا</b> روی سرزمین‌های خودش می‌چیند (یا «چیدن تصادفی» را می‌زند، که فقط سربازهای خودش را می‌چیند). هر نوبت <b>۲ دقیقه</b> وقت دارد و کسی که دو نوبت پشت سر هم کاری نکند می‌بازد.` },
     { t: 'مرحلهٔ ۱: تقویت', a: `<div class="irow">${figSvg('infantry', 0)}<span class="iplus">+${fa(5)}</span>${figSvg('infantry', 0)}${figSvg('infantry', 0)}</div>`,
       b: `اول هر نوبت سرباز تازه می‌گیرید: <b>تعداد سرزمین‌ها ÷ ۳</b> (دست‌کم ۳) به‌اضافهٔ پاداش قاره‌ها.<br>روی یکی از سرزمین‌های خودتان بزنید، تعداد را انتخاب کنید و <b>«استقرار نیرو»</b> را بزنید. کارت‌ها و فروش سرزمین هم در همین مرحله است.` },
     { t: 'مرحلهٔ ۲: حمله', a: `<div class="idice"><div>${die(6, 'a')}${die(4, 'a')}${die(2, 'a')}<small>مهاجم</small></div><b class="ivs">در برابر</b><div>${die(5, 'd')}${die(4, 'd')}<small>مدافع</small></div></div>`,
@@ -1984,6 +2033,7 @@ function applyRemote(raw) {
     playBattle(b.from, b.to, b.al, b.dl, b.rounds, () => { NET.applying = true; render(); NET.applying = false; }, b.won);
   if (S.over && !(prev && prev.over)) showWin();
   else if (S.cur === NET.me && S.phase === 'reinforce' && (!prev || prev.cur !== S.cur || prev.phase !== 'reinforce')) {
+    S.deadline = Date.now() + TURN_MS;   // my two minutes, by my own clock
     $('passTitle').textContent = 'نوبت شماست!';
     $('passText').innerHTML = `${fa(S.reinf)} سرباز آمادهٔ استقرار دارید.` + (S.players[NET.me].cards.length >= 5 ? ' باید یک دست کارت معاوضه کنید.' : '');
     if (!handoff.open) handoff.showModal();
@@ -2258,7 +2308,7 @@ function renderCommand() {
   } else if (f === 'setup') {
     details = `<div class="d-flex align-items-center gap-2"><b class="big">${fa(S.setupLeft)}</b> سرباز در این دست</div><small>در مجموع ${fa(S.pool[p])} سرباز باقی مانده</small>`;
     hint = 'روی یکی از سربازهای خودتان بزنید تا یک نیرو اضافه شود.';
-    action = '🎲 چیدن تصادفی بقیهٔ سربازها';
+    action = '🎲 چیدن تصادفی بقیهٔ سربازهای من';
   } else if (f === 'reinforce') {
     details = `<div class="d-flex align-items-center gap-2"><b class="big">${fa(S.reinf)}</b> سرباز آمادهٔ استقرار</div>` +
       (S.sel ? `<div class="mt-2">${tname(S.sel)} · ${fa(S.armies[S.sel])} سرباز</div>` : '');
@@ -2534,14 +2584,15 @@ function render() {
 }
 
 /* ===================== SETUP ===================== */
-function autoSetup() {
+function autoSetup(timedOut) {   // places the rest of THIS player's opening soldiers at random; the other player keeps choosing
   if (S.phase !== 'setup') return;
-  [0,1].forEach(p => {
-    const mine = territoriesOf(p);
-    while (S.pool[p] > 0) { S.armies[mine[Math.floor(Math.random()*mine.length)]]++; S.pool[p]--; }
-  });
-  log('بقیهٔ سربازهای اولیه به‌طور تصادفی چیده شدند.');
-  beginTurn(0);
+  const p = S.cur, mine = territoriesOf(p);
+  if (!timedOut) S.acted = true;
+  while (S.pool[p] > 0) { S.armies[mine[Math.floor(Math.random()*mine.length)]]++; S.pool[p]--; }
+  log(timedOut ? 'وقتش تمام شد؛ بقیهٔ سربازهای اولیه‌اش به‌طور تصادفی چیده شد.' : 'بقیهٔ سربازهای اولیه‌اش را به‌طور تصادفی چید.');
+  if (S.pool[1 - p] === 0) { log('چیدمان تمام شد. جنگ آغاز شد!'); beginTurn(0); return; }
+  S.cur = 1 - p; S.setupLeft = Math.min(3, S.pool[S.cur]); S.deadline = Date.now() + TURN_MS;
+  render();
 }
 function pickMap(id) {
   if (id === MAP_ID || !MAP_IDS.includes(id)) return;
@@ -2630,11 +2681,7 @@ function setZoom(z, cx, cy) {
 }
 /* While fingers or the wheel are still moving, the finished picture is only stretched (cheap for the graphics card);
    the map is redrawn sharp once, when the gesture ends. */
-let gest = null, moveT = 0;
-function mapMoving() {   // pause the weather while the map moves; it resumes a moment after it stops
-  if (!moveT) document.body.classList.add('moving');
-  clearTimeout(moveT); moveT = setTimeout(() => { moveT = 0; document.body.classList.remove('moving'); }, 220);
-}
+let gest = null;
 const ZLAYERS = ['map', 'terrain', 'wx'];
 function previewZoom(z, cx, cy, delay) {
   if (!gest) {
@@ -2643,7 +2690,6 @@ function previewZoom(z, cx, cy, delay) {
     gest = { ox: cx - r.left, oy: cy - r.top, cx, cy, z: ZOOM, timer: 0 };
   }
   gest.z = Math.min(ZMAX, Math.max(zoomMin(), z));
-  mapMoving();
   const t = `scale(${(gest.z / ZOOM).toFixed(4)})`, o = `${gest.ox}px ${gest.oy}px`;
   ZLAYERS.forEach(id => { const s = $(id).style; s.willChange = 'transform'; s.transformOrigin = o; s.transform = t; });
   clearTimeout(gest.timer);
@@ -2683,7 +2729,6 @@ function focusOn(ids) {   // scroll so these territories are in view (only moves
     // a mouse notch = 1.4× (like the + button); a touchpad pinch sends small steps and zooms smoothly
     previewZoom((gest ? gest.z : ZOOM) * Math.exp(-(Math.abs(e.deltaY) >= 50 ? Math.sign(e.deltaY) * .34 : e.deltaY * .01)), e.clientX, e.clientY, 180);
   }, { passive:false });
-  sea.addEventListener('scroll', mapMoving, { passive:true });
   // mouse drag pans the map; a drag is not a click on a territory
   let drag = null, noClick = false;
   sea.addEventListener('pointerdown', e => {
@@ -3009,6 +3054,10 @@ function buildWeather() {
       `<i style="top:${n * 26}%;left:${rnd(0, 30)}%;animation-delay:-${rnd(0, 3)}s"></i>`).join('')}</div>`;
   });
   $('wx').innerHTML = h;
+  if (window.IntersectionObserver) {   // only the weather on screen is animated
+    const io = buildWeather.io || (buildWeather.io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { root: $('sea'), rootMargin: '120px' }));
+    io.disconnect(); [...$('wx').children].forEach(c => io.observe(c));
+  }
 }
 function toggleFx(force) {
   const off = force ?? !document.body.classList.contains('nofx');
@@ -3031,7 +3080,7 @@ try { if (localStorage.getItem('jahangosha.fx') === 'off' || matchMedia('(prefer
 try {
   const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
   if (saved && saved.owner && IDS.every(id => id in saved.owner)) {
-    S = saved; S.busy = false;
+    S = saved; S.busy = false; S.deadline = Date.now() + TURN_MS;
     IDS.forEach(id => { if (S.armies[id] < 1) S.armies[id] = 1; });
   }
 } catch {}
