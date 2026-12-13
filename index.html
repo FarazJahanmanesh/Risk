@@ -212,6 +212,7 @@ body.dealing .tok.dealt .troops,body.dealing .tok.dealt .badge{opacity:1;transfo
 #map{position:relative;z-index:1}
 #wx{z-index:2;container-type:size;overflow:hidden}
 body.nofx #wx{display:none}
+body.moving #wx *{animation-play-state:paused!important}   /* frozen while the map scrolls or zooms: much less to redraw */
 .zoomCtl #fxBtn{font-size:17px}
 .zoomCtl #fxBtn.off{opacity:.45;text-decoration:line-through}
 #wx>div{position:absolute;transform:translate(-50%,-50%) scale(var(--s,1))}
@@ -315,6 +316,56 @@ input[type=range]{accent-color:var(--color);width:100%}
 /* dialogs */
 dialog{color:inherit;width:min(520px,94vw);padding:24px;overflow:auto;line-height:1.95}
 dialog::backdrop{background:#020a11c9;backdrop-filter:blur(5px)}
+.mapPick{display:flex;gap:8px}
+.mapPick button{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;padding:8px;border-radius:11px;border:1px solid #375062;background:#122536;color:#eaf1f3;font-weight:700}
+.mapPick button i{font-style:normal;font-size:22px}
+.mapPick button small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.mapPick button.on{border-color:var(--color);box-shadow:inset 0 0 0 1px var(--color);background:#173a45}
+#map .foreign{fill:#06121b;fill-opacity:.42;stroke:none;pointer-events:none}
+#map .country{fill:#d7c7a4;opacity:.7;font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none;letter-spacing:.5px;paint-order:stroke;stroke:#0b1a24;stroke-width:3px}
+.introDlg{width:min(620px,96vw);padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px;max-height:min(720px,94dvh);overflow:hidden;touch-action:pan-y}
+.introDlg:not([open]){display:none}
+.inTop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+#inSlides{position:relative;flex:1;min-height:0;display:grid}
+.islide{grid-area:1/1;display:none;flex-direction:column;align-items:center;text-align:center;overflow:auto;min-height:0}
+.islide.on{display:flex;animation:slideIn .38s cubic-bezier(.2,.9,.3,1)}
+.islide.on[data-dir=back]{animation-name:slideBack}
+@keyframes slideIn{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes slideBack{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+.islide h2{font-size:21px;margin:8px 0 4px;color:var(--gold)}
+.islide p{font-size:14.5px;line-height:2;margin:0;text-align:justify;text-align-last:center}
+.iart{min-height:150px;width:100%;display:flex;align-items:center;justify-content:center;border-radius:14px;padding:10px;
+  background:radial-gradient(ellipse at 50% 60%,#1d4a5f,#0f2a39 70%);border:1px solid var(--line)}
+.ifig{height:92px;width:auto;overflow:visible;filter:drop-shadow(0 6px 6px #0007)}
+.ifig.small{height:72px}.ifig.wide{height:84px}
+.iglobe{display:flex;align-items:flex-end;gap:6px;padding:8px 26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3b7d8f,#173847 70%);box-shadow:0 0 30px #64e5cd33}
+.irow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.ibig{font-size:44px;line-height:1}
+.irow.ibig{font-size:40px;gap:18px}
+.ibadge{color:#0b1c26;font-weight:800;border-radius:8px;padding:2px 10px;font-size:20px;border:2px solid #081e2b}
+.iplus{font-size:30px;font-weight:800;color:var(--gold)}
+.iarrow{font-size:36px;color:var(--gold);font-weight:800}
+.ichips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ichip{background:#0e202e;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.ichip i{width:10px;height:10px;border-radius:3px;display:inline-block}.ichip b{color:var(--gold)}
+.idice{display:flex;align-items:center;gap:14px}
+.idice>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.idice small{color:var(--muted)}
+.ivs{color:var(--gold)}
+.idie{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:0 4px 0 #0006,inset 0 -3px 0 #0003}
+.idie.a{background:#ff9078;color:#3b0f08}.idie.d{background:#64e5cd;color:#06302a}
+.icards{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.icards .gcard{cursor:default}
+.iarmy{display:flex;gap:18px;align-items:flex-end;justify-content:center}
+.iarmy>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.iarmy small{background:#0e202e;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px}
+.inDots{display:flex;gap:6px;justify-content:center}
+.inDots button{width:9px;height:9px;border-radius:50%;border:0;background:#375062;padding:0}
+.inDots button.on{background:var(--color);width:22px;border-radius:5px}
+.inNav{display:flex;gap:10px}.inNav .btn{flex:1}
+.inNav #inPrev:disabled{opacity:.35}
+@media (max-width:650px){.introDlg{padding:12px 14px 14px}.iart{min-height:120px}.ifig{height:76px}.islide p{font-size:13.5px;line-height:1.9}}
+@media (prefers-reduced-motion:reduce){.islide.on{animation:none}}
 dialog p,dialog li{color:#c7d7df}
 dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
 .form-control{background:#091a26;border-color:var(--line);color:#fff}
@@ -542,8 +593,15 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
 </dialog>
 
 <!-- new game -->
+<dialog id="intro" class="introDlg" aria-label="آموزش بازی">
+  <div class="inTop"><span id="inStep" class="muted"></span><b class="gold">آموزش جهان‌گشا</b><button class="btn btn-sm" onclick="closeIntro()">رد کردن ✕</button></div>
+  <div id="inSlides"></div>
+  <div class="inDots" id="inDots"></div>
+  <div class="inNav"><button class="btn" id="inPrev" onclick="introGo(introI - 1)">→ قبلی</button><button class="btn primary" id="inNext" onclick="introGo(introI + 1)">بعدی ←</button></div>
+</dialog>
 <dialog id="setupDlg" data-mode="local" data-role="host">
-  <h2>بازی جدید</h2>
+  <div class="d-flex align-items-center justify-content-between gap-2"><h2 class="m-0">بازی جدید</h2><button class="btn btn-sm" onclick="showIntro()">📖 آموزش بازی</button></div>
+  <div class="mapPick mt-2" id="mapSeg" role="group" aria-label="نقشه"></div>
   <div class="seg mt-2 mb-3" id="modeSeg">
     <button class="btn on" data-m="local" onclick="setMode('local')">👥 دو نفره</button>
     <button class="btn" data-m="bot" onclick="setMode('bot')">🤖 با ربات</button>
@@ -620,7 +678,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
 
 <!-- rules -->
 <dialog id="rules">
-  <h2>راهنمای بازی</h2>
+  <div class="d-flex align-items-center justify-content-between gap-2"><h2 class="m-0">راهنمای بازی</h2><button class="btn btn-sm" onclick="rules.close();showIntro()">📖 آموزش تصویری</button></div>
   <p>هدف، گرفتن <b class="gold">همهٔ سرزمین‌های حریف</b> است. لازم نیست سرزمین‌های بی‌طرف را فتح کنید.</p>
   <h3>حالت‌های بازی</h3>
   <p><b>👥 دو نفره:</b> دو نفر به نوبت با همین دستگاه بازی می‌کنند.<br><b>🤖 با ربات:</b> شما بازیکن ۱ هستید و ربات بازیکن ۲؛ ربات «آسان» بی‌برنامه حمله می‌کند، «معمولی» روی یک قاره تمرکز می‌کند و «سخت» از قاره‌هایش دفاع می‌کند و پاداش قارهٔ شما را می‌شکند.<br><b>🌐 آنلاین:</b> یک نفر «ساختن اتاق» را می‌زند و کد پنج‌حرفی را برای دیگری می‌فرستد؛ او کد را وارد می‌کند و «پیوستن» را می‌زند. میزبان بازیکن ۱ است و تنظیمات بازی را انتخاب می‌کند. هر دو دستگاه باید به اینترنت وصل باشند (هر شبکه‌ای: وای‌فای یا اینترنت گوشی). ارتباط رمزنگاری می‌شود و اگر لحظه‌ای قطع شود، خودبه‌خود دوباره برقرار می‌شود. بازی آنلاین ذخیره نمی‌شود و اگر یکی از دو نفر بازی را ترک کند (صفحه را ببندد، بازی تازه‌ای شروع کند یا بیش از یک دقیقه قطع باشد)، بازی برای دیگری هم تمام می‌شود. در بازی آنلاین با دکمهٔ 💬 کنار نقشه می‌توانید با حریف گفتگو کنید.</p>
@@ -645,19 +703,108 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <h3>۳. جابه‌جایی</h3>
   <p>در این مرحله هر چند بار که بخواهید می‌توانید بین دو سرزمین خود که از راه سرزمین‌های خودتان به هم وصل‌اند سرباز جابه‌جا کنید (دست‌کم ۱ سرباز در مبدأ بماند). هر بار مبدأ، مقصد و تعداد را انتخاب کنید و «جابه‌جایی» را بزنید؛ وقتی کارتان تمام شد «پایان نوبت» را بزنید.</p>
   <h3>نمایش سربازها</h3>
-  <p>هر بازیکن سرباز ویژهٔ خودش را دارد: بازیکن ۱ تفنگدار کلاه‌خوددار و بازیکن ۲ نگهبان نیزه‌دار با سپر؛ ارتش بی‌طرف کماندار شنل‌پوش خاکستری است. این تفاوت فقط ظاهری است و قدرت همه یکسان است. کوه‌ها، جنگل‌ها، بیابان‌ها، برف، باران و باد روی نقشه فقط برای زیبایی‌اند و اثری در بازی ندارند. عدد کنار سرباز تعداد نیروهاست. از ۵ نیرو به بالا دو سرباز و از ۱۰ به بالا سه سرباز با پرچم نمایش داده می‌شود. برای بزرگ‌نمایی و کوچک‌نمایی از دکمه‌های + و − گوشهٔ نقشه، Ctrl + چرخ موس (یا باز و بسته کردن دو انگشت روی تاچ‌پد و گوشی) استفاده کنید؛ چرخ موس به‌تنهایی صفحه را پایین و بالا می‌برد؛ ⤢ کل نقشه را نشان می‌دهد و ☁ جلوه‌های آب‌وهوا را برای دستگاه‌های ضعیف‌تر خاموش و روشن می‌کند. نقشه را با کشیدن موس یا انگشت جابه‌جا کنید. اروپا و خاورمیانه بزرگ‌تر کشیده شده‌اند تا سرزمین‌های کوچکشان راحت‌تر دیده شوند.</p>
+  <p>هر بازیکن سرباز ویژهٔ خودش را دارد: بازیکن ۱ تفنگدار کلاه‌خوددار و بازیکن ۲ نگهبان نیزه‌دار با سپر؛ ارتش بی‌طرف کماندار شنل‌پوش خاکستری است. این تفاوت فقط ظاهری است و قدرت همه یکسان است. شکل نیرو با تعداد سربازها عوض می‌شود: ۱ تا ۷ سرباز پیاده، <b>۸ تا ۱۰ سرباز یک سوار</b> و <b>بیش از ۱۰ سرباز یک توپ</b> با پرچم رنگ صاحبش؛ عدد دقیق همیشه روی نشان کنار آن هست. کوه‌ها، جنگل‌ها، بیابان‌ها، برف، باران و باد روی نقشه فقط برای زیبایی‌اند و اثری در بازی ندارند. عدد کنار سرباز تعداد نیروهاست. از ۵ نیرو به بالا دو سرباز و از ۱۰ به بالا سه سرباز با پرچم نمایش داده می‌شود. برای بزرگ‌نمایی و کوچک‌نمایی از دکمه‌های + و − گوشهٔ نقشه، Ctrl + چرخ موس (یا باز و بسته کردن دو انگشت روی تاچ‌پد و گوشی) استفاده کنید؛ چرخ موس به‌تنهایی صفحه را پایین و بالا می‌برد؛ ⤢ کل نقشه را نشان می‌دهد و ☁ جلوه‌های آب‌وهوا را برای دستگاه‌های ضعیف‌تر خاموش و روشن می‌کند. نقشه را با کشیدن موس یا انگشت جابه‌جا کنید. اروپا و خاورمیانه بزرگ‌تر کشیده شده‌اند تا سرزمین‌های کوچکشان راحت‌تر دیده شوند.</p>
   <button class="btn primary w-100 mt-2" onclick="rules.close()">بازگشت به بازی</button>
 </dialog>
 
 <script>
 'use strict';
+/* ===================== MAPS: which board is loaded ===================== */
+// Each map is a full set of tables (projection, territories, land, terrain). Switching maps reloads the page with the other set.
+const MAP_IDS = ['world', 'iran'];
+const MAP_INFO = { world: { icon:'🌍', name:'جهان', sub:'نبرد جهان' }, iran: { icon:'🦁', name:'ایران', sub:'نبرد ایران' } };
+let MAP_ID = 'world';
+try { const m = localStorage.getItem('jahangosha.map'); if (MAP_IDS.includes(m)) MAP_ID = m; } catch {}
+const MAP_IDX = MAP_IDS.indexOf(MAP_ID);
+const IRAN_MAP = (() => {
+  // Iran's outline in five stretches (lon, lat); the neighbouring countries reuse the same points so the borders match exactly
+  const NB = [[44.03,39.40],[44.45,39.68],[44.78,39.78],[45.45,39.15],[45.62,38.95],[46.15,38.85],[46.54,38.88],[47.0,39.18],[47.5,39.48],[47.98,39.70],[48.36,39.38],[48.03,38.98],[48.3,38.62],[48.6,38.42],[48.87,38.43]];
+  const CASP = [[48.87,38.43],[48.93,38.0],[49.05,37.65],[49.47,37.48],[49.9,37.4],[50.35,37.15],[50.9,36.85],[51.45,36.68],[52.1,36.68],[52.7,36.72],[53.3,36.82],[53.9,36.86],[54.05,36.92],[53.95,37.33]];
+  const NE = [[53.95,37.33],[54.6,37.6],[55.3,38.05],[56.3,38.1],[57.2,38.2],[57.9,37.8],[58.5,37.65],[59.3,37.5],[60.0,37.05],[60.5,36.65],[61.2,36.6]];
+  const EB = [[61.2,36.6],[61.15,35.6],[61.1,34.6],[60.55,34.2],[60.9,33.55],[60.6,33.1],[60.85,32.2],[60.85,31.5],[61.7,31.4],[61.85,31.0],[61.6,30.6],[61.0,30.1],[60.87,29.86],[61.5,29.2],[61.9,28.65],[62.75,28.25],[62.8,27.3],[63.3,27.15],[63.2,26.65],[62.3,26.45],[61.85,26.15],[61.65,25.7],[61.6,25.2]];
+  const SC = [[61.6,25.2],[60.6,25.3],[59.6,25.4],[58.8,25.55],[57.8,25.65],[57.3,26.4],[57.05,27.05],[56.6,27.15],[56.3,27.18],[55.8,26.95],[55.3,26.65],[54.88,26.56],[54.4,26.65],[53.7,26.75],[53.2,27.0],[52.6,27.45],[52.05,27.85],[51.45,27.93],[51.1,28.4],[50.83,28.95],[50.65,29.4],[50.2,30.05],[49.6,30.0],[49.2,30.35],[48.95,30.25],[48.6,29.95]];
+  const WB = [[48.6,29.95],[48.17,30.43],[47.95,30.5],[47.68,31.0],[47.7,31.45],[47.4,32.15],[46.9,32.6],[46.15,33.12],[45.8,33.6],[45.45,34.0],[45.6,34.55],[45.5,35.0],[46.15,35.15],[46.0,35.8],[45.4,35.95],[45.1,36.4],[44.8,37.15],[44.25,37.95],[44.45,38.35],[44.3,38.85],[44.03,39.40]];
+  const IRAN = [...NB, ...CASP.slice(1), ...NE.slice(1), ...EB.slice(1), ...SC.slice(1), ...WB.slice(1, -1)];
+  const rev = a => a.slice().reverse();
+  const WEST = [[37,41.6],[48.4,41.6],[49.2,40.9],[49.6,40.6],[50.4,40.42],[49.9,40.25],[49.5,40.0],[49.3,39.4],[49.0,39.1],[48.85,38.8],
+    ...rev(NB).slice(0, -1), ...rev(WB),
+    [48.2,29.6],[47.95,29.35],[48.4,28.6],[48.8,27.7],[49.5,27.0],[50.15,26.3],[50.6,25.6],[50.85,25.0],[51.0,26.0],[51.25,26.15],[51.6,25.3],[51.55,24.9],
+    [52.0,24.2],[53.5,24.15],[54.5,24.4],[55.3,25.27],[55.95,25.8],[56.25,26.35],[56.4,26.1],[56.35,25.4],[56.5,24.6],[57.2,23.9],[57,23],[37,23]];
+  const EAST = [[52.7,41.6],[52.9,40.5],[53.1,40.0],[53.4,39.6],[53.2,39.3],[53.9,38.8],[53.95,37.9],
+    ...NE, ...EB.slice(1),
+    [62.3,25.1],[63.5,25.2],[64.6,25.2],[66.5,25.4],[67,24.8],[68,23.8],[71,23.8],[71,41.6]];
+  const IDS30 = ['azw','aze','ardabil','zanjan','kordestan','kermanshah','hamedan','ilam','lorestan','gilan','mazandaran','golestan','tehran','qazvin','semnan',
+    'markazi','qom','esfahan','yazd','chaharmahal','khuzestan','kohgiluyeh','fars','bushehr','hormozgan','khn','khr','khs','kerman','sistan'];
+  return {
+    W:1160, H0:490, H:490, offy:0,
+    proj: { lon0:39.18, lat0:40.32, kx:40, ky:31 },
+    mag: { c:[50.9,35.3], sx:120, sy:88, k:.55 },     // a gentle magnifier over Tehran, where provinces are small
+    shape: {"qazvin":[49.85,36.1,0],"gilan":[49.55,37.15,0],"khuzestan":[48.87,31.4,0],"tehran":[51.85,35.6,0],"aze":[46.75,38.15,0],"qom":[50.95,34.59,-1446],"khs":[58.82,32.89,0],"azw":[45.04,38.3,0],"chaharmahal":[50.55,32.05,0],"kohgiluyeh":[50.75,30.75,0],"mazandaran":[52.13,36.3,0],"khr":[59.06,35.6,0],"semnan":[54.9,35.1,7],"kordestan":[46.75,35.75,0],"ardabil":[48.15,38.75,0],"lorestan":[48.35,33.4,0],"yazd":[55.2,32.1,36],"markazi":[49.97,34.38,0],"esfahan":[51.98,33.1,0],"fars":[53.1,29.4,295],"ilam":[46.85,33.1,0],"bushehr":[51.25,28.6,0],"golestan":[55.15,37.3,0]},
+    regionWord: 'منطقه',
+    blurb: 'نقشهٔ ایران ۳۰ استان در ۶ منطقه دارد (تهران و البرز یکی شده‌اند).',
+    regions: {
+      nw: { name:'آذربایجان',        bonus:2, color:'#8da9ea' },
+      w:  { name:'زاگرس',            bonus:3, color:'#d98257' },
+      n:  { name:'البرز و خزر',      bonus:4, color:'#9ac663' },
+      c:  { name:'ایران مرکزی',      bonus:4, color:'#d9cf6b' },
+      s:  { name:'جنوب و خلیج فارس', bonus:3, color:'#61c2bf' },
+      e:  { name:'خراسان و شرق',     bonus:3, color:'#cc90c5' },
+    },
+    territories: [
+      ['azw','آذربایجان غربی','nw',45.05,38.3], ['aze','آذربایجان شرقی','nw',46.75,38.15], ['ardabil','اردبیل','nw',48.15,38.75], ['zanjan','زنجان','nw',48.25,36.75],
+      ['kordestan','کردستان','w',46.75,35.75], ['kermanshah','کرمانشاه','w',46.55,34.35], ['hamedan','همدان','w',48.45,35.0], ['ilam','ایلام','w',46.85,33.1], ['lorestan','لرستان','w',48.35,33.4],
+      ['gilan','گیلان','n',49.0,37.5], ['mazandaran','مازندران','n',52.55,36.3], ['golestan','گلستان','n',55.15,37.3], ['tehran','تهران','n',51.4,35.6],
+      ['qazvin','قزوین','n',49.95,35.95], ['semnan','سمنان','n',54.6,35.15],
+      ['markazi','مرکزی','c',49.75,34.3], ['qom','قم','c',50.95,34.6], ['esfahan','اصفهان','c',52.0,33.1], ['yazd','یزد','c',55.2,32.1], ['chaharmahal','چهارمحال','c',50.4,32.2],
+      ['khuzestan','خوزستان','s',48.85,31.4], ['kohgiluyeh','کهگیلویه','s',50.95,30.55], ['fars','فارس','s',53.1,29.4], ['bushehr','بوشهر','s',51.25,28.6], ['hormozgan','هرمزگان','s',56.8,27.25],
+      ['khn','خراسان شمالی','e',57.2,37.45], ['khr','خراسان رضوی','e',59.3,35.6], ['khs','خراسان جنوبی','e',58.8,32.9], ['kerman','کرمان','e',57.3,29.7], ['sistan','سیستان و بلوچستان','e',60.55,28.0],
+    ],
+    lands: [
+      [IDS30, IRAN],
+      [['hormozgan'], [[55.3,26.6],[55.7,26.7],[56.05,26.85],[56.3,26.98],[56.0,27.0],[55.6,26.85],[55.3,26.72]]],   // Qeshm
+      [[], WEST], [[], EAST],                                                                                      // neighbours: land, not playable
+    ],
+    lakes: [
+      [[45.3,38.2],[45.65,38.25],[45.9,37.9],[46.0,37.5],[45.75,37.15],[45.4,37.3],[45.2,37.7]],   // Urmia
+    ],
+    sea: [['bushehr','khuzestan']],
+    labels: [[[51.0,39.0],'دریای خزر'],[[53.4,25.7],'خلیج فارس'],[[59.6,24.95],'دریای عمان']],
+    countries: [[[41.2,39.3],'ترکیه'],[[43.0,33.2],'عراق'],[[46.0,26.7],'عربستان'],[[46.6,40.6],'قفقاز'],[[59.5,39.3],'ترکمنستان'],[[65.6,33.0],'افغانستان'],[[66.0,27.6],'پاکستان']],
+    // terrain: [lon0, lon1, lat0, lat1, strength]
+    deserts: [[52.3,57.4,33.4,35.4,.95],[57.2,60.2,28.6,32.6,1],[54.5,58,31,33.2,.7],[38,47.5,23,31.5,.95],[53.5,66,37.8,42,.85],[61.6,66.5,28.5,32,.85],[58,63,26.2,28.2,.55],[60,64,33,36.5,.5]],
+    jungles: [[48.8,55.2,36.25,38.4,.75]],
+    ranges: [
+      [1.0,.45,48.6,36.95,49.6,36.75,50.6,36.4,51.5,36.05,52.1,35.95,53.0,36.2,54.0,36.45,55.0,36.85,56.3,37.25], [1.3,.25,52.0,35.92,52.15,35.97],
+      [.72,1.1,44.6,37.8,45.4,36.4,46.2,35.2,47.1,34.0,48.3,33.1,49.6,32.1,50.8,31.0,52.0,30.0,53.5,29.0,55.0,28.2,56.6,27.7],
+      [.55,.45,55.6,37.95,57.4,37.75,58.6,37.3,59.8,36.9,60.6,36.5], [.85,.3,47.75,38.2,47.85,38.3], [.7,.3,46.35,37.7,46.5,37.75],
+      [.6,.8,54.8,31.6,56.0,30.6,57.2,29.6,58.0,28.8], [.45,.7,59.3,34.6,59.9,33.4,60.2,32.2], [.5,.6,50.8,33.6,52.0,32.4,53.6,31.4],
+      [.55,1.4,38,39.4,41,39.3,43.5,38.6], [.6,.8,40,41.6,44,41.4,47,41.2,49,41.1], [.75,1.4,64,34.6,67,35.3,70,36.2], [.7,1,67,28,68.5,30.5,69.5,32.5], [.5,1,62.6,27.6,64.5,27.4,66,27.6],
+    ],
+    rivers: [
+      [50.2,32.45,49.7,32.2,49.1,32.15,48.75,31.6,48.65,31.0,48.4,30.55,48.25,30.4], [47.9,36.55,48.6,36.7,49.1,36.9,49.6,37.3,49.95,37.45],
+      [50.6,32.75,51.4,32.62,51.75,32.62,52.5,32.4,52.85,32.2], [57.6,37.45,56.6,37.85,55.6,37.95,54.6,37.5,54.0,37.36],
+      [42.4,37.1,43.1,36.3,43.5,35.2,44.4,33.4,45.8,32.2,47.0,31.1,47.9,30.5], [39.0,36.6,40.3,35.0,41.4,34.4,43.2,33.2,45.2,31.9,46.6,31.0,47.6,30.6],
+      [67.5,34.3,65.5,32.8,64.3,31.6,62.5,30.9,61.75,31.2],
+    ],
+    decor: [
+      ['dunes',58.6,30.9,1], ['dunes',53.6,34.2,.9], ['dunes',43.5,28.5,1], ['dunes',58.5,39.6,.8], ['palms',49.9,29.5,.7], ['palms',59.2,26.1,.7],
+      ['pines',53.6,36.85,.6], ['pines',50.6,36.95,.55], ['mountain',52.1,35.98,.75], ['mountain',47.6,34.25,.7], ['mountain',67.4,35.2,.9], ['mountain',41.4,38.9,.8],
+      ['snow',52.1,35.9,.55], ['snow',66.5,35.8,.8], ['rain',50.2,38.2,.75], ['wind',57.8,24.95,.9], ['wind',45.5,24.5,.8], ['waves',51.3,40.0,.9], ['waves',55.2,25.6,.8], ['waves',62.6,24.8,.9],
+    ],
+    clouds: [[50.4,39.8,.8],[60.5,24.8,.9],[41.5,28.5,.9],[66.5,30.5,.8],[44,36,.7]],
+  };
+})();
+const MAPDEF = MAP_ID === 'iran' ? IRAN_MAP : {};
+const RW = MAPDEF.regionWord || 'قاره';
+
 /* ===================== MAP PROJECTION ===================== */
-const W = 1160, H0 = 450, H = 490;      // H0: flat map used for borders; H: drawn map
-const P0 = ([lon,lat]) => [ (lon+170)*3.2, (84-lat)*3.4 ];
+const W = MAPDEF.W || 1160, H0 = MAPDEF.H0 || 450, H = MAPDEF.H || 490;      // H0: flat map used for borders; H: drawn map
+const PROJ = MAPDEF.proj || { lon0:-170, lat0:84, kx:3.2, ky:3.4 };
+const P0 = ([lon,lat]) => [ (lon-PROJ.lon0)*PROJ.kx, (PROJ.lat0-lat)*PROJ.ky ];
 /* Drawing only: a smooth magnifying glass over Europe and the Middle East, where territories are small.
    Each point moves away from the centre by the factor 1 + k·e^(−d²); with k < 2.2 the map never folds.
    Borders and neighbours are worked out on the flat map first, so the magnifier cannot change them. */
-const MAG = { c: P0([24,45]), sx: 165, sy: 112, k: 1.05 }, OFFY = 12;
+const MAG = MAPDEF.mag ? { ...MAPDEF.mag, c: P0(MAPDEF.mag.c) } : { c: P0([24,45]), sx: 165, sy: 112, k: 1.05 }, OFFY = MAPDEF.offy ?? 12;
 const warp = ([x,y]) => {
   const dx = x - MAG.c[0], dy = y - MAG.c[1];
   const f = 1 + MAG.k * Math.exp(-((dx/MAG.sx)**2 + (dy/MAG.sy)**2));
@@ -674,7 +821,7 @@ function densify(poly, step = 6) {   // extra points along long edges so they be
 }
 
 /* ===================== CONTINENTS & TERRITORIES ===================== */
-const REGIONS = {
+const REGIONS = MAPDEF.regions || {
   na: { name:'آمریکای شمالی', bonus:5, color:'#e0ad5b' },
   sa: { name:'آمریکای جنوبی', bonus:2, color:'#9ac663' },
   eu: { name:'اروپا',         bonus:6, color:'#8da9ea' },
@@ -684,7 +831,7 @@ const REGIONS = {
   oc: { name:'اقیانوسیه',     bonus:2, color:'#61c2bf' },
 };
 // id, Persian name, continent, lon, lat (army marker position)
-const TERRITORY_LIST = [
+const TERRITORY_LIST = MAPDEF.territories || [
   ['alaska','آلاسکا','na',-152,64], ['yukon','یوکان','na',-128,63], ['nunavut','نوناووت','na',-100,65],
   ['greenland','گرینلند','na',-42,74], ['alberta','آلبرتا','na',-116,55], ['ontario','انتاریو','na',-88,51],
   ['quebec','کبک','na',-71,53], ['westus','غرب آمریکا','na',-112,40], ['eastus','شرق آمریکا','na',-86,37],
@@ -707,7 +854,7 @@ const TERRITORY_LIST = [
 ];
 
 /* Land masses (lon/lat). Each is split among the listed territories by nearest marker. */
-const LANDS = [
+const LANDS = MAPDEF.lands || [
   [['alaska','yukon','nunavut','alberta','ontario','quebec','westus','eastus','camerica'], [[-166,62],[-168,66],[-162,70],[-156,71.5],[-140,70],[-128,70],[-115,68.5],[-105,68],[-95,72],[-85,70],[-82,69],[-80,63],[-92,57],[-82,52],[-78,57],[-72,61],[-64,60],[-61,56],[-56,52],[-60,47],[-66,44],[-70,42],[-74,40.5],[-76,38],[-76,35],[-81,31],[-80,26],[-81.5,25],[-82.5,27],[-84,30],[-90,29.5],[-97,28],[-97.5,22],[-96,19],[-92,18.5],[-91,20.5],[-87,21.5],[-88,16],[-83,15],[-83.5,10.5],[-79.5,9],[-77.5,8.5],[-78,7.5],[-81,8],[-86,11],[-92,14.5],[-96,16],[-105,20],[-110,23.5],[-114,29.5],[-117,33],[-121,35],[-124,40],[-124,46],[-123,49],[-127,51],[-130,54.5],[-135,58],[-140,60],[-147,60.5],[-153,57.5],[-160,55.5],[-165,54.5],[-158,58],[-162,59.8]]],
   [['nunavut'], [[-77,64.3],[-65,62.5],[-61.5,66.5],[-68,70.5],[-78,73],[-88,73.5],[-84,71],[-78,70],[-74,67],[-77,65.5]]],
   [['greenland'], [[-44,60],[-41,63],[-38,66],[-32,68],[-22,70.5],[-20,75],[-18,79],[-25,82],[-40,83.5],[-58,82],[-68,79.5],[-70,77.5],[-60,76],[-56,74],[-54,70],[-51,66],[-49,62]]],
@@ -739,13 +886,13 @@ const LANDS = [
   [['nz'], [[172.7,-40.5],[174.3,-41.3],[173.2,-43],[171.2,-44.5],[170.6,-45.8],[169,-46.6],[166.5,-46],[168.4,-44],[170.5,-42.8]]],
 ];
 // Inland seas drawn over land
-const LAKES = [
+const LAKES = MAPDEF.lakes || [
   [[13.5,54.3],[14.2,53.9],[18,54.8],[21,55],[21,57],[22,57.6],[24.3,57.2],[24.4,58.4],[23.5,59.2],[28,59.5],[30,59.9],[27.5,60.5],[23,59.9],[21.4,60.8],[21.4,62.5],[22.5,63.8],[25,65],[25.5,65.6],[23.5,66],[21.5,65.3],[19,63.5],[17.5,62.5],[17.2,61],[18.5,60],[18.8,59.3],[16.6,57.7],[16,56.1],[14.5,56],[12.9,55.6],[12.5,54.9]],
   [[28,41.3],[29,44.5],[31,46.6],[33.5,44.5],[36.5,45.3],[39,47],[38,44.5],[41.5,41.5],[36,41.6],[31,41.1]],
   [[47,44.8],[47.5,43],[49,40.5],[49,38],[51,36.7],[54,37],[53.5,40.5],[52.5,41.8],[54,44.5],[52,46.5],[49,46.5]],
 ];
 // Sea routes (dashed lines). alaska–kamchatka wraps around the map edge.
-const SEA = [
+const SEA = MAPDEF.sea || [
   ['alaska','kamchatka'],['greenland','nunavut'],['greenland','quebec'],['greenland','iceland'],['nunavut','quebec'],
   ['iceland','britain'],['iceland','scandinavia'],['britain','westeu'],['britain','scandinavia'],['britain','centraleu'],
   ['maghreb','iberia'],['maghreb','italy'],['egypt','southeu'],['egypt','arabia'],['egypt','anatolia'],
@@ -756,17 +903,26 @@ const SEA = [
 ];
 
 /* ===================== GEOMETRY ===================== */
-const TERR = {}, ADJ = {}, SEED = {}, CELLS = {};
+/* Territory shapes: each land mass is split between its territories by (weighted) nearest site.
+   SITE is the shaping point (defaults to the army marker), WT an optional weight in map units²: a bigger weight claims more land. */
+const TERR = {}, ADJ = {}, SEED = {}, CELLS = {}, SITE = {}, WT = {};
 TERRITORY_LIST.forEach(([id,name,region,lon,lat]) => {
   TERR[id] = {id,name,region}; ADJ[id] = new Set(); SEED[id] = P0([lon,lat]); CELLS[id] = '';
+  const sh = (MAPDEF.shape || {})[id] || [];
+  SITE[id] = P0(sh[0] ? [sh[0], sh[1]] : [lon,lat]); WT[id] = sh[2] || 0;
 });
 const IDS = Object.keys(TERR);
 let LAND = LANDS.map(([group,pts]) => ({ group, pts: pts.map(P0) }));
 let LAKE = LAKES.map(l => l.map(P0));
 const CELLPOLY = {};
 const polyD = pts => 'M' + pts.map(p => p[0]+','+p[1]).join('L') + 'Z';
-function clipHalf(poly, a, b) {
-  const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, nx=b[0]-a[0], ny=b[1]-a[1];
+// where the boundary between sites a and b crosses the line ab (weights shift it towards the lighter site)
+function splitPoint(a, b, wa = 0, wb = 0) {
+  const L2 = (b[0]-a[0])**2 + (b[1]-a[1])**2, t = .5 + (wa - wb) / (2 * L2);
+  return [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t];
+}
+function clipHalf(poly, a, b, wa = 0, wb = 0) {
+  const [mx,my] = splitPoint(a, b, wa, wb), nx=b[0]-a[0], ny=b[1]-a[1];
   const f = p => (p[0]-mx)*nx + (p[1]-my)*ny, out = [];
   for (let i=0;i<poly.length;i++) {
     const p=poly[i], q=poly[(i+1)%poly.length], fp=f(p), fq=f(q);
@@ -784,22 +940,23 @@ function pip([x,y], poly) {
   return c;
 }
 const d2 = (p,q) => (p[0]-q[0])**2 + (p[1]-q[1])**2;
+const pd = (p, id) => d2(p, SITE[id]) - WT[id];
 LAND.forEach(L => L.group.forEach(id => {
   let poly = L.pts;
-  L.group.forEach(o => { if (o !== id && poly.length) poly = clipHalf(poly, SEED[id], SEED[o]); });
+  L.group.forEach(o => { if (o !== id && poly.length) poly = clipHalf(poly, SITE[id], SITE[o], WT[id], WT[o]); });
   if (poly.length > 2) (CELLPOLY[id] = CELLPOLY[id] || []).push(poly);
 }));
 LAND.forEach(L => {
   const g = L.group;
   for (let i=0;i<g.length;i++) for (let j=i+1;j<g.length;j++) {
-    const A=SEED[g[i]], B=SEED[g[j]], mx=(A[0]+B[0])/2, my=(A[1]+B[1])/2;
+    const A=SITE[g[i]], B=SITE[g[j]], [mx,my] = splitPoint(A, B, WT[g[i]], WT[g[j]]);
     const len = Math.hypot(B[0]-A[0], B[1]-A[1]), ux=-(B[1]-A[1])/len, uy=(B[0]-A[0])/len;
     let run=0, best=0;
     for (let t=-1300; t<=1300; t+=2) {
       const p=[mx+ux*t, my+uy*t];
       if (p[0]<0||p[0]>W||p[1]<0||p[1]>H0) { run=0; continue; }
-      const da = d2(p,A);
-      const ok = g.every(c => c===g[i] || c===g[j] || d2(p,SEED[c]) >= da);
+      const da = pd(p, g[i]);
+      const ok = g.every(c => c===g[i] || c===g[j] || pd(p, c) >= da - 1e-6);
       if (ok && pip(p, L.pts) && !LAKE.some(l => pip(p,l))) { run++; if (run>best) best=run; } else run=0;
     }
     if (best >= 3) { ADJ[g[i]].add(g[j]); ADJ[g[j]].add(g[i]); }
@@ -819,7 +976,7 @@ const COLORS = ['#64e5cd','#ff9078','#acb9be'], FILLS = ['#238c86','#cd5e4d','#6
 const CARD_TYPES = ['inf','cav','art'];
 const CARD_NAME = { inf:'پیاده‌نظام', cav:'سواره‌نظام', art:'توپخانه', wild:'جوکر' };
 const CARD_SYM  = { inf:'🪖', cav:'🐎', art:'💣', wild:'★' };
-const SAVE_KEY = 'jahangosha.fa.v2';
+const SAVE_KEY = 'jahangosha.fa.v2' + (MAP_ID === 'world' ? '' : '.' + MAP_ID);   // each map keeps its own saved game
 let S = null, qty = 1, diceN = 3, ANIM = true;
 let pickedCards = new Set();
 
@@ -844,7 +1001,7 @@ function newGame(names, useNeutral, startArmies, mode = 'local', level = 1, spee
     cur: 0, turn: 0, phase: 'setup', pool: [0,0], setupLeft: 3,
     reinf: 0, sel: null, tgt: null, conquered: false,
     deck: [], discard: [], trades: 0, lastDice: null, over: false, winner: null, busy: false, log: [],
-    gid: Math.random().toString(36).slice(2, 10),
+    gid: Math.random().toString(36).slice(2, 10), map: MAP_ID,
   };
   shuffle([...IDS]).forEach((id,i) => S.deck.push({ terr:id, type:CARD_TYPES[i%3] }));
   S.deck.push({terr:null,type:'wild'},{terr:null,type:'wild'});
@@ -898,7 +1055,7 @@ function beginTurn(p) {
   S.reinf = income(p); S.sel = S.tgt = null; S.conquered = false; S.lastDice = null;
   pickedCards.clear();
   const regs = regionsOwned(p).map(r=>REGIONS[r].name);
-  log(`${fa(S.reinf)} سرباز تازه گرفت${regs.length?` (قاره‌ها: ${regs.join('، ')})`:''}.`);
+  log(`${fa(S.reinf)} سرباز تازه گرفت${regs.length?` (${RW}‌ها: ${regs.join('، ')})`:''}.`);
   render();
   if (ANIM && (S.mode || 'local') === 'local') {
     $('passTitle').innerHTML = `نوبت ${pspan(p)}`;
@@ -1187,6 +1344,42 @@ function cardArt(type, p = 0) {
   return `<svg class="art joker" viewBox="10 4 80 72" aria-hidden="true"><g class="spin"><polygon points="${pts}" fill="url(#goldStar)" ${ink}/></g>
     <g fill="#fffbe0"><path d="M20 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M80 52l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg>`;
 }
+/* big armies on the map: a horseman for 8–10 soldiers, a cannon for 11 or more (rider and pennant take the owner's colours) */
+const MAP_FIGS = (() => {
+  const ink = 'stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+  const spokes = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `M48 52L${(48 + 13 * Math.cos(a)).toFixed(1)} ${(52 + 13 * Math.sin(a)).toFixed(1)}`; }).join('');
+  return `<g id="cavalry"><g transform="translate(0 20) scale(.6) translate(-52 -76)">
+      <ellipse cx="50" cy="77" rx="34" ry="4" fill="#000" opacity=".35" stroke="none"/>
+      <path d="M25 38C16 40 12 50 14 63C18 57 21 50 27 46Z" fill="#2a1a0e" ${ink}/>
+      <path d="M24 40C24 34 30 31 38 31L56 31C60 31 63 28 65 24L70 14C71 11 74 9 77 10L79 6L80.5 11C84 13 88 17 89.5 21C90.5 24 88.5 26.5 85 25.5L79 23.5C76 26.5 73 31 71 36C70 42 68 46 65 48.5L67 61L68.5 72L71.5 75H65.5L63 62L60 51.5L57 52L57.5 64L56 75H50.5L52.5 63.5L51 52.5L37 52L36 62L34.5 74H29L30 62L28.5 50C26 48.5 24 46 24 40Z" fill="url(#coat)" ${ink}/>
+      <path d="M64 27C66 20 70 14 75 11L72.5 18.5C70.5 22.5 68.5 26.5 66.5 30.5Z" fill="#2a1a0e"/>
+      <path d="M41 30H58L57 39H42Z" ${ink}/>
+      <path d="M47 30L49 43L54.5 46.5" fill="none" stroke="#1d262b" stroke-width="3.6"/>
+      <path d="M44.5 31L54.5 31L53 13.5L46 13.5Z" ${ink}/>
+      <path d="M52 17.5L58.5 9.5" stroke="#081e2b" stroke-width="4.2"/>
+      <path d="M58 10L69 -5" stroke="#dfe8ec" stroke-width="2.4"/><path d="M56.5 11.5L60 8.5" stroke="#e8c262" stroke-width="2.4"/>
+      <circle cx="49.5" cy="8.5" r="4.3" fill="url(#skin)" ${ink}/>
+      <path d="M45 6.5V0.5Q49.5 -1.5 54 0.5V6.5Z" fill="#1d262b" ${ink}/>
+    </g></g>
+    <g id="cannon"><g transform="translate(0 20) scale(.56) translate(-48 -66)">
+      <ellipse cx="50" cy="66" rx="42" ry="4" fill="#000" opacity=".35" stroke="none"/>
+      <path d="M24 56V18" stroke="#081e2b" stroke-width="2.6"/><path d="M24 18L42 23L24 29Z" ${ink}/>
+      <path d="M46 50L9 62Q6 66 12 66L52 57Z" fill="url(#wood)" ${ink}/>
+      <g transform="rotate(-16 46 46)">
+        <path d="M22 39Q13 39 13 46Q13 53 22 53L80 50.5Q83 50 83 46Q83 42 80 41.5Z" fill="url(#brass)" ${ink}/>
+        <path d="M33 39.8V52.3M59 40.8V51.3" stroke="#8a6420" stroke-width="2.6"/>
+        <rect x="79" y="39.5" width="7" height="13" rx="2" fill="url(#brass)" ${ink}/>
+        <circle cx="11" cy="46" r="3.6" fill="url(#brass)" ${ink}/>
+        <path d="M24 42.3L78 43.6" stroke="#fffbe0" stroke-width="1.6" opacity=".75"/>
+      </g>
+      <circle cx="48" cy="52" r="15.5" fill="none" stroke="#081e2b" stroke-width="6"/>
+      <circle cx="48" cy="52" r="15.5" fill="none" stroke="url(#wood)" stroke-width="4"/>
+      <path d="${spokes}" stroke="#6b4423" stroke-width="2.6"/>
+      <circle cx="48" cy="52" r="4.2" fill="url(#brass)" ${ink}/>
+      <g ${ink}><circle cx="78" cy="62" r="4.2" fill="url(#iron)"/><circle cx="87" cy="62" r="4.2" fill="url(#iron)"/><circle cx="82.5" cy="55.5" r="4.2" fill="url(#iron)"/></g>
+    </g></g>`;
+})();
+
 /* the card a player just won, shown big for a moment (on that player's own screen) */
 function showCardWon(c, p) {
   if (!ANIM || !c) return;
@@ -1198,6 +1391,77 @@ function showCardWon(c, p) {
   d.showModal();
   clearTimeout(showCardWon.t); showCardWon.t = setTimeout(() => d.open && d.close(), 2800);
 }
+
+/* ===================== INTRO: how to play, step by step (shown before the first game) ===================== */
+const INTRO_KEY = 'jahangosha.intro';
+const figSvg = (id, p, cls = '') => `<svg class="ifig ${cls}" viewBox="-24 -40 48 66" aria-hidden="true"><use href="#${id}" fill="url(#uniform${p})"/></svg>`;
+const die = (n, side) => `<span class="idie ${side}">${fa(n)}</span>`;
+function introSlides() {
+  const regions = Object.values(REGIONS).map(r => `<span class="ichip"><i style="background:${r.color}"></i>${r.name} <b>+${fa(r.bonus)}</b></span>`).join('');
+  return [
+    { t: 'به جهان‌گشا خوش آمدید!', a: `<div class="iglobe">${figSvg('infantry', 0)}${figSvg('guard', 1)}${figSvg('militia', 2, 'small')}</div>`,
+      b: `دو فرمانده برای فتح جهان می‌جنگند. <b>هدف:</b> گرفتن <b class="gold">همهٔ سرزمین‌های حریف</b>؛ لازم نیست سرزمین‌های بی‌طرف (خاکستری) را بگیرید.<br>بازی نوبتی است و هر نوبت سه مرحله دارد: <b>تقویت</b>، <b>حمله</b> و <b>جابه‌جایی</b>.` },
+    { t: `نقشه و ${RW}‌ها`, a: `<div class="ichips">${regions}</div>`,
+      b: `${MAPDEF.blurb || 'جهان ۶۰ سرزمین در ۷ قاره دارد.'} در بازی بعدی می‌توانید نقشهٔ <b>جهان</b> یا <b>ایران</b> را انتخاب کنید. فقط به <b>همسایه</b> می‌توانید حمله کنید: سرزمینی که با شما مرز دارد یا با <b>خط‌چین دریایی</b> وصل است.<br>اگر <b>همهٔ</b> سرزمین‌های یک قاره مال شما باشد، هر نوبت سرباز پاداش می‌گیرید (عددهای بالا).` },
+    { t: 'آغاز بازی', a: `<div class="irow"><span class="ibig">🔀</span>${figSvg('infantry', 0)}<span class="ibadge" style="background:${COLORS[0]}">${fa(3)}</span></div>`,
+      b: `اول کل نقشه نشان داده می‌شود، بعد سرزمین‌ها <b>بُر می‌خورند</b> و پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، یک‌سوم نقشه بی‌طرف است. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند.<br>سپس هر بازیکن سربازهای اولیه را <b>سه‌تا‌سه‌تا</b> روی سرزمین‌های خودش می‌چیند (یا «چیدن تصادفی» را می‌زند).` },
+    { t: 'مرحلهٔ ۱: تقویت', a: `<div class="irow">${figSvg('infantry', 0)}<span class="iplus">+${fa(5)}</span>${figSvg('infantry', 0)}${figSvg('infantry', 0)}</div>`,
+      b: `اول هر نوبت سرباز تازه می‌گیرید: <b>تعداد سرزمین‌ها ÷ ۳</b> (دست‌کم ۳) به‌اضافهٔ پاداش قاره‌ها.<br>روی یکی از سرزمین‌های خودتان بزنید، تعداد را انتخاب کنید و <b>«استقرار نیرو»</b> را بزنید. کارت‌ها و فروش سرزمین هم در همین مرحله است.` },
+    { t: 'مرحلهٔ ۲: حمله', a: `<div class="idice"><div>${die(6, 'a')}${die(4, 'a')}${die(2, 'a')}<small>مهاجم</small></div><b class="ivs">در برابر</b><div>${die(5, 'd')}${die(4, 'd')}<small>مدافع</small></div></div>`,
+      b: `از سرزمینی با <b>دست‌کم ۲ سرباز</b>، سرزمین خودتان را بزنید و بعد همسایهٔ دشمن را. مهاجم تا <b>۳ تاس</b> و مدافع تا <b>۲ تاس</b> می‌ریزد؛ بزرگ‌ترین‌ها با هم مقایسه می‌شوند و هر کدام کمتر بود یک سرباز می‌بازد. <b>مساوی به نفع مدافع است.</b><br>در تصویر: ۶ از ۵ بیشتر است، پس <b>مدافع</b> یک سرباز می‌بازد؛ ۴ و ۴ مساوی است، پس <b>مهاجم</b> یک سرباز می‌بازد. وقتی سرزمین خالی شد، مال شماست. «⚡ حملهٔ سریع» تا آخر می‌جنگد.` },
+    { t: 'مرحلهٔ ۳: جابه‌جایی', a: `<div class="irow">${figSvg('infantry', 0)}${figSvg('infantry', 0)}<span class="iarrow">←</span>${figSvg('infantry', 0)}</div>`,
+      b: `حالا می‌توانید بین سرزمین‌های خودتان که <b>از راه سرزمین‌های خودتان به هم وصل‌اند</b> سرباز جابه‌جا کنید، <b>هر چند بار که بخواهید</b> (دست‌کم ۱ سرباز در مبدأ می‌ماند).<br>وقتی کارتان تمام شد <b>«پایان نوبت»</b> را بزنید.` },
+    { t: 'کارت‌ها', a: `<div class="icards">${['inf', 'cav', 'art', 'wild'].map(k => `<div class="gcard ${k === 'wild' ? 'wild' : ''}"><div class="sym">${cardArt(k, 0)}</div><b>${CARD_NAME[k]}</b></div>`).join('')}</div>`,
+      b: `در هر نوبتی که دست‌کم یک سرزمین بگیرید، <b>یک کارت</b> می‌برید. سه کارت <b>هم‌نماد</b>، یا <b>از هر نماد یکی</b>، یا دو کارت با یک <b>جوکر</b> را معاوضه کنید: ۴، ۶، ۸، ۱۰، ۱۲، ۱۵ و بعد هر بار ۵ تا بیشتر. با ۵ کارت باید معاوضه کنید.<br><b>یک کارت تنها</b> از سرزمین خودتان هم سربازهایش را فقط همان‌جا می‌گذارد: پیاده ۱، سوار ۲، توپ ۳.` },
+    { t: 'فروش سرزمین', a: `<div class="irow"><span class="ibig">💰</span>${figSvg('militia', 2)}<span class="ibig">⏳</span></div>`,
+      b: `در مرحلهٔ تقویت، از فهرست «سرزمین‌ها» (بخش کارت‌ها) با 💰 می‌توانید سرزمینی را که <b>با یکی دیگر از سرزمین‌هایتان هم‌مرز است</b> به ارتش بی‌طرف بفروشید. نصف سربازهایش به‌صورت نیروی تازه برمی‌گردد.<br>به سرزمینی که فروخته‌اید (با ⏳) <b>تا نوبت بعد</b> نمی‌توانید حمله کنید.` },
+    { t: 'شکل ارتش‌ها', a: `<div class="iarmy"><div>${figSvg('infantry', 0)}<small>۱ تا ۷</small></div><div>${figSvg('cavalry', 0, 'wide')}<small>۸ تا ۱۰</small></div><div>${figSvg('cannon', 0, 'wide')}<small>بیش از ۱۰</small></div></div>`,
+      b: `هر بازیکن سرباز ویژهٔ خودش را دارد (فقط ظاهر فرق دارد). با بزرگ شدن ارتش، شکلش عوض می‌شود: <b>پیاده</b>، بعد <b>سوار</b> و بعد <b>توپ</b>. عدد دقیق همیشه روی نشان کنار آن است.` },
+    { t: 'حالت‌ها و ابزارها', a: `<div class="irow ibig">👥 🤖 🌐 💬</div>`,
+      b: `<b>👥 دو نفره</b> روی یک دستگاه، <b>🤖 با ربات</b> (آسان، معمولی، سخت) و <b>🌐 آنلاین</b> با کد اتاق و گفتگوی 💬.<br>بزرگ‌نمایی: دکمه‌های <b>+ −</b>، دو انگشت، یا Ctrl + چرخ موس؛ <b>⤢</b> کل نقشه؛ <b>☁</b> جلوه‌های آب‌وهوا. هر وقت خواستید، <b>ⓘ راهنما</b> همهٔ قوانین را دارد.` },
+  ];
+}
+let introI = 0, introN = 0;
+function showIntro() {
+  const slides = introSlides(); introN = slides.length; introI = 0;
+  $('inSlides').innerHTML = slides.map((s, i) => `<section class="islide" data-i="${i}" aria-hidden="true"><div class="iart">${s.a}</div><h2>${s.t}</h2><p>${s.b}</p></section>`).join('');
+  $('inDots').innerHTML = slides.map((_, i) => `<button aria-label="مرحلهٔ ${fa(i + 1)}" onclick="introGo(${i})"></button>`).join('');
+  introGo(0, 0);
+  const d = $('intro'); if (!d.open) d.showModal();
+}
+function introGo(i, dir) {
+  if (i < 0) return;
+  if (i >= introN) return closeIntro();
+  dir = dir ?? Math.sign(i - introI); introI = i;
+  document.querySelectorAll('#inSlides .islide').forEach(s => {
+    const on = +s.dataset.i === i;
+    s.classList.toggle('on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (on) { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = ''; s.dataset.dir = dir < 0 ? 'back' : 'fwd'; s.scrollTop = 0; }
+  });
+  document.querySelectorAll('#inDots button').forEach((b, k) => b.classList.toggle('on', k === i));
+  $('inStep').textContent = `${fa(i + 1)} از ${fa(introN)}`;
+  $('inPrev').disabled = i === 0;
+  $('inNext').textContent = i === introN - 1 ? 'شروع بازی! ✓' : 'بعدی ←';
+}
+function closeIntro() {
+  try { localStorage.setItem(INTRO_KEY, 'seen'); } catch {}
+  const d = $('intro'); if (d.open) d.close();
+}
+(() => {
+  const d = $('intro');
+  d.addEventListener('cancel', () => { try { localStorage.setItem(INTRO_KEY, 'seen'); } catch {} });
+  d.addEventListener('keydown', e => {   // right-to-left: the left arrow goes forward
+    if (e.key === 'ArrowLeft') { e.preventDefault(); introGo(introI + 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); introGo(introI - 1); }
+  });
+  let sx = null, sy = 0;
+  d.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  d.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) introGo(introI + (dx > 0 ? 1 : -1));   // swipe right = next (right-to-left reading)
+  });
+})();
 
 /* ===================== BOT (player 2) ===================== */
 let botBusy = false;
@@ -1572,7 +1836,10 @@ function netStart() {
   netStatus('⏳ در حال اتصال به سرور…');
   return true;
 }
-const newCode = () => Array.from({ length:5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[crypto.getRandomValues(new Uint8Array(1))[0] % 32]).join('');
+const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const codeMap = code => { const i = CODE_ABC.indexOf(code[0]); return i < 0 ? MAP_ID : MAP_IDS[i % MAP_IDS.length]; };
+const newCode = () => { let c; do c = newCode0(); while (codeMap(c) !== MAP_ID); return c; };
+const newCode0 = () => Array.from({ length:5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[crypto.getRandomValues(new Uint8Array(1))[0] % 32]).join('');
 function hubWatch(relay, okMsg) {   // tells the player if no hub answers
   setTimeout(() => { if (NET.relay === relay && !relay.open) netStatus('⚠️ اتصال به سرور برقرار نشد. اینترنت این دستگاه را بررسی کنید؛ تلاش ادامه دارد…'); }, 15000);
   relay.on('open', () => { if (NET.relay === relay) okMsg(); });
@@ -1600,6 +1867,11 @@ function hostRoom() {
 function joinRoom() {
   const code = $('roomCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length < 5) return netStatus('کد پنج‌حرفی اتاق را وارد کنید.');
+  if (codeMap(code) !== MAP_ID) {   // this room plays on the other map: load it, then join
+    try { sessionStorage.setItem('jahangosha.join', JSON.stringify({ code, name: $('name0').value })); localStorage.setItem('jahangosha.map', codeMap(code)); } catch {}
+    netStatus(`⏳ این اتاق روی نقشهٔ ${MAP_INFO[codeMap(code)].name} است؛ در حال بارگذاری نقشه…`);
+    netClose(true); return setTimeout(() => location.reload(), 300);
+  }
   setupDlg.dataset.role = 'guest'; setMode('online');
   if (!netStart()) return;
   const relay = NET.relay = new Relay(code, 'g');
@@ -1686,6 +1958,7 @@ function onNet(m) {
 }
 function sanitize(s) {   // the other device is not trusted with HTML: names and log lines are cleaned
   if (!s || !s.owner || !s.armies || !Array.isArray(s.players) || s.players.length !== 2) return null;
+  if ((s.map || 'world') !== MAP_ID) return null;
   if (!IDS.every(id => [0,1,2].includes(s.owner[id]) && Number.isInteger(s.armies[id]))) return null;
   s.players.forEach(pl => { pl.name = clean(pl.name); pl.cards = (pl.cards || []).filter(c => c && CARD_SYM[c.type] && (c.terr === null || TERR[c.terr])); });
   ['sel','tgt'].forEach(k => { if (s[k] && !TERR[s[k]]) s[k] = null; });
@@ -1722,7 +1995,7 @@ window.addEventListener('pagehide', () => netClose());
 /* ===================== MAP DRAWING ===================== */
 /* ===================== SCENERY (looks only, no effect on play) ===================== */
 // [type, lon, lat, size]: placed clear of every soldier, badge and name
-const DECOR = [
+const DECOR = MAPDEF.decor || [
   ['mountain',-123.7,42.8,1], ['mountain',-102.2,53.2,0.9], ['mountain',-70.2,-22.4,1], ['mountain',9.9,35.8,0.85], ['mountain',75.6,53.8,0.77],
   ['mountain',59.5,54,0.8], ['mountain',5.4,29.1,0.8], ['mountain',46.6,11.4,0.68], ['mountain',86.2,51.4,0.65], ['mountain',149.3,-35.3,0.8],
   ['mountain',7.8,61.7,0.75], ['mountain',53.4,48.3,0.75], ['mountain',47.1,48,0.7], ['palms',-63.2,-16.3,1], ['palms',13.5,-15.4,1],
@@ -1848,17 +2121,21 @@ ${CARD_DEFS}
 <path d="M5 3.6L6 5.3L7.9 5.4L6.5 6.6L7 8.4L5.4 7.3L3.9 8.3L4.4 6.5L3 5.3L4.9 5.3Z" fill="#fff6cf" stroke="none"/>
 </g>
 <pattern id="grid" width="58" height="68" x="10" y="20" patternUnits="userSpaceOnUse"><path d="M58 0H0V68" fill="none" stroke="#a9d8e6" opacity=".16"/></pattern>
+${MAP_FIGS}
 </defs>`;
 const FIGURE = ['infantry', 'guard', 'militia'];   // player 1 rifleman, player 2 guardsman, neutral hooded archer
-const TIERS = { 1:{ pos:[[-4,-6]], bx:3 }, 2:{ pos:[[-10,-7],[-1,-6]], bx:6 }, 3:{ pos:[[-6,-11],[-12,-5],[0,-5]], bx:8 } };
+// 1–4 soldiers: one rifleman · 5–7: two · 8–10: a horseman · 11 or more: a cannon
+const TIERS = { 1:{ pos:[[-4,-6]], bx:3 }, 2:{ pos:[[-10,-7],[-1,-6]], bx:6 }, 3:{ fig:'cavalry', pos:[[-4,-6]], bx:10 }, 4:{ fig:'cannon', pos:[[-4,-5]], bx:11 } };
 
 function buildMap() {
   const svg = $('map');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   let h = figureDefs + `<rect width="${W}" height="${H}" fill="url(#grid)"/>`;
   h += `<g fill="#a8d1dc" opacity=".55" font-size="16" text-anchor="middle" font-weight="bold" pointer-events="none">
-          ${[[[-135.6,4.6],"اقیانوس آرام"],[[176.9,-4.2],"اقیانوس آرام"],[[-42,24],"اقیانوس اطلس"],[[78,-24],"اقیانوس هند"]]
+          ${(MAPDEF.labels || [[[-135.6,4.6],"اقیانوس آرام"],[[176.9,-4.2],"اقیانوس آرام"],[[-42,24],"اقیانوس اطلس"],[[78,-24],"اقیانوس هند"]])
             .map(([ll,t]) => { const [x,y] = P(ll); return `<text x="${x}" y="${y}">${t}</text>`; }).join("")}</g>`;
+  h += LAND.filter(L => !L.group.length).map(L => `<path class="foreign" d="${polyD(L.pts)}"/>`).join('');
+  h += (MAPDEF.countries || []).map(([ll, t]) => { const [x, y] = P(ll); return `<text class="country" x="${x}" y="${y}">${t}</text>`; }).join('');
   IDS.forEach(id => h += `<path class="terr" data-id="${id}" d="${CELLS[id]}" fill="${REGIONS[TERR[id].region].color}"/>`);
   h += LAKE.map(l => `<path d="${polyD(l)}" fill="#16506a" stroke="#d6f0f4" stroke-opacity=".3" stroke-width=".8" pointer-events="none"/>`).join('');
   h += '<g pointer-events="none">';
@@ -1908,10 +2185,10 @@ function ringClass(id) {
 function renderMap() {
   IDS.forEach(id => {
     const e = EL[id], n = S.armies[id], p = S.owner[id];
-    const tier = n >= 10 ? 3 : n >= 5 ? 2 : 1, T = TIERS[tier], w = n > 9 ? 20 : 14;
+    const tier = n > 10 ? 4 : n > 7 ? 3 : n >= 5 ? 2 : 1, T = TIERS[tier], w = n > 9 ? 20 : 14;
     const key = tier + '|' + p + '|' + n;
     if (e.key !== key) {
-      e.troops.innerHTML = (tier === 3 ? `<use href="#standard" transform="translate(-17 -35)" fill="${COLORS[p]}"/>` : '') + T.pos.map(([x,y]) => `<use href="#${FIGURE[p]}" transform="translate(${x} ${y}) scale(.5)" fill="url(#uniform${p})"/>`).join('');
+      e.troops.innerHTML = T.pos.map(([x,y]) => `<use href="#${T.fig || FIGURE[p]}" transform="translate(${x} ${y}) scale(.5)" fill="url(#uniform${p})"/>`).join('');
       e.rect.setAttribute('x', T.bx); e.rect.setAttribute('width', w); e.rect.setAttribute('fill', COLORS[p]);
       e.num.setAttribute('x', T.bx + w/2); e.num.textContent = fa(n);
       e.key = key;
@@ -2266,6 +2543,15 @@ function autoSetup() {
   log('بقیهٔ سربازهای اولیه به‌طور تصادفی چیده شدند.');
   beginTurn(0);
 }
+function pickMap(id) {
+  if (id === MAP_ID || !MAP_IDS.includes(id)) return;
+  if (NET.relay && !confirm('با عوض کردن نقشه، اتاق آنلاین فعلی بسته می‌شود. ادامه می‌دهید؟')) return;
+  try {
+    localStorage.setItem('jahangosha.map', id);
+    sessionStorage.setItem('jahangosha.reopen', JSON.stringify({ mode: setupMode, n0: $('name0').value, n1: $('name1').value }));
+  } catch {}
+  netClose(); location.reload();
+}
 function showSetup() {
   setMode(setupMode);
   $('setupCancel').hidden = !S;
@@ -2344,7 +2630,11 @@ function setZoom(z, cx, cy) {
 }
 /* While fingers or the wheel are still moving, the finished picture is only stretched (cheap for the graphics card);
    the map is redrawn sharp once, when the gesture ends. */
-let gest = null;
+let gest = null, moveT = 0;
+function mapMoving() {   // pause the weather while the map moves; it resumes a moment after it stops
+  if (!moveT) document.body.classList.add('moving');
+  clearTimeout(moveT); moveT = setTimeout(() => { moveT = 0; document.body.classList.remove('moving'); }, 220);
+}
 const ZLAYERS = ['map', 'terrain', 'wx'];
 function previewZoom(z, cx, cy, delay) {
   if (!gest) {
@@ -2353,6 +2643,7 @@ function previewZoom(z, cx, cy, delay) {
     gest = { ox: cx - r.left, oy: cy - r.top, cx, cy, z: ZOOM, timer: 0 };
   }
   gest.z = Math.min(ZMAX, Math.max(zoomMin(), z));
+  mapMoving();
   const t = `scale(${(gest.z / ZOOM).toFixed(4)})`, o = `${gest.ox}px ${gest.oy}px`;
   ZLAYERS.forEach(id => { const s = $(id).style; s.willChange = 'transform'; s.transformOrigin = o; s.transform = t; });
   clearTimeout(gest.timer);
@@ -2392,6 +2683,7 @@ function focusOn(ids) {   // scroll so these territories are in view (only moves
     // a mouse notch = 1.4× (like the + button); a touchpad pinch sends small steps and zooms smoothly
     previewZoom((gest ? gest.z : ZOOM) * Math.exp(-(Math.abs(e.deltaY) >= 50 ? Math.sign(e.deltaY) * .34 : e.deltaY * .01)), e.clientX, e.clientY, 180);
   }, { passive:false });
+  sea.addEventListener('scroll', mapMoving, { passive:true });
   // mouse drag pans the map; a drag is not a click on a territory
   let drag = null, noClick = false;
   sea.addEventListener('pointerdown', e => {
@@ -2432,6 +2724,7 @@ function focusOn(ids) {   // scroll so these territories are in view (only moves
    The land, seas and mountains are drawn a single time when the game opens. After that the browser only
    scales the finished picture, so zooming and scrolling stay smooth. Nothing here affects the game. */
 const TERRAIN = (() => {
+/*@pure*/
   // value noise
   const hash = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const sm = t => t * t * (3 - 2 * t);
@@ -2445,11 +2738,11 @@ const TERRAIN = (() => {
   const step = (a, b, v) => sm(clamp((v - a) / (b - a)));
   // soft membership of a lon/lat box (edges fade over `e` degrees)
   const box = (lon, lat, [x0, x1, y0, y1, s], e) => s * Math.min(step(x0 - e, x0 + e, lon), 1 - step(x1 - e, x1 + e, lon), step(y0 - e, y0 + e, lat), 1 - step(y1 - e, y1 + e, lat));
-  const DESERTS = [[-17,34,16,31,1],[34,58,14,31,1],[48,70,26,37,.75],[50,68,38,46,.55],[76,92,36,42,.95],[92,118,38,47,.8],[118,142,-32,-18,.95],
+  const DESERTS = MAPDEF.deserts || [[-17,34,16,31,1],[34,58,14,31,1],[48,70,26,37,.75],[50,68,38,46,.55],[76,92,36,42,.95],[92,118,38,47,.8],[118,142,-32,-18,.95],
     [112,124,-30,-20,.6],[12,25,-29,-17,.75],[-118,-103,26,37,.8],[-75,-67,-28,-14,.85],[-72,-64,-50,-38,.5],[68,74,24,30,.7],[39,50,-2,12,.45]];
-  const JUNGLES = [[-78,-46,-13,6,1],[8,30,-5,6,1],[95,155,-10,8,.9],[-84,-76,5,16,.6],[73,77,8,15,.45],[98,110,9,22,.55]];
+  const JUNGLES = MAPDEF.jungles || [[-78,-46,-13,6,1],[8,30,-5,6,1],[95,155,-10,8,.9],[-84,-76,5,16,.6],[73,77,8,15,.45],[98,110,9,22,.55]];
   // mountain ranges: [height, width in degrees, ...lon,lat points]
-  const RANGES = [
+  const RANGES = (MAPDEF.ranges || [
     [1,4,-150,62,-135,60,-125,53,-117,48,-112,43,-108,38,-106,33,-104,28], [.7,2,-123,48,-121,40,-117,35], [.7,2.5,-106,28,-103,22,-98,18],
     [1.15,2.4,-76,8,-78,0,-77,-8,-71,-16,-69,-25,-70,-35,-72,-45,-73,-52], [.45,2.5,-85,34,-79,38,-74,42,-69,46], [.35,4,-48,-15,-43,-20],
     [.95,1.5,-1,42.8,3,42.6], [.95,1.6,6,44.5,8,46,11,46.7,14,47], [.5,1.5,18,49,23,48.5,26,46], [.45,2,18,44,21,42.5,24,42],
@@ -2458,7 +2751,7 @@ const TERRAIN = (() => {
     [.65,2,86,50,92,49,98,47], [.8,1.5,78,36,88,36,96,36], [.5,1,131,32,136,35.5,140,38,141,41], [.6,1.8,-9,31,-4,32.5,3,35,9,35.5],
     [.65,3,36,8,39,10,40,13], [.45,2.5,35,-2,33,-8,30,-12], [.5,2,28,-30,30,-27], [.4,2,145,-15,147,-22,150,-29,148,-37],
     [.6,1,168,-45,171,-43,175,-39], [.45,2,128,63,135,67,140,70], [.5,1.5,158,53,161,57], [.4,1.5,36,28,40,21,43,15], [.5,2.5,100,26,103,30,105,34],
-  ].map(([h, w, ...p]) => { const pts = []; for (let i = 0; i < p.length; i += 2) pts.push([p[i], p[i + 1]]);
+  ]).map(([h, w, ...p]) => { const pts = []; for (let i = 0; i < p.length; i += 2) pts.push([p[i], p[i + 1]]);
     const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
     return { h, w, pts, bb: [Math.min(...xs) - w * 3, Math.max(...xs) + w * 3, Math.min(...ys) - w * 3, Math.max(...ys) + w * 3] }; });
   function ridge(lon, lat) {
@@ -2499,7 +2792,7 @@ const TERRAIN = (() => {
   // map units back to lon/lat (undoes the Europe magnifier)
   function unwarp(x, y) {
     const dx = x - MAG.c[0], dy = y - OFFY - MAG.c[1], R = Math.hypot(dx, dy);
-    if (R < 1e-6) return [MAG.c[0] / 3.2 - 170, 84 - MAG.c[1] / 3.4];
+    if (R < 1e-6) return [MAG.c[0] / PROJ.kx + PROJ.lon0, PROJ.lat0 - MAG.c[1] / PROJ.ky];
     const ux = dx / R, uy = dy / R, g = (ux / MAG.sx) ** 2 + (uy / MAG.sy) ** 2;
     let r = R / (1 + MAG.k);
     for (let i = 0; i < 8; i++) {
@@ -2507,20 +2800,8 @@ const TERRAIN = (() => {
       r -= f / fp;
     }
     const px = MAG.c[0] + ux * r, py = MAG.c[1] + uy * r;
-    return [px / 3.2 - 170, 84 - py / 3.4];
+    return [px / PROJ.kx + PROJ.lon0, PROJ.lat0 - py / PROJ.ky];
   }
-  const landPath = new Path2D(LAND.map(L => polyD(L.pts)).join(''));
-  const lakePath = new Path2D(LAKE.map(l => polyD(l)).join(''));
-  // big rivers, drawn as thin water lines on the land
-  const RIVERS = [
-    [-78,-4,-73,-3.6,-67,-3,-60,-3.2,-55,-2.2,-50,-1], [-95,47,-91,43,-90,38,-89.5,33,-90.5,29.6], [-111,46,-104,47,-98,45,-95,41,-90.5,38.8],
-    [31,-2,32,4,32.5,10,32.6,15.6,33.5,19,31.5,23,31,26,31.2,30.6], [26,-8,25,-2,22,1.5,18,2,16,-1.5,13,-6], [-10,11,-4,14.5,0,16.5,4,13,6.2,8,6.3,4.6],
-    [36,57,44,56.3,49,55.4,48.6,52,46,48.4,47.6,46.3], [92,33,98,29,104,29.3,112,30.3,118,31,121.4,31.6], [96,35,104,37.3,110,40.4,111.6,36,118.6,37.6],
-    [79,30.5,82,26.3,86,25.4,89,24,90.4,22.4], [75,35,72,31.3,70.4,28,68.2,24.4], [39,38.6,40.4,35,43.6,33,47.6,30.6], [9,48.2,16,48.2,19,47.4,21,45,24.5,43.8,29.4,45.2],
-    [95,32,99,24.5,102,18,105.4,15,106.4,10.2], [87,50,83,55,76.4,60.6,69.4,61.6,66.6,66.4], [92,52,92.4,58,88,63,86.4,68,83.8,71.2], [106,55,112,58,122,61,128,64,126.8,70,127,72.2],
-    [-48,-18,-52,-22,-55,-27,-59,-31,-58.4,-34.2], [148,-36,143,-35,139.6,-35.4], [-79,43.6,-75,45,-71,46.8,-67,49], [-135,62,-145,65.4,-155,64.6,-163.6,62.6],
-    [-118,61,-123,64,-130,67.4,-135,69], [24,-13,26,-17.4,30,-16,35,-18,36.4,-18.8], [-67,4,-66,7,-61.8,8.6],
-  ];
   const ridged = (x, y) => {   // sharp crests and valleys
     let s = 0, a = .55, f = 1, w = 1;
     for (let o = 0; o < 4; o++) { let n = 1 - Math.abs(vnoise(x * f, y * f) * 2 - 1); n *= n * w; w = Math.min(1, n * 1.6); s += n * a; f *= 2.1; a *= .5; }
@@ -2529,7 +2810,7 @@ const TERRAIN = (() => {
   const yieldNow = () => new Promise(r => setTimeout(r, 0));
   // fields: a coarse grid (2 map units) for climate, then a fine grid (1 unit) for relief and surface detail.
   // The work is split into slices so the page keeps responding while it paints.
-  async function fields(res = 1) {
+  async function fieldsRaw(res = 1, inWorker = false) {
     const CW = Math.ceil(W / 2) + 1, CH = Math.ceil(H / 2) + 1, cn = CW * CH;
     const LON = new Float32Array(cn), LAT = new Float32Array(cn), COL = new Float32Array(cn * 3), DES = new Float32Array(cn), JUN = new Float32Array(cn), RNG = new Float32Array(cn);
     const sea = new Uint8ClampedArray(cn * 4);
@@ -2548,7 +2829,7 @@ const TERRAIN = (() => {
         const deep = .55 + n1 * .45;
         sea[i * 4] = 9 + 10 * deep; sea[i * 4 + 1] = 36 + 22 * deep; sea[i * 4 + 2] = 54 + 26 * deep; sea[i * 4 + 3] = 255;
       }
-      if (performance.now() - t > 24) { await yieldNow(); t = performance.now(); }
+      if (!inWorker && performance.now() - t > 24) { await yieldNow(); t = performance.now(); }
     }
     const FW = Math.round(W / res) + 1, FH = Math.round(H / res) + 1, fn = FW * FH, E = new Float32Array(fn), land = new Uint8ClampedArray(fn * 4);
     const at = (arr, x, y) => {   // bilinear read of a coarse field at fine position
@@ -2562,7 +2843,7 @@ const TERRAIN = (() => {
         if (r > .015) e += r * (.35 + .95 * ridged(lon * .42 + 40, lat * .42 + 9));
         E[y * FW + x] = e;
       }
-      if (performance.now() - t > 24) { await yieldNow(); t = performance.now(); }
+      if (!inWorker && performance.now() - t > 24) { await yieldNow(); t = performance.now(); }
     }
     const c = [0, 0, 0];
     for (let y = 0; y < FH; y++) {
@@ -2598,10 +2879,47 @@ const TERRAIN = (() => {
         const shade = Math.max(.38, Math.min(1.65, 1 + (sx + sy) * 3.2 - Math.hypot(sx, sy) * 1.1));
         land[i * 4] = c[0] * shade; land[i * 4 + 1] = c[1] * shade; land[i * 4 + 2] = c[2] * shade; land[i * 4 + 3] = 255;
       }
-      if (performance.now() - t > 24) { await yieldNow(); t = performance.now(); }
+      if (!inWorker && performance.now() - t > 24) { await yieldNow(); t = performance.now(); }
     }
-    const toCanvas = (data, w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').putImageData(new ImageData(data, w, h), 0, 0); return cv; };
-    return { land: toCanvas(land, FW, FH), sea: toCanvas(sea, CW, CH), lw: (FW - 1) * res + 1, lh: (FH - 1) * res + 1 };
+    return { land, sea, FW, FH, CW, CH, lw: (FW - 1) * res + 1, lh: (FH - 1) * res + 1 };
+  }
+/*@endpure*/
+  const landPath = new Path2D(LAND.map(L => polyD(L.pts)).join(''));
+  const lakePath = new Path2D(LAKE.map(l => polyD(l)).join(''));
+  // big rivers, drawn as thin water lines on the land
+  const RIVERS = MAPDEF.rivers || [
+    [-78,-4,-73,-3.6,-67,-3,-60,-3.2,-55,-2.2,-50,-1], [-95,47,-91,43,-90,38,-89.5,33,-90.5,29.6], [-111,46,-104,47,-98,45,-95,41,-90.5,38.8],
+    [31,-2,32,4,32.5,10,32.6,15.6,33.5,19,31.5,23,31,26,31.2,30.6], [26,-8,25,-2,22,1.5,18,2,16,-1.5,13,-6], [-10,11,-4,14.5,0,16.5,4,13,6.2,8,6.3,4.6],
+    [36,57,44,56.3,49,55.4,48.6,52,46,48.4,47.6,46.3], [92,33,98,29,104,29.3,112,30.3,118,31,121.4,31.6], [96,35,104,37.3,110,40.4,111.6,36,118.6,37.6],
+    [79,30.5,82,26.3,86,25.4,89,24,90.4,22.4], [75,35,72,31.3,70.4,28,68.2,24.4], [39,38.6,40.4,35,43.6,33,47.6,30.6], [9,48.2,16,48.2,19,47.4,21,45,24.5,43.8,29.4,45.2],
+    [95,32,99,24.5,102,18,105.4,15,106.4,10.2], [87,50,83,55,76.4,60.6,69.4,61.6,66.6,66.4], [92,52,92.4,58,88,63,86.4,68,83.8,71.2], [106,55,112,58,122,61,128,64,126.8,70,127,72.2],
+    [-48,-18,-52,-22,-55,-27,-59,-31,-58.4,-34.2], [148,-36,143,-35,139.6,-35.4], [-79,43.6,-75,45,-71,46.8,-67,49], [-135,62,-145,65.4,-155,64.6,-163.6,62.6],
+    [-118,61,-123,64,-130,67.4,-135,69], [24,-13,26,-17.4,30,-16,35,-18,36.4,-18.8], [-67,4,-66,7,-61.8,8.6],
+  ];
+  /* The heavy maths runs in a background worker built from the code between the markers above,
+     so zooming and playing never wait for it. If workers are unavailable it runs here, in slices. */
+  const toCanvas = (data, w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').putImageData(new ImageData(data, w, h), 0, 0); return cv; };
+  let worker, jobs = 0; const pending = {};
+  function startWorker() {
+    try {
+      const code = [...document.scripts].map(s => s.textContent).find(s => s.includes('/*@' + 'endpure*/'));
+      const pure = code.slice(code.indexOf('/*@' + 'pure*/'), code.indexOf('/*@' + 'endpure*/'));
+      const env = `const W = ${W}, H = ${H}, OFFY = ${OFFY}, MAG = ${JSON.stringify(MAG)}, PROJ = ${JSON.stringify(PROJ)},
+        MAPDEF = ${JSON.stringify({ deserts: MAPDEF.deserts, jungles: MAPDEF.jungles, ranges: MAPDEF.ranges })};\n`;
+      const url = URL.createObjectURL(new Blob([env, pure, `
+        onmessage = async e => { const r = await fieldsRaw(e.data.res, true); postMessage({ id: e.data.id, r }, [r.land.buffer, r.sea.buffer]); };`], { type: 'text/javascript' }));
+      const w = new Worker(url);
+      w.onmessage = e => { const p = pending[e.data.id]; delete pending[e.data.id]; p && p.ok(e.data.r); };
+      w.onerror = e => { e.preventDefault(); worker = null; Object.values(pending).forEach(p => p.fail()); };
+      return w;
+    } catch { return null; }
+  }
+  async function fields(res = 1) {
+    if (worker === undefined) worker = startWorker();
+    let r = null;
+    if (worker) r = await new Promise(ok => { const id = ++jobs; pending[id] = { ok, fail: () => ok(null) }; worker.postMessage({ id, res }); });
+    if (!r) r = await fieldsRaw(res);
+    return { land: toCanvas(r.land, r.FW, r.FH), sea: toCanvas(r.sea, r.CW, r.CH), lw: r.lw, lh: r.lh };
   }
   function grainTile() {   // fine speckle so the land does not look smooth when zoomed in
     const t = document.createElement('canvas'); t.width = t.height = 128;
@@ -2678,7 +2996,7 @@ function paintTerrain() {
 }
 
 /* ----- weather: plain HTML layers animated only with transform and opacity (handled by the graphics card) ----- */
-const AMBIENT_CLOUDS = [[-150,12,1.2],[-38,32,1],[-20,-15,.9],[70,-28,1.2],[160,-22,1],[-112,-32,1],[2,-42,1.1],[95,-42,.9],[-168,38,.8],[140,24,.9]];
+const AMBIENT_CLOUDS = MAPDEF.clouds || [[-150,12,1.2],[-38,32,1],[-20,-15,.9],[70,-28,1.2],[160,-22,1],[-112,-32,1],[2,-42,1.1],[95,-42,.9],[-168,38,.8],[140,24,.9]];
 function buildWeather() {
   const pct = ll => { const [x, y] = P(ll); return `left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%`; };
   const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
@@ -2717,5 +3035,16 @@ try {
     IDS.forEach(id => { if (S.armies[id] < 1) S.armies[id] = 1; });
   }
 } catch {}
+document.querySelector('.subtitle').textContent = MAP_INFO[MAP_ID].sub;
+$('mapSeg').innerHTML = MAP_IDS.map(m => `<button type="button" class="${m === MAP_ID ? 'on' : ''}" aria-pressed="${m === MAP_ID}" onclick="pickMap('${m}')"><i>${MAP_INFO[m].icon}</i><span>نقشهٔ ${MAP_INFO[m].name}<small>${m === 'iran' ? '۳۰ استان در ۶ منطقه' : '۶۰ سرزمین در ۷ قاره'}</small></span></button>`).join('');
+document.title = 'جهان‌گشا | ' + MAP_INFO[MAP_ID].sub;
+if (MAP_ID === 'iran') { const r = $('startArmies'); r.min = 18; r.max = 40; r.value = 25; $('startArmiesVal').textContent = fa(25); }
 if (S) render(); else showSetup();
+try {
+  const re = JSON.parse(sessionStorage.getItem('jahangosha.reopen') || 'null'), jn = JSON.parse(sessionStorage.getItem('jahangosha.join') || 'null');
+  sessionStorage.removeItem('jahangosha.reopen'); sessionStorage.removeItem('jahangosha.join');
+  if (re) { if (!setupDlg.open) showSetup(); $('name0').value = clean(re.n0); $('name1').value = clean(re.n1); if (['local','bot','online'].includes(re.mode)) setMode(re.mode); }
+  if (jn && typeof jn.code === 'string') { if (!setupDlg.open) showSetup(); $('name0').value = clean(jn.name); $('roomCode').value = jn.code.slice(0, 8); joinRoom(); }
+} catch {}
+try { if (localStorage.getItem(INTRO_KEY) !== 'seen') showIntro(); } catch { showIntro(); }
 </script></body></html>
