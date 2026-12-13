@@ -364,6 +364,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   .layout{display:block}
   .board{position:fixed;inset:0;border:none;border-radius:0;z-index:1;background:#0a2536}
   .sea{flex:1;max-height:none!important;border:none;padding:var(--topH,56px) 0 var(--barH,150px)}
+  .sea.zoom{display:block}   /* zoomed in: plain block layout, so the space under the bottom bar can be scrolled to */
   #map{min-width:820px}
   .zoomCtl{bottom:calc(var(--barH,150px) + 12px);left:10px}
   #botCap{top:calc(var(--topH,56px) + 8px);font-size:13px}
@@ -462,6 +463,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
     <div class="d-flex align-items-center justify-content-between">
       <b class="cap gold" id="handTitle">کارت‌ها</b>
       <div class="d-flex gap-2">
+        <button class="btn btn-sm py-1 px-2" id="useBtn" onclick="useCard()" hidden></button>
         <button class="btn btn-sm py-1 px-2" id="tradeBtn" onclick="tradeSelected()" disabled>معاوضه</button>
         <button class="btn btn-sm py-1 px-2 mClose" onclick="closeSheet()" aria-label="بستن">✕</button>
       </div>
@@ -593,7 +595,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <h2>راهنمای بازی</h2>
   <p>هدف، گرفتن <b class="gold">همهٔ سرزمین‌های حریف</b> است. لازم نیست سرزمین‌های بی‌طرف را فتح کنید.</p>
   <h3>حالت‌های بازی</h3>
-  <p><b>👥 دو نفره:</b> دو نفر به نوبت با همین دستگاه بازی می‌کنند.<br><b>🤖 با ربات:</b> شما بازیکن ۱ هستید و ربات بازیکن ۲؛ ربات «آسان» بی‌برنامه حمله می‌کند، «معمولی» روی یک قاره تمرکز می‌کند و «سخت» از قاره‌هایش دفاع می‌کند و پاداش قارهٔ شما را می‌شکند.<br><b>🌐 آنلاین:</b> یک نفر «ساختن اتاق» را می‌زند و کد پنج‌حرفی را برای دیگری می‌فرستد؛ او کد را وارد می‌کند و «پیوستن» را می‌زند. میزبان بازیکن ۱ است و تنظیمات بازی را انتخاب می‌کند. هر دو دستگاه باید به اینترنت وصل باشند. بازی آنلاین ذخیره نمی‌شود. در بازی آنلاین با دکمهٔ 💬 کنار نقشه می‌توانید با حریف گفتگو کنید.</p>
+  <p><b>👥 دو نفره:</b> دو نفر به نوبت با همین دستگاه بازی می‌کنند.<br><b>🤖 با ربات:</b> شما بازیکن ۱ هستید و ربات بازیکن ۲؛ ربات «آسان» بی‌برنامه حمله می‌کند، «معمولی» روی یک قاره تمرکز می‌کند و «سخت» از قاره‌هایش دفاع می‌کند و پاداش قارهٔ شما را می‌شکند.<br><b>🌐 آنلاین:</b> یک نفر «ساختن اتاق» را می‌زند و کد پنج‌حرفی را برای دیگری می‌فرستد؛ او کد را وارد می‌کند و «پیوستن» را می‌زند. میزبان بازیکن ۱ است و تنظیمات بازی را انتخاب می‌کند. هر دو دستگاه باید به اینترنت وصل باشند (هر شبکه‌ای: وای‌فای یا اینترنت گوشی). ارتباط رمزنگاری می‌شود و اگر لحظه‌ای قطع شود، خودبه‌خود دوباره برقرار می‌شود. بازی آنلاین ذخیره نمی‌شود. در بازی آنلاین با دکمهٔ 💬 کنار نقشه می‌توانید با حریف گفتگو کنید.</p>
   <h3>چیدمان اولیه</h3>
   <p>در آغاز، کل نقشه نشان داده می‌شود، سپس سرزمین‌ها بُر می‌خورند و به‌طور تصادفی میان بازیکنان پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، هر بازیکن و ارتش بی‌طرف حدود یک‌سوم نقشه را می‌گیرند و هر سرزمین بی‌طرف ۲ سرباز دارد. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند: هر دو بازیکن تعداد برابری دژ می‌گیرند (این سربازها جدا از سربازهای اولیه است) و حدود یک‌سوم سرزمین‌های بی‌طرف هم ۳ سرباز دارند. روی هر سرزمین شما ۱ سرباز قرار می‌گیرد؛ سپس بازیکنان به نوبت باقی سربازهای اولیه را سه‌تا‌سه‌تا می‌چینند. بازیکن ۱ نوبت اول را بازی می‌کند.</p>
   <h3>۱. تقویت</h3>
@@ -603,6 +605,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <h3>کارت‌ها</h3>
   <p>در هر نوبتی که دست‌کم یک سرزمین بگیرید، در پایان نوبت <b>یک</b> کارت می‌گیرید. هر کارت یک نماد دارد: 🪖 پیاده‌نظام، 🐎 سواره‌نظام یا 💣 توپخانه؛ ۲ کارت جوکر (★) هم هست.
   دست معتبر: ۳ نماد یکسان، یا از هر نماد یکی، یا هر ۲ کارت با یک جوکر. معاوضه فقط در مرحلهٔ تقویت ممکن است و ارزشش با هر معاوضه در بازی بالا می‌رود: ۴، ۶، ۸، ۱۰، ۱۲، ۱۵ و سپس هر بار ۵ تا بیشتر.
+  <b>استفادهٔ تکی:</b> در مرحلهٔ تقویت می‌توانید فقط یک کارت را که سرزمینش مال شماست انتخاب کنید و دکمهٔ «+…» را بزنید؛ آن‌وقت فقط سربازهای همان سرزمین زیاد می‌شود: 🪖 پیاده‌نظام ۱، 🐎 سواره‌نظام ۲ و 💣 توپخانه ۳ سرباز. کارت مصرف می‌شود. جوکر فقط در معاوضهٔ سه‌تایی به کار می‌آید.<br>
   اگر یکی از کارت‌های معاوضه‌شده سرزمینی از خودتان را نشان دهد، ۲ سرباز اضافه همان‌جا قرار می‌گیرد. با ۵ کارت یا بیشتر باید معاوضه کنید.</p>
   <h3>فروش سرزمین</h3>
   <p>در مرحلهٔ تقویت، در فهرست «سرزمین‌ها» (بخش کارت‌ها) با دکمهٔ 💰 می‌توانید یکی از سرزمین‌هایتان را بفروشید. سرزمین با همهٔ سربازانش به <b>ارتش بی‌طرف</b> می‌رسد و نصف آن سربازها (گرد به بالا) به نیروی تازهٔ شما اضافه می‌شود. در هر نوبت هر تعداد سرزمین را می‌توانید بفروشید، به شرط آن‌که سرزمین فروخته‌شده با دست‌کم یکی دیگر از سرزمین‌های شما هم‌مرز باشد (مثلاً اگر عراق و ایران مال شما باشد، ایران را می‌توانید بفروشید). به سرزمینی که همین نوبت فروخته‌اید (با نشان ⏳) تا نوبت بعدی‌تان نمی‌توانید حمله کنید. با زدن نام هر سرزمین در فهرست، نقشه به آن می‌رود.</p>
@@ -611,7 +614,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <p>مهاجم ۱ تا ۳ تاس می‌ریزد (حداکثر تعداد سربازها منهای یک). مدافع ۱ تاس، یا با ۲ سرباز یا بیشتر ۲ تاس می‌ریزد. بزرگ‌ترین تاس‌ها و سپس دومی‌ها جفت‌جفت مقایسه می‌شوند؛ در هر جفت تاس کوچک‌تر یک سرباز از دست می‌دهد و <b>تساوی به نفع مدافع است</b>.</p>
   <p>پس از فتح، دست‌کم به تعداد تاس‌های آخرین حمله سرباز وارد سرزمین تازه می‌شود. «حملهٔ سریع» آن‌قدر با بیشترین تاس حمله می‌کند تا سرزمین فتح شود یا فقط ۱ سرباز بماند. ارتش بی‌طرف هرگز حمله نمی‌کند.</p>
   <h3>۳. جابه‌جایی</h3>
-  <p>یک بار در هر نوبت می‌توانید بین دو سرزمین خود که از راه سرزمین‌های خودتان به هم وصل‌اند سرباز جابه‌جا کنید (دست‌کم ۱ سرباز در مبدأ بماند). برای صرف‌نظر، «پایان نوبت» را بزنید.</p>
+  <p>در این مرحله هر چند بار که بخواهید می‌توانید بین دو سرزمین خود که از راه سرزمین‌های خودتان به هم وصل‌اند سرباز جابه‌جا کنید (دست‌کم ۱ سرباز در مبدأ بماند). هر بار مبدأ، مقصد و تعداد را انتخاب کنید و «جابه‌جایی» را بزنید؛ وقتی کارتان تمام شد «پایان نوبت» را بزنید.</p>
   <h3>نمایش سربازها</h3>
   <p>هر بازیکن سرباز ویژهٔ خودش را دارد: بازیکن ۱ تفنگدار کلاه‌خوددار و بازیکن ۲ نگهبان نیزه‌دار با سپر؛ ارتش بی‌طرف کماندار شنل‌پوش خاکستری است. این تفاوت فقط ظاهری است و قدرت همه یکسان است. کوه‌ها، جنگل‌ها، بیابان‌ها، برف، باران و باد روی نقشه فقط برای زیبایی‌اند و اثری در بازی ندارند. عدد کنار سرباز تعداد نیروهاست. از ۵ نیرو به بالا دو سرباز و از ۱۰ به بالا سه سرباز با پرچم نمایش داده می‌شود. برای بزرگ‌نمایی و کوچک‌نمایی از دکمه‌های + و − گوشهٔ نقشه، Ctrl + چرخ موس (یا باز و بسته کردن دو انگشت روی تاچ‌پد و گوشی) استفاده کنید؛ چرخ موس به‌تنهایی صفحه را پایین و بالا می‌برد؛ ⤢ کل نقشه را نشان می‌دهد و ☁ جلوه‌های آب‌وهوا را برای دستگاه‌های ضعیف‌تر خاموش و روشن می‌کند. نقشه را با کشیدن موس یا انگشت جابه‌جا کنید. اروپا و خاورمیانه بزرگ‌تر کشیده شده‌اند تا سرزمین‌های کوچکشان راحت‌تر دیده شوند.</p>
   <button class="btn primary w-100 mt-2" onclick="rules.close()">بازگشت به بازی</button>
@@ -862,7 +865,7 @@ function log(html) { S.log.unshift([S.cur, S.turn, html]); if (S.log.length > 40
 
 /* ===================== TURN FLOW ===================== */
 function beginTurn(p) {
-  S.cur = p; S.turn++; S.phase = 'reinforce'; S.sold = [];
+  S.cur = p; S.turn++; S.phase = 'reinforce'; S.sold = []; S.moves = 0;
   S.reinf = income(p); S.sel = S.tgt = null; S.conquered = false; S.lastDice = null;
   pickedCards.clear();
   const regs = regionsOwned(p).map(r=>REGIONS[r].name);
@@ -908,7 +911,9 @@ function act() {
       const n = Math.min(Math.max(1, qty), S.armies[S.sel]-1);
       S.armies[S.sel] -= n; S.armies[S.tgt] += n;
       log(`${fa(n)} سرباز از ${tname(S.sel)} به ${tname(S.tgt)} فرستاد.`);
-      return endTurn();
+      floatText(S.tgt, '+' + fa(n));
+      S.moves = (S.moves || 0) + 1; S.sel = S.tgt = null;   // keep moving as often as you like; the turn ends with «پایان نوبت»
+      return render();
     }
     case 'over': return showSetup();
   }
@@ -1084,6 +1089,24 @@ function tradeSelected(byBot) {
   idx.forEach(i => S.discard.push(hand.splice(i,1)[0]));
   pickedCards.clear();
   log(msg); render(); closeSheet();
+}
+
+/* one card on its own territory: its soldiers go straight there (only that territory changes) */
+const CARD_POWER = { inf:1, cav:2, art:3 };
+function singleCard() {   // the one picked card, if it can be used right now
+  if (!S || S.phase !== 'reinforce' || S.busy || locked() || pickedCards.size !== 1) return null;
+  const i = [...pickedCards][0], c = S.players[S.cur].cards[i];
+  return c && c.terr && CARD_POWER[c.type] && S.owner[c.terr] === S.cur ? { i, c } : null;
+}
+function useCard() {
+  const u = singleCard(); if (!u) return;
+  const { i, c } = u, n = CARD_POWER[c.type];
+  S.armies[c.terr] += n;
+  S.discard.push(S.players[S.cur].cards.splice(i, 1)[0]);
+  pickedCards.clear();
+  log(`کارت ${CARD_NAME[c.type]} ${tname(c.terr)} را به کار برد: ${fa(n)} سرباز به ${tname(c.terr)} اضافه شد.`);
+  floatText(c.terr, '+' + fa(n) + ' ' + CARD_SYM[c.type]);
+  render(); closeSheet(); goToTerr(c.terr);
 }
 
 /* ===================== BOT (player 2) ===================== */
@@ -1307,98 +1330,246 @@ async function botTurn(force) {   // force: let the bot play whoever is on turn 
   }
 }
 
-/* ===================== ONLINE (WebRTC through PeerJS) ===================== */
-const NET = { peer:null, conn:null, me:0, last:'', applying:false, guestName:'', seen:0, beat:0 };
-const PEER_URL = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-function loadPeer() {
-  return window.Peer ? Promise.resolve() : new Promise((ok, fail) => {
-    const s = document.createElement('script');
-    s.src = PEER_URL; s.onload = ok; s.onerror = fail;
-    document.head.appendChild(s);
-  });
-}
+/* ===================== ONLINE (encrypted relay through public message hubs) =====================
+   A direct phone-to-laptop link often fails (mobile data, Wi-Fi that hides devices from each other).
+   So both devices talk through public MQTT hubs over a normal secure web connection, which works on any network.
+   Several hubs are used at once, so one hub being down does not matter; duplicates are dropped.
+   Everything is encrypted with a key made from the room code, so the hubs cannot read or change it. */
+const RELAY_HUBS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker-cn.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+const NET = { relay:null, conn:null, me:0, last:'', applying:false, guestName:'', seen:0, beat:0, stale:false, waitT:0 };
 const netStatus = html => $('netStatus').innerHTML = html;
 function toast(msg, ms = 3500) {
   const t = $('toast'); t.innerHTML = msg; t.classList.add('show');
   clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), ms);
 }
+const TE = new TextEncoder(), TD = new TextDecoder();
+async function roomKeys(code) {
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', TE.encode('jahangosha/room/' + code)));
+  const topic = 'jahangosha/v2/' + [...hash.slice(0, 16)].map(b => b.toString(16).padStart(2, '0')).join('');
+  const base = await crypto.subtle.importKey('raw', TE.encode('jahangosha:' + code), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:TE.encode('jahangosha-relay-v2'), iterations:60000, hash:'SHA-256' },
+    base, { name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+  return { topic, key };
+}
+async function squeeze(bytes, on) {   // deflate when the browser can, so big boards stay small
+  if (typeof CompressionStream === 'undefined') return null;
+  const s = new Blob([bytes]).stream().pipeThrough(on ? new CompressionStream('deflate-raw') : new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+// --- a tiny MQTT 3.1.1 client (publish/subscribe, QoS 0) over one WebSocket
+const mqStr = s => { const b = TE.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+function mqPacket(head, body) {
+  const len = []; let n = body.length;
+  do { let d = n % 128; n = Math.floor(n / 128); if (n) d |= 128; len.push(d); } while (n);
+  const out = new Uint8Array(1 + len.length + body.length);
+  out[0] = head; out.set(len, 1); out.set(body, 1 + len.length); return out;
+}
+class Hub {
+  constructor(url, topic, onMsg, onUp) {
+    Object.assign(this, { url, topic, onMsg, onUp, ws:null, up:false, dead:false, buf:new Uint8Array(0), retry:2000, ping:0, timer:0 });
+    this.connect();
+  }
+  connect() {
+    if (this.dead) return;
+    clearTimeout(this.timer); clearInterval(this.ping);
+    let ws; try { ws = new WebSocket(this.url, 'mqtt'); } catch { return this.later(); }
+    this.ws = ws; this.up = false; this.buf = new Uint8Array(0); ws.binaryType = 'arraybuffer';
+    const guard = setTimeout(() => { if (!this.up) try { ws.close(); } catch {} }, 12000);
+    ws.onopen = () => {
+      const id = 'jg' + Math.random().toString(36).slice(2, 12);
+      ws.send(mqPacket(0x10, [0, 4, 77, 81, 84, 84, 4, 2, 0, 60, ...mqStr(id)]));
+    };
+    ws.onmessage = e => { const b = new Uint8Array(e.data), n = new Uint8Array(this.buf.length + b.length); n.set(this.buf); n.set(b, this.buf.length); this.buf = n; this.parse(); };
+    ws.onclose = ws.onerror = () => { clearTimeout(guard); if (this.ws !== ws) return; this.up = false; clearInterval(this.ping); this.ws = null; this.later(); };
+  }
+  later() { if (this.dead) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.connect(), this.retry); this.retry = Math.min(this.retry * 1.6, 15000); }
+  parse() {
+    for (;;) {
+      const b = this.buf; if (b.length < 2) return;
+      let len = 0, mul = 1, i = 1, d;
+      do { if (i >= b.length) return; d = b[i++]; len += (d & 127) * mul; mul *= 128; } while (d & 128);
+      if (b.length < i + len) return;
+      const type = b[0] >> 4, body = b.subarray(i, i + len);
+      this.buf = b.slice(i + len);
+      if (type === 2) {   // CONNACK
+        if (body[1] !== 0) { try { this.ws.close(); } catch {} return; }
+        this.ws.send(mqPacket(0x82, [0, 1, ...mqStr(this.topic + '/#'), 0]));
+      } else if (type === 9) {   // SUBACK: ready
+        this.up = true; this.retry = 2000;
+        this.ping = setInterval(() => { try { this.ws.send(new Uint8Array([0xC0, 0])); } catch {} }, 25000);
+        this.onUp(this);
+      } else if (type === 3) {   // PUBLISH
+        const tl = (body[0] << 8) | body[1], topic = TD.decode(body.subarray(2, 2 + tl));
+        const off = 2 + tl + (((b[0] >> 1) & 3) ? 2 : 0);
+        this.onMsg(topic, body.slice(off));
+      }
+    }
+  }
+  publish(topic, payload) { if (this.up) try { this.ws.send(mqPacket(0x30, [...mqStr(topic), ...payload])); } catch {} }
+  close() { this.dead = true; clearTimeout(this.timer); clearInterval(this.ping); const ws = this.ws; this.ws = null; this.up = false; try { ws && ws.send(new Uint8Array([0xE0, 0])); ws && ws.close(); } catch {} }
+}
+// --- one room link with the same shape the game already uses: open, send(obj), on('data'|'open'|'up'), close()
+class Relay {
+  constructor(code, role) {
+    Object.assign(this, { code, role, tag: Math.random().toString(36).slice(2, 10), seq: 0, hubs: [], ev: {}, seen: new Set(), peer: null,
+      lastState: 0, chain: Promise.resolve(), rx: Promise.resolve(), closed: false, opened: false });
+    this.ready = roomKeys(code).then(k => {
+      if (this.closed) return;
+      Object.assign(this, k);
+      this.hubs = RELAY_HUBS.map(u => new Hub(u, k.topic, (t, p) => this.receive(t, p), () => this.hubUp()));
+    });
+    this.wake = () => { if (document.visibilityState === 'visible') this.hubs.forEach(h => { if (!h.up && !h.dead) { h.retry = 500; h.connect(); } }); };
+    document.addEventListener('visibilitychange', this.wake); addEventListener('online', this.wake);
+  }
+  get open() { return !this.closed && this.hubs.some(h => h.up); }
+  get hubCount() { return this.hubs.filter(h => h.up).length; }
+  on(e, f) { (this.ev[e] ||= []).push(f); return this; }
+  emit(e, x) { (this.ev[e] || []).forEach(f => { try { f(x); } catch (err) { console.error(err); } }); }
+  hubUp() { if (!this.opened) { this.opened = true; this.emit('open'); } this.emit('up', this.hubCount); }
+  lock(tag) { if (this.peer !== tag) { this.peer = tag; this.lastState = 0; } }
+  send(obj) {
+    if (this.closed) return;
+    const seq = ++this.seq;
+    this.chain = this.chain.then(async () => {
+      const raw = TE.encode(JSON.stringify({ g: this.tag, s: seq, m: obj }));
+      const z = raw.length > 600 ? await squeeze(raw, true) : null;
+      const plain = z || raw, iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, this.key, plain));
+      const pkt = new Uint8Array(13 + ct.length); pkt[0] = z ? 1 : 0; pkt.set(iv, 1); pkt.set(ct, 13);
+      const topic = this.topic + '/' + this.role;
+      this.hubs.forEach(h => h.publish(topic, pkt));
+    }).catch(err => console.error(err));
+  }
+  receive(topic, pkt) {
+    if (this.closed || !topic.endsWith('/' + (this.role === 'h' ? 'g' : 'h')) || pkt.length < 14) return;
+    this.rx = this.rx.then(async () => {
+      let plain;
+      try { plain = new Uint8Array(await crypto.subtle.decrypt({ name:'AES-GCM', iv: pkt.slice(1, 13) }, this.key, pkt.slice(13))); }
+      catch { return; }   // not from this room, or altered on the way
+      if (pkt[0] === 1) plain = await squeeze(plain, false);
+      const msg = JSON.parse(TD.decode(plain));
+      if (!msg || typeof msg.g !== 'string' || !Number.isInteger(msg.s) || !msg.m) return;
+      if (this.peer && msg.g !== this.peer && msg.m.t !== 'hello') return;   // the room holds two players only
+      const id = msg.g + ':' + msg.s;
+      if (this.seen.has(id)) return;                  // the same message through another hub
+      this.seen.add(id); if (this.seen.size > 800) this.seen = new Set([...this.seen].slice(-400));
+      if (msg.m.t === 'state') { if (msg.s < this.lastState) return; this.lastState = msg.s; }   // never step back to an older board
+      this.emit('data', Object.assign(msg.m, { _from: msg.g }));
+    }).catch(() => {});
+  }
+  close() {
+    this.closed = true; this.hubs.forEach(h => h.close());
+    document.removeEventListener('visibilitychange', this.wake); removeEventListener('online', this.wake);
+  }
+}
 function netClose() {
-  const { conn, peer } = NET;
-  NET.conn = NET.peer = null; NET.last = ''; NET.guestName = '';
-  try { conn && conn.close(); } catch {}
-  try { peer && peer.destroy(); } catch {}
+  const { relay } = NET;
+  clearInterval(NET.beat); clearInterval(NET.waitT);
+  NET.relay = NET.conn = null; NET.last = ''; NET.guestName = ''; NET.stale = false;
+  try { relay && relay.close(); } catch {}
 }
-async function netStart() {
+function netStart() {
   netClose();
-  netStatus('در حال آماده‌سازی اتصال…');
-  try { await loadPeer(); return true; }
-  catch { netStatus('⚠️ ابزار اتصال بارگیری نشد. اینترنت این دستگاه را بررسی کنید.'); return false; }
+  if (!window.crypto || !crypto.subtle || !window.WebSocket) {
+    netStatus('⚠️ این مرورگر از بازی آنلاین پشتیبانی نمی‌کند. لطفاً صفحه را با https و یک مرورگر به‌روز باز کنید.'); return false;
+  }
+  netStatus('⏳ در حال اتصال به سرور…');
+  return true;
 }
-async function hostRoom() {
+const newCode = () => Array.from({ length:5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[crypto.getRandomValues(new Uint8Array(1))[0] % 32]).join('');
+function hubWatch(relay, okMsg) {   // tells the player if no hub answers
+  setTimeout(() => { if (NET.relay === relay && !relay.open) netStatus('⚠️ اتصال به سرور برقرار نشد. اینترنت این دستگاه را بررسی کنید؛ تلاش ادامه دارد…'); }, 15000);
+  relay.on('open', () => { if (NET.relay === relay) okMsg(); });
+}
+function hostRoom() {
   setupDlg.dataset.role = 'host'; setMode('online');
-  if (!await netStart()) return;
-  const code = Array.from({ length:5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
-  const peer = NET.peer = new Peer('jahangosha-' + code);
-  peer.on('open', () => netStatus(`کد اتاق: <span class="code">${code}</span><br>این کد را برای حریف بفرستید و منتظر بمانید…`));
-  peer.on('error', e => e.type === 'unavailable-id' ? hostRoom() : netStatus('⚠️ خطای اتصال: ' + clean(e.type)));
-  peer.on('connection', conn => {
-    if (NET.conn) { conn.on('open', () => conn.close()); return; }   // the room holds two players only
-    NET.conn = conn; NET.me = 0;
-    watchConn(conn);
+  if (!netStart()) return;
+  const code = newCode(), relay = NET.relay = new Relay(code, 'h');
+  NET.me = 0;
+  hubWatch(relay, () => { if (!NET.guestName) netStatus(`کد اتاق: <span class="code">${code}</span><br>این کد را برای حریف بفرستید و این صفحه را باز نگه دارید…`); });
+  relay.on('data', m => {
+    if (m.t !== 'hello') return;
+    if (relay.peer && relay.peer !== m._from) {   // someone else knocks: only let them in if the old guest is gone (e.g. reloaded the page)
+      if (!(NET.stale || Date.now() - NET.seen > 20000)) return;
+      relay.lock(m._from); relay.send({ t:'welcome' }); NET.stale = false; NET.seen = Date.now();
+      if (S && S.mode === 'online') { resync(); toast('✅ حریف دوباره وصل شد.'); }
+      else onNet(m);
+      return;
+    }
+    relay.lock(m._from); relay.send({ t:'welcome' });
+    if (!NET.conn) { NET.conn = relay; watchConn(relay); }
+    onNet(m);
   });
 }
-async function joinRoom() {
+function joinRoom() {
   const code = $('roomCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length < 5) return netStatus('کد پنج‌حرفی اتاق را وارد کنید.');
   setupDlg.dataset.role = 'guest'; setMode('online');
-  if (!await netStart()) return;
-  const peer = NET.peer = new Peer();
-  peer.on('error', e => netStatus(e.type === 'peer-unavailable' ? '⚠️ اتاقی با این کد پیدا نشد.' : '⚠️ خطای اتصال: ' + clean(e.type)));
-  peer.on('open', () => {
-    const conn = NET.conn = peer.connect('jahangosha-' + code, { reliable:true });
-    NET.me = 1;
-    conn.on('open', () => {
-      conn.send({ t:'hello', name: clean($('name0').value) || 'مهمان' });
-      netStatus('✅ وصل شدید. منتظر بمانید تا میزبان بازی را شروع کند…');
-    });
-    watchConn(conn);
+  if (!netStart()) return;
+  const relay = NET.relay = new Relay(code, 'g');
+  NET.me = 1;
+  const name = clean($('name0').value) || 'مهمان';
+  let tries = 0, welcomed = false;
+  hubWatch(relay, () => {
+    if (welcomed) return;
+    netStatus('⏳ در جست‌وجوی اتاق…');
+    clearInterval(NET.waitT);
+    NET.waitT = setInterval(() => {   // keep knocking until the host answers
+      if (NET.relay !== relay || welcomed) return clearInterval(NET.waitT);
+      relay.send({ t:'hello', name });
+      if (++tries === 8) netStatus('⏳ هنوز پاسخی از میزبان نیامده. کد را دوباره بررسی کنید و مطمئن شوید صفحهٔ میزبان باز است…');
+    }, 2000);
+    relay.send({ t:'hello', name });
+  });
+  relay.on('data', m => {
+    if (welcomed) return;
+    if (m.t === 'welcome' || m.t === 'state') {
+      welcomed = true; clearInterval(NET.waitT); relay.lock(m._from);
+      NET.conn = relay; watchConn(relay);
+      if (m.t === 'welcome') netStatus('✅ وصل شدید. منتظر بمانید تا میزبان بازی را شروع کند…');
+      else onNet(m);
+    }
   });
 }
-function watchConn(conn) {   // a heartbeat, because a vanished peer does not always fire close
-  conn.on('data', m => { NET.seen = Date.now(); onNet(m); });
-  conn.on('close', netLost); conn.on('error', netLost);
-  conn.on('iceStateChanged', s => { if (s === 'failed' || s === 'closed') netLost(); });
-  conn.on('open', () => {
-    NET.seen = Date.now(); clearInterval(NET.beat);
-    NET.beat = setInterval(() => {
-      if (NET.conn !== conn) return clearInterval(NET.beat);
-      if (conn.open) conn.send({ t:'ping' });
-      if (Date.now() - NET.seen > 25000) netLost();
-    }, 4000);
-  });
+function watchConn(conn) {   // heartbeat: notices silence, and lets the side with the newer board resend it
+  conn.on('data', m => { if (m._from !== conn.peer) return; NET.seen = Date.now(); onNet(m); });
+  conn.on('up', () => { if (NET.conn === conn) resync(); });
+  NET.seen = Date.now(); clearInterval(NET.beat);
+  NET.beat = setInterval(() => {
+    if (NET.conn !== conn) return clearInterval(NET.beat);
+    conn.send({ t:'ping', rev: S && S.mode === 'online' ? S.rev || 0 : 0 });
+    if (!NET.stale && Date.now() - NET.seen > 30000) netLost();
+  }, 4000);
+}
+const myBoard = () => S.cur === NET.me || NET.lastCur === NET.me;   // only the player on turn (or who just passed it) speaks for the board
+function resync() {   // send this device's board again (after a reconnect, or when the other side is behind)
+  if (!NET.conn || !S || S.mode !== 'online' || !myBoard()) return;
+  NET.conn.send({ t:'state', j: snap() });
+}
+function netLost() {   // the link is kept open: when the other side comes back, play simply continues
+  NET.stale = true;
+  toast('⚠️ صدایی از حریف نمی‌آید (شاید اینترنتش قطع شده یا برنامه را بسته). منتظر می‌مانیم تا برگردد…', 8000);
+}
+const snap = () => JSON.stringify(S, (k, v) => k === 'busy' ? undefined : v);
+function netSync() {   // send the board whenever this device changed it
+  if (NET.applying || !NET.conn || !NET.conn.open || !myBoard()) return;
+  let j = snap();
+  if (j === NET.last) return;
+  S.rev = (S.rev || 0) + 1; j = snap();
+  NET.last = j; NET.lastCur = S.cur; NET.conn.send({ t:'state', j });
 }
 function onNet(m) {
   if (!m || typeof m !== 'object') return;
+  if (NET.stale) { NET.stale = false; toast('✅ ارتباط با حریف دوباره برقرار شد.'); resync(); }
+  if (m.t === 'ping') { if (S && S.mode === 'online' && Number.isInteger(m.rev) && m.rev < (S.rev || 0)) resync(); return; }
+  if (m.t === 'welcome') return;
+  if (m.t === 'chat') return recvChat(m);
   if (m.t === 'hello' && NET.me === 0 && !(S && S.mode === 'online')) {
     NET.guestName = clean(m.name) || 'مهمان';
     netStatus(`✅ <b>${NET.guestName}</b> وارد اتاق شد. «شروع بازی» را بزنید.`);
     setMode('online');
   }
-  if (m.t === 'chat') return recvChat(m);
   if (m.t === 'state' && typeof m.j === 'string') { try { applyRemote(JSON.parse(m.j)); } catch {} }
-}
-function netLost() {
-  if (!NET.conn) return;
-  const c = NET.conn; NET.conn = null; clearInterval(NET.beat);
-  try { c.close(); } catch {}
-  toast('⚠️ ارتباط با حریف قطع شد. برای ادامه یک بازی تازه بسازید.', 8000);
-  if (S && S.mode === 'online') { log('ارتباط آنلاین قطع شد.'); NET.applying = true; render(); NET.applying = false; }
-}
-const snap = () => JSON.stringify(S, (k, v) => k === 'busy' ? undefined : v);
-function netSync() {   // send the board whenever this device changed it
-  if (NET.applying || !NET.conn || !NET.conn.open) return;
-  const j = snap();
-  if (j !== NET.last) { NET.last = j; NET.conn.send({ t:'state', j }); }
 }
 function sanitize(s) {   // the other device is not trusted with HTML: names and log lines are cleaned
   if (!s || !s.owner || !s.armies || !Array.isArray(s.players) || s.players.length !== 2) return null;
@@ -1409,15 +1580,17 @@ function sanitize(s) {   // the other device is not trusted with HTML: names and
   if (s.battle && !(TERR[s.battle.from] && TERR[s.battle.to])) s.battle = null;
   s.log = (s.log || []).slice(0, 400).map(([p, t, html]) => [[0,1,2].includes(p) ? p : 2, +t || 0,
     String(html).replace(/<(?!\/b>|b style="color:#[0-9a-fA-F]{6}">|b>)[^>]*>/g, '')]);
+  s.rev = Number.isInteger(s.rev) ? s.rev : 0;
   s.mode = 'online'; s.busy = false;
   return s;
 }
 function applyRemote(raw) {
   const s = sanitize(raw); if (!s) return;
+  if (S && S.mode === 'online' && s.gid === S.gid && (+s.rev || 0) < (S.rev || 0)) return;
   const prev = S && S.mode === 'online' ? S : null;
   S = s;
   if (setupDlg.open) setupDlg.close();
-  NET.last = snap(); NET.applying = true;
+  NET.last = snap(); NET.lastCur = S.cur; NET.applying = true;
   try { render(); } finally { NET.applying = false; }
   if (!prev || prev.gid !== S.gid) { CHAT.length = 0; chatUnread = 0; renderChat(); if (S.phase === 'setup') dealAnim(); }
   const b = S.battle;
@@ -1718,10 +1891,10 @@ function renderCommand() {
     next = 'پایان حمله ←';
   } else if (f === 'fortify') {
     details = fromTo();
-    hint = !S.sel ? 'اختیاری: مبدأ را با دست‌کم دو سرباز انتخاب کنید، یا نوبت را تمام کنید.' :
+    hint = !S.sel ? (S.moves ? `${fa(S.moves)} جابه‌جایی انجام شد. باز هم می‌توانید جابه‌جا کنید، یا نوبت را تمام کنید.` : 'اختیاری: مبدأ را با دست‌کم دو سرباز انتخاب کنید، یا نوبت را تمام کنید.') :
       !S.tgt ? 'مقصد را از میان سرزمین‌های متصل و مشخص‌شده انتخاب کنید.' : 'تعداد سربازها را تعیین کنید.';
     if (S.sel && S.tgt && S.armies[S.sel] > 2) amount = slider(S.armies[S.sel]-1);
-    action = 'جابه‌جایی و پایان نوبت'; actionOff = !(S.sel && S.tgt);
+    action = 'جابه‌جایی'; actionOff = !(S.sel && S.tgt);
     next = 'پایان نوبت';
   }
   if (f === 'attack' && S.sel && S.tgt) diceN = Math.min(diceN, Math.min(3, S.armies[S.sel]-1));
@@ -1928,6 +2101,8 @@ function fitBars() {   // leave room under the bars so every part of the map can
   r.setProperty('--barH', $('mBar').offsetHeight + 'px');
 }
 addEventListener('resize', () => requestAnimationFrame(fitBars));
+new ResizeObserver(() => fitBars()).observe($('mBar'));
+new ResizeObserver(() => fitBars()).observe($('mTop'));
 function openSheet(k) { closeSheet(); document.body.classList.add('sheet-' + k); }
 function closeSheet() { document.body.classList.remove('sheet-cards', 'sheet-log'); }
 function renderHand() {
@@ -1942,8 +2117,12 @@ function renderHand() {
        <div class="sym">${CARD_SYM[c.type]}</div><b>${CARD_NAME[c.type]}</b><div>${c.terr ? tname(c.terr) : 'هر سرزمین'}</div></div>`).join('');
   const picked = [...pickedCards].map(i => hand[i]);
   $('tradeBtn').disabled = !(S.phase === 'reinforce' && isValidSet(picked));
+  const u = singleCard();
+  $('useBtn').hidden = !u;
+  if (u) $('useBtn').textContent = `+${fa(CARD_POWER[u.c.type])} در ${tname(u.c.terr)}`;
   $('tradeInfo').innerHTML = (hand.length ? '' : 'هنوز کارتی ندارید. ') + `دست بعدی ${fa(tradeValue())} سرباز ارزش دارد.` +
-    (S.phase !== 'reinforce' ? ' معاوضه فقط در مرحلهٔ تقویت.' : hasAnySet(hand) ? ' سه کارت را انتخاب کنید.' : '');
+    (S.phase !== 'reinforce' ? ' معاوضه فقط در مرحلهٔ تقویت.' : hasAnySet(hand) ? ' سه کارت را انتخاب کنید.' : '') +
+    (S.phase === 'reinforce' && hand.some(c => c.terr && CARD_POWER[c.type] && S.owner[c.terr] === S.cur) ? ' یا یک کارتِ سرزمینِ خودتان را بزنید تا سربازهایش فقط به همان سرزمین برود.' : '');
 }
 function renderLog() {
   const entries = S.log.map(([p,t,msg]) => `<div class="entry"><b style="color:${COLORS[p]}">${t?fa(t)+' · ':''}${pname(p)}</b> ${msg}</div>`);
@@ -2001,7 +2180,7 @@ function startFromSetup() {
   if (setupMode === 'online') {
     if (!NET.conn || !NET.guestName) return;
     setupDlg.close(); NET.me = 0; NET.last = '';
-    CHAT.length = 0; chatUnread = 0;
+    CHAT.length = 0; chatUnread = 0; NET.lastCur = 0;
     newGame([n0, NET.guestName], $('useNeutral').checked, +$('startArmies').value, 'online');
     return dealAnim();
   }
