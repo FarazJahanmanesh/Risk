@@ -281,7 +281,30 @@ input[type=range]{accent-color:var(--color);width:100%}
 .hand{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .gcard{width:74px;border-radius:10px;padding:6px 4px;text-align:center;cursor:pointer;font-size:11px;line-height:1.5;
   background:linear-gradient(160deg,#f6ecd2,#dccaa0);color:#2b2418;border:3px solid transparent;user-select:none;transition:transform .15s}
-.gcard .sym{font-size:22px}
+.gcard .sym{font-size:22px;height:40px;display:flex;align-items:center;justify-content:center}
+.gcard .sym .art{height:38px;width:auto;max-width:64px;overflow:visible}
+.cardDlg{background:transparent;border:0;text-align:center;color:#e8f1f5;overflow:visible;padding:10px}
+.cardDlg::backdrop{background:#020a11b0}
+#cardWonTitle{font-size:16px;margin-bottom:12px}
+.bigCard{width:190px;margin:0 auto 10px;padding:14px 12px 16px;border-radius:18px;background:linear-gradient(160deg,#f7ecd2,#d9c39a);color:#2b2214;border:3px solid #8a6a32;
+  box-shadow:0 0 0 2px #f7e7b0 inset,0 20px 50px #000a,0 0 40px #ffd65966;display:flex;flex-direction:column;align-items:center;gap:2px;animation:cardIn .7s cubic-bezier(.2,1.4,.4,1)}
+.bigCard.wild{background:linear-gradient(160deg,#ffe7a3,#d8a8e0)}
+.bigCard .artBox{height:130px;width:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(closest-side,#fff8e0,transparent);border-radius:12px}
+.bigCard .art{height:120px;width:auto;max-width:170px;overflow:visible}
+.bigCard b{font-size:20px}.bigCard span{font-size:14px;opacity:.8}
+@keyframes cardIn{from{transform:perspective(600px) rotateY(95deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.bigCard .cannon .barrel{transform-box:view-box;animation:recoil 1.4s .7s ease-out}
+.art .puff{opacity:0}
+.bigCard .cannon .puff{opacity:0;transform-box:fill-box;transform-origin:left center;animation:puff 1.4s .75s ease-out}
+@keyframes recoil{0%,100%{translate:0 0}12%{translate:-5px 1.5px}}
+@keyframes puff{0%{opacity:0;scale:.3}15%{opacity:.95}100%{opacity:0;scale:1.8;translate:10px -8px}}
+.bigCard .horse .bob{animation:gallop .5s ease-in-out infinite alternate}
+@keyframes gallop{to{translate:0 -3px;rotate:-2deg}}
+.bigCard .inf .bob{animation:march .45s ease-in-out infinite alternate}
+@keyframes march{to{translate:0 -1.5px}}
+.bigCard .joker .spin{transform-box:fill-box;transform-origin:center;animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{50%{rotate:18deg;scale:1.08}}
+@media (prefers-reduced-motion:reduce){.bigCard,.bigCard *{animation:none!important}}
 .gcard.wild{background:linear-gradient(160deg,#ffe7a3,#d8a8e0)}
 .gcard.picked{border-color:var(--color);transform:translateY(-5px)}
 /* small 2D dice in the log panel */
@@ -512,6 +535,11 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   </div>
 </div>
 <div id="mShade" onclick="closeSheet()"></div>
+<dialog id="cardDlg" class="cardDlg" onclick="this.close()" aria-labelledby="cardWonTitle">
+  <div id="cardWonTitle" class="cap"></div>
+  <div id="cardWon" class="bigCard"></div>
+  <small class="muted">برای بستن بزنید</small>
+</dialog>
 
 <!-- new game -->
 <dialog id="setupDlg" data-mode="local" data-role="host">
@@ -595,7 +623,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <h2>راهنمای بازی</h2>
   <p>هدف، گرفتن <b class="gold">همهٔ سرزمین‌های حریف</b> است. لازم نیست سرزمین‌های بی‌طرف را فتح کنید.</p>
   <h3>حالت‌های بازی</h3>
-  <p><b>👥 دو نفره:</b> دو نفر به نوبت با همین دستگاه بازی می‌کنند.<br><b>🤖 با ربات:</b> شما بازیکن ۱ هستید و ربات بازیکن ۲؛ ربات «آسان» بی‌برنامه حمله می‌کند، «معمولی» روی یک قاره تمرکز می‌کند و «سخت» از قاره‌هایش دفاع می‌کند و پاداش قارهٔ شما را می‌شکند.<br><b>🌐 آنلاین:</b> یک نفر «ساختن اتاق» را می‌زند و کد پنج‌حرفی را برای دیگری می‌فرستد؛ او کد را وارد می‌کند و «پیوستن» را می‌زند. میزبان بازیکن ۱ است و تنظیمات بازی را انتخاب می‌کند. هر دو دستگاه باید به اینترنت وصل باشند (هر شبکه‌ای: وای‌فای یا اینترنت گوشی). ارتباط رمزنگاری می‌شود و اگر لحظه‌ای قطع شود، خودبه‌خود دوباره برقرار می‌شود. بازی آنلاین ذخیره نمی‌شود. در بازی آنلاین با دکمهٔ 💬 کنار نقشه می‌توانید با حریف گفتگو کنید.</p>
+  <p><b>👥 دو نفره:</b> دو نفر به نوبت با همین دستگاه بازی می‌کنند.<br><b>🤖 با ربات:</b> شما بازیکن ۱ هستید و ربات بازیکن ۲؛ ربات «آسان» بی‌برنامه حمله می‌کند، «معمولی» روی یک قاره تمرکز می‌کند و «سخت» از قاره‌هایش دفاع می‌کند و پاداش قارهٔ شما را می‌شکند.<br><b>🌐 آنلاین:</b> یک نفر «ساختن اتاق» را می‌زند و کد پنج‌حرفی را برای دیگری می‌فرستد؛ او کد را وارد می‌کند و «پیوستن» را می‌زند. میزبان بازیکن ۱ است و تنظیمات بازی را انتخاب می‌کند. هر دو دستگاه باید به اینترنت وصل باشند (هر شبکه‌ای: وای‌فای یا اینترنت گوشی). ارتباط رمزنگاری می‌شود و اگر لحظه‌ای قطع شود، خودبه‌خود دوباره برقرار می‌شود. بازی آنلاین ذخیره نمی‌شود و اگر یکی از دو نفر بازی را ترک کند (صفحه را ببندد، بازی تازه‌ای شروع کند یا بیش از یک دقیقه قطع باشد)، بازی برای دیگری هم تمام می‌شود. در بازی آنلاین با دکمهٔ 💬 کنار نقشه می‌توانید با حریف گفتگو کنید.</p>
   <h3>چیدمان اولیه</h3>
   <p>در آغاز، کل نقشه نشان داده می‌شود، سپس سرزمین‌ها بُر می‌خورند و به‌طور تصادفی میان بازیکنان پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، هر بازیکن و ارتش بی‌طرف حدود یک‌سوم نقشه را می‌گیرند و هر سرزمین بی‌طرف ۲ سرباز دارد. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند: هر دو بازیکن تعداد برابری دژ می‌گیرند (این سربازها جدا از سربازهای اولیه است) و حدود یک‌سوم سرزمین‌های بی‌طرف هم ۳ سرباز دارند. روی هر سرزمین شما ۱ سرباز قرار می‌گیرد؛ سپس بازیکنان به نوبت باقی سربازهای اولیه را سه‌تا‌سه‌تا می‌چینند. بازیکن ۱ نوبت اول را بازی می‌کند.</p>
   <h3>۱. تقویت</h3>
@@ -606,6 +634,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <p>در هر نوبتی که دست‌کم یک سرزمین بگیرید، در پایان نوبت <b>یک</b> کارت می‌گیرید. هر کارت یک نماد دارد: 🪖 پیاده‌نظام، 🐎 سواره‌نظام یا 💣 توپخانه؛ ۲ کارت جوکر (★) هم هست.
   دست معتبر: ۳ نماد یکسان، یا از هر نماد یکی، یا هر ۲ کارت با یک جوکر. معاوضه فقط در مرحلهٔ تقویت ممکن است و ارزشش با هر معاوضه در بازی بالا می‌رود: ۴، ۶، ۸، ۱۰، ۱۲، ۱۵ و سپس هر بار ۵ تا بیشتر.
   <b>استفادهٔ تکی:</b> در مرحلهٔ تقویت می‌توانید فقط یک کارت را که سرزمینش مال شماست انتخاب کنید و دکمهٔ «+…» را بزنید؛ آن‌وقت فقط سربازهای همان سرزمین زیاد می‌شود: 🪖 پیاده‌نظام ۱، 🐎 سواره‌نظام ۲ و 💣 توپخانه ۳ سرباز. کارت مصرف می‌شود. جوکر فقط در معاوضهٔ سه‌تایی به کار می‌آید.<br>
+  روی هر کارت تصویر آن هست: توپ برای توپخانه، اسب‌سوار برای سواره‌نظام و تفنگدار برای پیاده‌نظام؛ وقتی کارتی می‌برید، همان تصویر بزرگ نشان داده می‌شود.<br>
   اگر یکی از کارت‌های معاوضه‌شده سرزمینی از خودتان را نشان دهد، ۲ سرباز اضافه همان‌جا قرار می‌گیرد. با ۵ کارت یا بیشتر باید معاوضه کنید.</p>
   <h3>فروش سرزمین</h3>
   <p>در مرحلهٔ تقویت، در فهرست «سرزمین‌ها» (بخش کارت‌ها) با دکمهٔ 💰 می‌توانید یکی از سرزمین‌هایتان را بفروشید. سرزمین با همهٔ سربازانش به <b>ارتش بی‌طرف</b> می‌رسد و نصف آن سربازها (گرد به بالا) به نیروی تازهٔ شما اضافه می‌شود. در هر نوبت هر تعداد سرزمین را می‌توانید بفروشید، به شرط آن‌که سرزمین فروخته‌شده با دست‌کم یکی دیگر از سرزمین‌های شما هم‌مرز باشد (مثلاً اگر عراق و ایران مال شما باشد، ایران را می‌توانید بفروشید). به سرزمینی که همین نوبت فروخته‌اید (با نشان ⏳) تا نوبت بعدی‌تان نمی‌توانید حمله کنید. با زدن نام هر سرزمین در فهرست، نقشه به آن می‌رود.</p>
@@ -886,11 +915,14 @@ function toAttack() {
 function toFortify() { if (S.busy) return; S.phase = 'fortify'; S.sel = S.tgt = null; render(); }
 function endTurn() {
   if (S.busy) return;
+  let won = null;
   if (S.conquered) {
     if (!S.deck.length && S.discard.length) { S.deck = shuffle(S.discard); S.discard = []; }
-    if (S.deck.length) { S.players[S.cur].cards.push(S.deck.pop()); log('یک کارت گرفت.'); }
+    if (S.deck.length) { won = S.deck.pop(); S.players[S.cur].cards.push(won); log(`یک کارت ${CARD_NAME[won.type]} گرفت.`); }
   }
+  const p = S.cur;
   beginTurn(1 - S.cur);
+  if (won && !isBot(p) && (S.mode !== 'online' || p === NET.me)) showCardWon(won, p);
 }
 function act() {
   if (!S || S.busy || locked()) return;
@@ -1107,6 +1139,64 @@ function useCard() {
   log(`کارت ${CARD_NAME[c.type]} ${tname(c.terr)} را به کار برد: ${fa(n)} سرباز به ${tname(c.terr)} اضافه شد.`);
   floatText(c.terr, '+' + fa(n) + ' ' + CARD_SYM[c.type]);
   render(); closeSheet(); goToTerr(c.terr);
+}
+
+/* ===================== CARD ART (artillery, cavalry, infantry, joker) ===================== */
+const CARD_DEFS = `<linearGradient id="brass" x2="0" y2="100%"><stop stop-color="#fff1b8"/><stop offset=".35" stop-color="#e3b44e"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
+<radialGradient id="iron" cx=".35" cy=".35"><stop stop-color="#9aa6ac"/><stop offset="1" stop-color="#1c2328"/></radialGradient>
+<linearGradient id="coat" x2="100%" y2="100%"><stop stop-color="#b07a46"/><stop offset=".6" stop-color="#7b4c26"/><stop offset="1" stop-color="#4a2c14"/></linearGradient>
+<radialGradient id="goldStar" cx=".45" cy=".4"><stop stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd659"/><stop offset="1" stop-color="#b9781a"/></radialGradient>`;
+function cardArt(type, p = 0) {
+  const ink = 'stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+  if (type === 'inf') return `<svg class="art inf" viewBox="-22 -38 44 64" aria-hidden="true"><g class="bob"><use href="#infantry" fill="url(#uniform${p})"/></g></svg>`;
+  if (type === 'art') {
+    const spokes = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `M48 52L${(48 + 13 * Math.cos(a)).toFixed(1)} ${(52 + 13 * Math.sin(a)).toFixed(1)}`; }).join('');
+    return `<svg class="art cannon" viewBox="0 6 100 64" aria-hidden="true">
+      <ellipse cx="50" cy="66" rx="42" ry="3.5" fill="#000" opacity=".3"/>
+      <g class="puff" fill="#e8eef0"><circle cx="90" cy="26" r="6"/><circle cx="96" cy="20" r="4.5"/><circle cx="85" cy="20" r="4"/></g>
+      <path d="M46 50L9 62Q6 66 12 66L52 57Z" fill="url(#wood)" ${ink}/>
+      <g class="barrel" transform="rotate(-16 46 46)">
+        <path d="M22 39Q13 39 13 46Q13 53 22 53L80 50.5Q83 50 83 46Q83 42 80 41.5Z" fill="url(#brass)" ${ink}/>
+        <path d="M33 39.8V52.3M59 40.8V51.3" stroke="#8a6420" stroke-width="2.4"/>
+        <rect x="79" y="39.5" width="7" height="13" rx="2" fill="url(#brass)" ${ink}/>
+        <circle cx="11" cy="46" r="3.6" fill="url(#brass)" stroke="#081e2b" stroke-width="1.2"/>
+        <path d="M24 42.3L78 43.6" stroke="#fffbe0" stroke-width="1.5" opacity=".75"/>
+      </g>
+      <circle cx="48" cy="52" r="15.5" fill="none" stroke="#081e2b" stroke-width="5.5"/>
+      <circle cx="48" cy="52" r="15.5" fill="none" stroke="url(#wood)" stroke-width="3.6"/>
+      <path d="${spokes}" stroke="#6b4423" stroke-width="2.2"/>
+      <circle cx="48" cy="52" r="4" fill="url(#brass)" stroke="#081e2b" stroke-width="1.2"/>
+      <g stroke="#081e2b" stroke-width="1"><circle cx="78" cy="62" r="4" fill="url(#iron)"/><circle cx="87" cy="62" r="4" fill="url(#iron)"/><circle cx="82.5" cy="55.5" r="4" fill="url(#iron)"/></g>
+    </svg>`;
+  }
+  if (type === 'cav') return `<svg class="art horse" viewBox="4 -8 92 88" aria-hidden="true"><g class="bob">
+      <ellipse cx="50" cy="77" rx="34" ry="3" fill="#000" opacity=".3"/>
+      <path d="M25 38C16 40 12 50 14 63C18 57 21 50 27 46Z" fill="#2a1a0e" ${ink}/>
+      <path d="M24 40C24 34 30 31 38 31L56 31C60 31 63 28 65 24L70 14C71 11 74 9 77 10L79 6L80.5 11C84 13 88 17 89.5 21C90.5 24 88.5 26.5 85 25.5L79 23.5C76 26.5 73 31 71 36C70 42 68 46 65 48.5L67 61L68.5 72L71.5 75H65.5L63 62L60 51.5L57 52L57.5 64L56 75H50.5L52.5 63.5L51 52.5L37 52L36 62L34.5 74H29L30 62L28.5 50C26 48.5 24 46 24 40Z" fill="url(#coat)" ${ink}/>
+      <path d="M64 27C66 20 70 14 75 11L72.5 18.5C70.5 22.5 68.5 26.5 66.5 30.5Z" fill="#2a1a0e" stroke="none"/>
+      <circle cx="82" cy="16" r="1.1" fill="#081e2b"/>
+      <path d="M41 30H58L57 39H42Z" fill="${COLORS[p]}" ${ink}/>
+      <path d="M47 30L49 43L54.5 46.5" fill="none" stroke="#1d262b" stroke-width="3.4"/>
+      <path d="M44.5 31L54.5 31L53 13.5L46 13.5Z" fill="url(#uniform${p})" ${ink}/>
+      <path d="M52 17.5L58.5 9.5" stroke="#081e2b" stroke-width="4"/><path d="M52 17.5L58.5 9.5" stroke="${COLORS[p]}" stroke-width="2.4"/>
+      <path d="M58 10L69 -5" stroke="#dfe8ec" stroke-width="2"/><path d="M56.5 11.5L60 8.5" stroke="#e8c262" stroke-width="2.2"/>
+      <circle cx="49.5" cy="8.5" r="4.3" fill="url(#skin)" ${ink}/>
+      <path d="M45 6.5V0.5Q49.5 -1.5 54 0.5V6.5Z" fill="#1d262b" ${ink}/><path d="M49.5 -1V-5" stroke="#e8c262" stroke-width="1.6"/>
+    </g></svg>`;
+  const pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 13 : 30; return `${(50 + r * Math.cos(a)).toFixed(1)},${(40 + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  return `<svg class="art joker" viewBox="10 4 80 72" aria-hidden="true"><g class="spin"><polygon points="${pts}" fill="url(#goldStar)" ${ink}/></g>
+    <g fill="#fffbe0"><path d="M20 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M80 52l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg>`;
+}
+/* the card a player just won, shown big for a moment (on that player's own screen) */
+function showCardWon(c, p) {
+  if (!ANIM || !c) return;
+  const d = $('cardDlg');
+  $('cardWon').className = 'bigCard ' + c.type;
+  $('cardWon').innerHTML = `<div class="artBox">${cardArt(c.type, p)}</div><b>${CARD_NAME[c.type]}</b><span>${c.terr ? tname(c.terr) : 'هر سرزمین'}</span>`;
+  $('cardWonTitle').innerHTML = `${pspan(p)} یک کارت تازه گرفت!`;
+  if (d.open) d.close();
+  d.showModal();
+  clearTimeout(showCardWon.t); showCardWon.t = setTimeout(() => d.open && d.close(), 2800);
 }
 
 /* ===================== BOT (player 2) ===================== */
@@ -1417,11 +1507,16 @@ class Relay {
       if (this.closed) return;
       Object.assign(this, k);
       this.hubs = RELAY_HUBS.map(u => new Hub(u, k.topic, (t, p) => this.receive(t, p), () => this.hubUp()));
+      const iv = crypto.getRandomValues(new Uint8Array(12));   // prepared now, because a closing page has no time to encrypt
+      return crypto.subtle.encrypt({ name:'AES-GCM', iv }, k.key, TE.encode(JSON.stringify({ g: this.tag, s: 1e9, m: { t:'bye' } }))).then(ct => {
+        const p = new Uint8Array(13 + ct.byteLength); p[0] = 0; p.set(iv, 1); p.set(new Uint8Array(ct), 13); this.byePkt = p;
+      });
     });
     this.wake = () => { if (document.visibilityState === 'visible') this.hubs.forEach(h => { if (!h.up && !h.dead) { h.retry = 500; h.connect(); } }); };
     document.addEventListener('visibilitychange', this.wake); addEventListener('online', this.wake);
   }
   get open() { return !this.closed && this.hubs.some(h => h.up); }
+  sendBye() { if (this.byePkt && !this.closed) this.hubs.forEach(h => h.publish(this.topic + '/' + this.role, this.byePkt)); }
   get hubCount() { return this.hubs.filter(h => h.up).length; }
   on(e, f) { (this.ev[e] ||= []).push(f); return this; }
   emit(e, x) { (this.ev[e] || []).forEach(f => { try { f(x); } catch (err) { console.error(err); } }); }
@@ -1462,8 +1557,9 @@ class Relay {
     document.removeEventListener('visibilitychange', this.wake); removeEventListener('online', this.wake);
   }
 }
-function netClose() {
-  const { relay } = NET;
+function netClose(quiet) {
+  const { relay, conn } = NET;
+  if (!quiet && conn && conn.open) try { conn.sendBye(); } catch {}
   clearInterval(NET.beat); clearInterval(NET.waitT);
   NET.relay = NET.conn = null; NET.last = ''; NET.guestName = ''; NET.stale = false;
   try { relay && relay.close(); } catch {}
@@ -1538,7 +1634,8 @@ function watchConn(conn) {   // heartbeat: notices silence, and lets the side wi
   NET.beat = setInterval(() => {
     if (NET.conn !== conn) return clearInterval(NET.beat);
     conn.send({ t:'ping', rev: S && S.mode === 'online' ? S.rev || 0 : 0 });
-    if (!NET.stale && Date.now() - NET.seen > 30000) netLost();
+    if (Date.now() - NET.seen > 60000) return oppLeft(true);
+    if (!NET.stale && Date.now() - NET.seen > 25000) netLost();
   }, 4000);
 }
 const myBoard = () => S.cur === NET.me || NET.lastCur === NET.me;   // only the player on turn (or who just passed it) speaks for the board
@@ -1546,9 +1643,24 @@ function resync() {   // send this device's board again (after a reconnect, or w
   if (!NET.conn || !S || S.mode !== 'online' || !myBoard()) return;
   NET.conn.send({ t:'state', j: snap() });
 }
+function oppLeft(silent) {   // the other player left: the match ends here too
+  if (!NET.relay) return;
+  const inGame = !!(S && S.mode === 'online');
+  netClose(true);
+  const msg = silent ? '🚪 حریف بیش از یک دقیقه پاسخی نداد و از بازی بیرون رفت. بازی تمام شد.' : '🚪 حریف بازی را ترک کرد. بازی تمام شد.';
+  toast(msg, 7000);
+  if (inGame) {
+    S = null; dealing = false; unsay();
+    ['handoff', 'cardDlg', 'rules'].forEach(id => { const d = $(id); if (d && d.open) d.close(); });
+    $('chatBox').hidden = true; $('chatBtn').hidden = true; closeSheet?.();
+  }
+  setupDlg.dataset.role = '';
+  if (!setupDlg.open) showSetup(); else setMode('online');
+  netStatus(msg + '<br>برای بازی دوباره، اتاق تازه‌ای بسازید.');
+}
 function netLost() {   // the link is kept open: when the other side comes back, play simply continues
   NET.stale = true;
-  toast('⚠️ صدایی از حریف نمی‌آید (شاید اینترنتش قطع شده یا برنامه را بسته). منتظر می‌مانیم تا برگردد…', 8000);
+  toast('⚠️ صدایی از حریف نمی‌آید. اگر تا یک دقیقه برنگردد، بازی تمام می‌شود…', 8000);
 }
 const snap = () => JSON.stringify(S, (k, v) => k === 'busy' ? undefined : v);
 function netSync() {   // send the board whenever this device changed it
@@ -1563,6 +1675,7 @@ function onNet(m) {
   if (NET.stale) { NET.stale = false; toast('✅ ارتباط با حریف دوباره برقرار شد.'); resync(); }
   if (m.t === 'ping') { if (S && S.mode === 'online' && Number.isInteger(m.rev) && m.rev < (S.rev || 0)) resync(); return; }
   if (m.t === 'welcome') return;
+  if (m.t === 'bye') return oppLeft(false);
   if (m.t === 'chat') return recvChat(m);
   if (m.t === 'hello' && NET.me === 0 && !(S && S.mode === 'online')) {
     NET.guestName = clean(m.name) || 'مهمان';
@@ -1603,7 +1716,8 @@ function applyRemote(raw) {
     if (!handoff.open) handoff.showModal();
   }
 }
-window.addEventListener('beforeunload', netClose);
+window.addEventListener('beforeunload', () => netClose());
+window.addEventListener('pagehide', () => netClose());
 
 /* ===================== MAP DRAWING ===================== */
 /* ===================== SCENERY (looks only, no effect on play) ===================== */
@@ -1629,6 +1743,7 @@ const figureDefs = '<defs>' + COLORS.map((c,i) => `<linearGradient id="uniform${
 <linearGradient id="plinth" y2="100%" x2="0"><stop stop-color="#5d7682"/><stop offset=".45" stop-color="#2a3d47"/><stop offset="1" stop-color="#0e1c24"/></linearGradient>
 <linearGradient id="skin" x2="100%"><stop stop-color="#f3d2ad"/><stop offset="1" stop-color="#c8936a"/></linearGradient>
 <linearGradient id="wood" x2="100%" y2="100%"><stop stop-color="#9a6a3c"/><stop offset="1" stop-color="#5a3a1e"/></linearGradient>
+${CARD_DEFS}
 <g id="infantry" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
 <path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
@@ -2114,7 +2229,7 @@ function renderHand() {
   $('handTitle').innerHTML = `کارت‌های ${pspan(S.cur)} (${fa(hand.length)})`;
   $('hand').innerHTML = hand.map((c,i) =>
     `<div class="gcard ${c.type==='wild'?'wild':''} ${pickedCards.has(i)?'picked':''}" onclick="toggleCard(${i})">
-       <div class="sym">${CARD_SYM[c.type]}</div><b>${CARD_NAME[c.type]}</b><div>${c.terr ? tname(c.terr) : 'هر سرزمین'}</div></div>`).join('');
+       <div class="sym">${cardArt(c.type, S.cur)}</div><b>${CARD_NAME[c.type]}</b><div>${c.terr ? tname(c.terr) : 'هر سرزمین'}</div></div>`).join('');
   const picked = [...pickedCards].map(i => hand[i]);
   $('tradeBtn').disabled = !(S.phase === 'reinforce' && isValidSet(picked));
   const u = singleCard();
