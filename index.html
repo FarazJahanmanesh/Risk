@@ -158,7 +158,7 @@ small,.muted{color:var(--muted)}
 .fx{font-weight:900;font-size:17px;fill:#ffe08a;stroke:#081e2b;stroke-width:3.5;paint-order:stroke;text-anchor:middle;pointer-events:none;animation:rise 1.8s ease-out forwards}
 @keyframes rise{0%{transform:translateY(4px);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateY(-24px);opacity:0}}
 #map text{font-family:Vazir,Tahoma,sans-serif}
-.terr{fill-opacity:.3;stroke:#0a1c26;stroke-opacity:.85;stroke-width:1.2;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill-opacity .15s}
+.terr{fill-opacity:.28;stroke:#0d1a20;stroke-opacity:.8;stroke-width:1;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill-opacity .15s}
 .terr:hover{fill-opacity:.52}
 body.dealing .tok .troops,body.dealing .tok .badge,body.dealing .tok .ring{opacity:0}
 body.dealing .tok.dealt .troops,body.dealing .tok.dealt .badge{opacity:1;transform-box:fill-box;transform-origin:50% 100%;animation:dealPop .4s cubic-bezier(.3,1.6,.5,1)}
@@ -318,6 +318,7 @@ dialog{color:inherit;width:min(520px,94vw);padding:24px;overflow:auto;line-heigh
 dialog::backdrop{background:#020a11db}
 body:has(dialog[open]) #wx *{animation-play-state:paused!important}   /* weather rests behind a window */
 .mapPick{display:flex;gap:8px}
+#map,#terrain,#wx{will-change:transform}   /* kept on their own layers, so a pinch or wheel zoom starts at once */
 #setupDlg{width:min(880px,96vw);padding:16px 18px;line-height:1.5}
 #setupDlg h2{font-size:22px}
 #setupDlg .seg{margin-bottom:8px}
@@ -734,7 +735,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <h3>چیدمان اولیه</h3>
   <p>در آغاز، کل نقشه نشان داده می‌شود، سپس سرزمین‌ها بُر می‌خورند و به‌طور تصادفی میان بازیکنان پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، هر بازیکن و ارتش بی‌طرف حدود یک‌سوم نقشه را می‌گیرند و هر سرزمین بی‌طرف ۲ سرباز دارد. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند: هر دو بازیکن تعداد برابری دژ می‌گیرند (این سربازها جدا از سربازهای اولیه است) و حدود یک‌سوم سرزمین‌های بی‌طرف هم ۳ سرباز دارند. روی هر سرزمین شما ۱ سرباز قرار می‌گیرد؛ سپس بازیکنان به نوبت باقی سربازهای اولیه را سه‌تا‌سه‌تا می‌چینند. بازیکن ۱ نوبت اول را بازی می‌کند.</p>
   <h3>۱. تقویت</h3>
-  <p>⏱ هر نوبت (و هر دست از چیدن اولیه) <b class="turnMin">۳ دقیقه</b> وقت دارد (نقشهٔ جهان ۳ دقیقه، ایران ۲ دقیقه). اگر وقت تمام شود نوبت خودبه‌خود تمام می‌شود و سربازهای مانده به‌طور تصادفی چیده می‌شوند. بازیکنی که <b>دو نوبت پشت سر هم هیچ کاری نکند، می‌بازد</b>. «چیدن تصادفی» فقط سربازهای خود شما را می‌چیند.</p>
+  <p>⏱ <b>فقط در بازی آنلاین:</b> هر نوبت (و هر دست از چیدن اولیه) <b class="turnMin">۳ دقیقه</b> وقت دارد (نقشهٔ جهان ۳ دقیقه، ایران ۲ دقیقه). اگر وقت تمام شود نوبت خودبه‌خود تمام می‌شود و سربازهای مانده به‌طور تصادفی چیده می‌شوند. بازیکنی که <b>دو نوبت پشت سر هم هیچ کاری نکند، می‌بازد</b>. «چیدن تصادفی» فقط سربازهای خود شما را می‌چیند.</p>
   <p>تعداد سرزمین‌های شما تقسیم بر ۳ (رو به پایین، دست‌کم ۳) به‌علاوهٔ پاداش هر قاره‌ای که کامل در اختیار دارید:</p>
   <div id="regionRules" class="mb-2"></div>
   <p>یکی از سربازهای خود را انتخاب کنید، تعداد را تعیین کنید و «استقرار نیرو» را بزنید. پیش از حمله باید همهٔ نیروها مستقر شوند.</p>
@@ -962,8 +963,31 @@ TERRITORY_LIST.forEach(([id,name,region,lon,lat]) => {
   SITE[id] = P0(sh[0] ? [sh[0], sh[1]] : [lon,lat]); WT[id] = sh[2] || 0;
 });
 const IDS = Object.keys(TERR);
-let LAND = LANDS.map(([group,pts]) => ({ group, pts: pts.map(P0) }));
-let LAKE = LAKES.map(l => l.map(P0));
+/* natural borders: every straight edge becomes a fractal line. The wiggles come from a seed made of the edge itself,
+   always walked in the same direction, so two shapes that share an edge get exactly the same line. */
+function seeded(str) { let s = 2166136261; for (let i = 0; i < str.length; i++) s = Math.imul(s ^ str.charCodeAt(i), 16777619); return () => { s = Math.imul(s ^ (s >>> 15), 2246822507); s = Math.imul(s ^ (s >>> 13), 3266489909); return ((s ^= s >>> 16) >>> 0) / 4294967296; }; }
+function wiggle(p, q, seed, amp, minSeg = 1.3) {   // inner points of a fractal line from p to q (end points stay put)
+  const flip = p[0] > q[0] || (p[0] === q[0] && p[1] > q[1]);
+  const [a, b] = flip ? [q, p] : [p, q], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (len < minSeg * 2) return [];
+  const rnd = seeded(seed), nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len;
+  let pts = [[0, 0], [1, 0]], A = Math.min(amp.cap, amp.k * len);
+  while (len / (pts.length - 1) > minSeg) {
+    const nxt = [pts[0]];
+    for (let i = 1; i < pts.length; i++) { const u = pts[i - 1], v = pts[i]; nxt.push([(u[0] + v[0]) / 2, (u[1] + v[1]) / 2 + (rnd() - .5) * 2 * A]); nxt.push(v); }
+    pts = nxt; A *= .55;
+  }
+  const out = pts.slice(1, -1).map(([t, d]) => { const s = Math.sin(Math.PI * t); return [a[0] + (b[0] - a[0]) * t + nx * d * s, a[1] + (b[1] - a[1]) * t + ny * d * s]; });
+  return flip ? out.reverse() : out;
+}
+const edgeKey = (p, q) => { const [a, b] = p[0] < q[0] || (p[0] === q[0] && p[1] <= q[1]) ? [p, q] : [q, p]; return a.map(v => v.toFixed(2)).join() + ';' + b.map(v => v.toFixed(2)).join(); };
+function roughCoast(pts) {   // coastlines: small, dense bends; edges shared with a neighbouring country get the same bends
+  const out = [];
+  pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; out.push(p, ...wiggle(p, q, edgeKey(p, q), { k: .09, cap: 2.6 }, 2.2)); });
+  return out;
+}
+let LAND = LANDS.map(([group,pts]) => ({ group, pts: roughCoast(pts.map(P0)) }));
+let LAKE = LAKES.map(l => roughCoast(l.map(P0)));
 const CELLPOLY = {};
 const polyD = pts => 'M' + pts.map(p => p[0]+','+p[1]).join('L') + 'Z';
 // where the boundary between sites a and b crosses the line ab (weights shift it towards the lighter site)
@@ -994,8 +1018,22 @@ const pd = (p, id) => d2(p, SITE[id]) - WT[id];
 LAND.forEach(L => L.group.forEach(id => {
   let poly = L.pts;
   L.group.forEach(o => { if (o !== id && poly.length) poly = clipHalf(poly, SITE[id], SITE[o], WT[id], WT[o]); });
-  if (poly.length > 2) (CELLPOLY[id] = CELLPOLY[id] || []).push(poly);
+  if (poly.length > 2) { poly.group = L.group; (CELLPOLY[id] = CELLPOLY[id] || []).push(poly); }
 }));
+function roughCell(id, poly) {   // the straight edges between two territories bend; coast edges are already rough
+  const out = [];
+  poly.forEach((p, i) => {
+    const q = poly[(i + 1) % poly.length]; out.push(p);
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]); if (len < 3.2) return;
+    const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    let best = null, bd = 1e9;   // the neighbour whose boundary this edge is: equal power distance at the middle
+    (poly.group || []).forEach(o => { if (o === id) return; const d = Math.abs(pd(m, id) - pd(m, o)); if (d < bd) { bd = d; best = o; } });
+    if (!best || bd > 1e-3 * (1 + Math.abs(pd(m, id)))) return;
+    const pair = [id, best].sort().join('|');
+    out.push(...wiggle(p, q, pair, { k: .1, cap: 5.5 }, 2.6));
+  });
+  return out;
+}
 LAND.forEach(L => {
   const g = L.group;
   for (let i=0;i<g.length;i++) for (let j=i+1;j<g.length;j++) {
@@ -1016,7 +1054,7 @@ SEA.forEach(([a,b]) => { ADJ[a].add(b); ADJ[b].add(a); });
 // now move everything onto the magnified drawing
 IDS.forEach(id => {
   SEED[id] = warp(SEED[id]);
-  CELLS[id] = (CELLPOLY[id] || []).map(poly => polyD(densify(poly).map(warp))).join('');
+  CELLS[id] = (CELLPOLY[id] || []).map(poly => polyD(densify(roughCell(id, poly)).map(warp))).join('');
 });
 LAND = LAND.map(L => ({ group: L.group, pts: densify(L.pts).map(warp) }));
 LAKE = LAKE.map(l => densify(l).map(warp));
@@ -1105,7 +1143,7 @@ function newGame(names, useNeutral, startArmies, mode = 'local', level = 1, spee
 const TURN_MS = MAP_ID === 'world' ? 180000 : 120000;   // world map: 3 minutes a turn, Iran: 2
 const TURN_MIN = fa(TURN_MS / 60000) + ' دقیقه';
 function clockLeft() { return S && S.deadline ? Math.max(0, S.deadline - Date.now()) : TURN_MS; }
-function clockRuns() { return !!S && !S.over && !isBot(S.cur) && !dealing && !(handoff.open && (S.mode || 'local') === 'local'); }
+function clockRuns() { return !!S && S.mode === 'online' && !S.over && !dealing; }   // only online games are timed
 function finishReinforce(p) {   // a turn cut short: trade a full hand, then place the new soldiers at random
   if (S.phase !== 'reinforce') return;
   if (mustTrade()) { const set = findSet(S.players[p].cards); if (set) { pickedCards = new Set(set); tradeSelected(true); } }
@@ -1533,7 +1571,7 @@ function introSlides() {
     { t: `نقشه و ${RW}‌ها`, a: `<div class="ichips">${regions}</div>`,
       b: `${MAPDEF.blurb || 'جهان ۶۰ سرزمین در ۷ قاره دارد.'} در بازی بعدی می‌توانید نقشهٔ <b>جهان</b> یا <b>ایران</b> را انتخاب کنید. فقط به <b>همسایه</b> می‌توانید حمله کنید: سرزمینی که با شما مرز دارد یا با <b>خط‌چین دریایی</b> وصل است.<br>اگر <b>همهٔ</b> سرزمین‌های یک قاره مال شما باشد، هر نوبت سرباز پاداش می‌گیرید (عددهای بالا).` },
     { t: 'آغاز بازی', a: `<div class="irow"><span class="ibig">🔀</span>${figSvg(FIGURE[0], 0)}<span class="ibadge" style="background:${COLORS[0]}">${fa(3)}</span></div>`,
-      b: `اول کل نقشه نشان داده می‌شود، بعد سرزمین‌ها <b>بُر می‌خورند</b> و پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، یک‌سوم نقشه بی‌طرف است. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند.<br>سپس هر بازیکن سربازهای اولیه را <b>سه‌تا‌سه‌تا</b> روی سرزمین‌های خودش می‌چیند (یا «چیدن تصادفی» را می‌زند، که فقط سربازهای خودش را می‌چیند). هر نوبت <b>${TURN_MIN}</b> وقت دارد و کسی که دو نوبت پشت سر هم کاری نکند می‌بازد.` },
+      b: `اول کل نقشه نشان داده می‌شود، بعد سرزمین‌ها <b>بُر می‌خورند</b> و پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، یک‌سوم نقشه بی‌طرف است. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند.<br>سپس هر بازیکن سربازهای اولیه را <b>سه‌تا‌سه‌تا</b> روی سرزمین‌های خودش می‌چیند (یا «چیدن تصادفی» را می‌زند، که فقط سربازهای خودش را می‌چیند). در بازی آنلاین هر نوبت <b>${TURN_MIN}</b> وقت دارد و کسی که دو نوبت پشت سر هم کاری نکند می‌بازد.` },
     { t: 'مرحلهٔ ۱: تقویت', a: `<div class="irow">${figSvg(FIGURE[0], 0)}<span class="iplus">+${fa(5)}</span>${figSvg(FIGURE[0], 0)}${figSvg(FIGURE[0], 0)}</div>`,
       b: `اول هر نوبت سرباز تازه می‌گیرید: <b>تعداد سرزمین‌ها ÷ ۳</b> (دست‌کم ۳) به‌اضافهٔ پاداش قاره‌ها.<br>روی یکی از سرزمین‌های خودتان بزنید، تعداد را انتخاب کنید و <b>«استقرار نیرو»</b> را بزنید. کارت‌ها و فروش سرزمین هم در همین مرحله است.` },
     { t: 'مرحلهٔ ۲: حمله', a: `<div class="idice"><div>${die(6, 'a')}${die(4, 'a')}${die(2, 'a')}<small>مهاجم</small></div><b class="ivs">در برابر</b><div>${die(5, 'd')}${die(4, 'd')}${die(3, 'd')}<small>مدافع</small></div></div>`,
@@ -2420,7 +2458,7 @@ function buildMap() {
   h += LAND.filter(L => !L.group.length).map(L => `<path class="foreign" d="${polyD(L.pts)}"/>`).join('');
   h += (MAPDEF.countries || []).map(([ll, t]) => { const [x, y] = P(ll); return `<text class="country" x="${x}" y="${y}">${t}</text>`; }).join('');
   IDS.forEach(id => h += `<path class="terr" data-id="${id}" d="${CELLS[id]}" fill="${REGIONS[TERR[id].region].color}"/>`);
-  h += LAKE.map(l => `<path d="${polyD(l)}" fill="#16506a" stroke="#d6f0f4" stroke-opacity=".3" stroke-width=".8" pointer-events="none"/>`).join('');
+  h += LAKE.map(l => `<path d="${polyD(l)}" fill="#123f57" fill-opacity=".9" stroke="#cfe9ee" stroke-opacity=".35" stroke-width=".7" pointer-events="none"/>`).join('');
   h += '<g pointer-events="none">';
   SEA.forEach(([a,b]) => {
     const A=SEED[a], B=SEED[b];
@@ -2969,14 +3007,14 @@ function previewZoom(z, cx, cy, delay) {
   }
   gest.z = Math.min(ZMAX, Math.max(zoomMin(), z));
   const t = `scale(${(gest.z / ZOOM).toFixed(4)})`, o = `${gest.ox}px ${gest.oy}px`;
-  ZLAYERS.forEach(id => { const s = $(id).style; s.willChange = 'transform'; s.transformOrigin = o; s.transform = t; });
+  ZLAYERS.forEach(id => { const s = $(id).style; s.transformOrigin = o; s.transform = t; });
   clearTimeout(gest.timer);
   if (delay) gest.timer = setTimeout(commitZoom, delay);
 }
 function commitZoom() {
   if (!gest) return;
   const g = gest; gest = null; clearTimeout(g.timer);
-  ZLAYERS.forEach(id => { const s = $(id).style; s.transform = s.transformOrigin = s.willChange = ''; });
+  ZLAYERS.forEach(id => { const s = $(id).style; s.transform = s.transformOrigin = ''; });
   setZoom(g.z, g.cx, g.cy);
 }
 function zoomMin() {
@@ -3149,8 +3187,9 @@ const TERRAIN = (() => {
         let A = 0; for (const b of DESERTS) A = Math.max(A, box(lon + j, lat + j * .6, b, 3.5));
         let R = 0; for (const b of JUNGLES) R = Math.max(R, box(lon + j, lat + j * .6, b, 3));
         DES[i] = A; JUN[i] = R; RNG[i] = ridge(lon, lat);
-        const deep = .55 + n1 * .45;
-        sea[i * 4] = 9 + 10 * deep; sea[i * 4 + 1] = 36 + 22 * deep; sea[i * 4 + 2] = 54 + 26 * deep; sea[i * 4 + 3] = 255;
+        const sw = fbm(lon * .05 - 31, lat * .07 + 17), cur = Math.sin(lon * .11 + sw * 6) * .5 + .5;
+        const deep = .45 + n1 * .35 + sw * .2 + cur * .08;
+        sea[i * 4] = 6 + 12 * deep; sea[i * 4 + 1] = 30 + 28 * deep; sea[i * 4 + 2] = 50 + 34 * deep; sea[i * 4 + 3] = 255;
       }
       if (!inWorker && performance.now() - t > 24) { await yieldNow(); t = performance.now(); }
     }
@@ -3162,7 +3201,8 @@ const TERRAIN = (() => {
     for (let y = 0; y < FH; y++) {
       for (let x = 0; x < FW; x++) {
         const lon = at(LON, x, y), lat = at(LAT, x, y), r = at(RNG, x, y);
-        let e = vnoise(lon * .8 + 3, lat * .8 - 5) * .05;                       // gentle hills everywhere
+        let e = vnoise(lon * .8 + 3, lat * .8 - 5) * .05 + fbm(lon * .3 + 13, lat * .3 - 7) * .06;   // gentle hills everywhere
+        e += ridged(lon * 1.3 - 21, lat * 1.3 + 6) * .028;                                         // small valleys and gullies
         if (r > .015) e += r * (.35 + .95 * ridged(lon * .42 + 40, lat * .42 + 9));
         E[y * FW + x] = e;
       }
@@ -3199,8 +3239,12 @@ const TERRAIN = (() => {
         const ex = E[y * FW + Math.min(FW - 1, x + 1)] - E[y * FW + Math.max(0, x - 1)];
         const ey = E[Math.min(FH - 1, y + 1) * FW + x] - E[Math.max(0, y - 1) * FW + x];
         const sx = ex / res, sy = ey / res;
-        const shade = Math.max(.38, Math.min(1.65, 1 + (sx + sy) * 3.2 - Math.hypot(sx, sy) * 1.1));
-        land[i * 4] = c[0] * shade; land[i * 4 + 1] = c[1] * shade; land[i * 4 + 2] = c[2] * shade; land[i * 4 + 3] = 255;
+        const lap = (E[y * FW + Math.min(FW - 1, x + 1)] + E[y * FW + Math.max(0, x - 1)] + E[Math.min(FH - 1, y + 1) * FW + x] + E[Math.max(0, y - 1) * FW + x] - 4 * e) / (res * res);
+        mix(c, [146, 128, 96], clamp(e * 1.6 - .12) * .35);   // uplands turn brown before they turn to rock
+        const ao = 1 - clamp(lap * 2.2) * .22 + clamp(-lap * 2.2) * .06;   // hollows a little darker, crests a little lighter
+        const shade = Math.max(.36, Math.min(1.7, (1 + (sx + sy) * 3.4 - Math.hypot(sx, sy) * 1.15) * ao));
+        const gr = shade * (1 + (hash(x * 7 + 3, y * 13 + 1) - .5) * .14);   // fine speckle, so the land is not smooth when zoomed in
+        land[i * 4] = c[0] * gr; land[i * 4 + 1] = c[1] * gr; land[i * 4 + 2] = c[2] * gr; land[i * 4 + 3] = 255;
       }
       if (!inWorker && performance.now() - t > 24) { await yieldNow(); t = performance.now(); }
     }
@@ -3260,32 +3304,39 @@ const TERRAIN = (() => {
     const g = out.getContext('2d');
     g.setTransform(S, 0, 0, S, 0, 0);
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    const breath = () => full ? new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))) : null;   // let the page draw a frame between steps
     if (f) g.drawImage(f.sea, 0, 0, W + 2, H + 2);
     else { g.fillStyle = '#0d3247'; g.fillRect(0, 0, W, H); }
     g.save();
-    [[22, 'rgba(46,128,150,.45)'], [7, 'rgba(84,170,186,.55)']].forEach(([b, c]) => { g.shadowColor = c; g.shadowBlur = b * S; g.fillStyle = c; g.fill(landPath); });
+    const glow = document.createElement('canvas'); glow.width = W; glow.height = H;   // 1 pixel per map unit
+    const gg = glow.getContext('2d');
+    [[44, 'rgba(26,92,120,.38)'], [18, 'rgba(46,132,154,.45)'], [6, 'rgba(96,184,194,.55)']].forEach(([b, c]) => { gg.shadowColor = c; gg.shadowBlur = b; gg.fillStyle = c; gg.fill(landPath); });
+    g.drawImage(glow, 0, 0, W, H);
     g.restore();
+    await breath();
     g.save(); g.clip(landPath);
     if (f) {
       g.drawImage(f.land, 0, 0, f.lw, f.lh);
+      await breath();
+      g.lineJoin = 'round';
+      g.strokeStyle = 'rgba(222,204,156,.38)'; g.lineWidth = 1.8; g.stroke(landPath);   // beaches (only the inner half shows)
+      g.strokeStyle = 'rgba(40,52,40,.18)'; g.lineWidth = 4.5; g.stroke(landPath);
       g.lineJoin = g.lineCap = 'round';
       riverPaths().forEach(p => {
         g.strokeStyle = 'rgba(14,52,70,.55)'; g.lineWidth = 1.5; g.stroke(p);
         g.strokeStyle = 'rgba(70,150,190,.9)'; g.lineWidth = .75; g.stroke(p);
       });
-      g.globalCompositeOperation = 'soft-light'; g.globalAlpha = .5;
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.fillStyle = g.createPattern(grainTile(), 'repeat'); g.fillRect(0, 0, out.width, out.height);
-      g.setTransform(S, 0, 0, S, 0, 0);
-      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
     } else { g.fillStyle = '#6f7d52'; g.fill(landPath); }
     g.restore();
     g.lineJoin = 'round';
     g.strokeStyle = 'rgba(214,240,244,.28)'; g.lineWidth = 2.2; g.stroke(landPath);
     g.strokeStyle = 'rgba(10,28,30,.65)'; g.lineWidth = .7; g.stroke(landPath);
-    g.fillStyle = '#16506a'; g.fill(lakePath);
+    g.fillStyle = '#103a52'; g.fill(lakePath);
+    { const lg = document.createElement('canvas'); lg.width = W; lg.height = H; const c2 = lg.getContext('2d');   // shallow water along the shore, blurred small
+      c2.clip(lakePath); c2.shadowColor = 'rgba(80,170,190,.6)'; c2.shadowBlur = 10; c2.strokeStyle = 'rgba(80,170,190,.6)'; c2.lineWidth = 2; c2.stroke(lakePath);
+      g.drawImage(lg, 0, 0, W, H); }
     g.strokeStyle = 'rgba(214,240,244,.3)'; g.lineWidth = 1; g.stroke(lakePath);
-    if (full) { cv.width = out.width; cv.height = out.height; cv.getContext('2d').drawImage(out, 0, 0); }
+    if (full) { await breath(); cv.width = out.width; cv.height = out.height; cv.getContext('2d').drawImage(out, 0, 0); }
   }
   return { paint };
 })();
@@ -3314,7 +3365,7 @@ function sharpenTerrain() {   // first deep zoom: repaint once with twice the de
 function paintTerrain() {
   const cv = $('terrain');
   TERRAIN.paint(cv, 1, false);   // a quick plain version first
-  const run = async () => { const t = performance.now(); await TERRAIN.paint(cv, terrainScale(), true); cv.dataset.ms = Math.round(performance.now() - t); };
+  const run = async () => { const t = performance.now(); await TERRAIN.paint(cv, terrainScale(), true); cv.dataset.ms = Math.round(performance.now() - t); if (!LITE) setTimeout(sharpenTerrain, 1500); };
   (window.requestIdleCallback || (f => setTimeout(f, 60)))(run, { timeout: 400 });
 }
 
