@@ -317,6 +317,9 @@ input[type=range]{accent-color:var(--color);width:100%}
 dialog{color:inherit;width:min(520px,94vw);padding:24px;overflow:auto;line-height:1.95}
 dialog::backdrop{background:#020a11c9;backdrop-filter:blur(5px)}
 .mapPick{display:flex;gap:8px}
+.btn.giveUp{border-color:#6b3b3b;color:#ffb4a4}
+.btn.giveUp:hover{background:#3a1e1e}
+#botRush{border:1px solid #64e5cd;background:#173a45;color:#bff6ea;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px;white-space:nowrap}
 #turnClock{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;background:#0b1d29e8;border:1px solid #375062;border-radius:999px;padding:3px 14px;font-weight:800;font-size:15px;color:#eaf1f3;pointer-events:none;box-shadow:0 4px 14px #0007;font-variant-numeric:tabular-nums}
 #turnClock.low{border-color:#ff9078;color:#ffb4a4;animation:pulse 1s infinite}
 @media (max-width:650px), (max-height:520px) and (max-width:1100px){#turnClock{top:calc(var(--topH, 52px) + 6px);font-size:14px}}
@@ -519,7 +522,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
       <button id="fxBtn" onclick="toggleFx()" title="جلوه‌های آب‌وهوا" aria-label="جلوه‌های آب‌وهوا">☁</button>
       <button id="zFit" onclick="commitZoom();setZoom(0)" title="کل نقشه" aria-label="کل نقشه" disabled>⤢</button>
     </div>
-    <div id="botCap" role="status"><span class="ico">🤖</span><span id="botMsg"></span><button id="botSpd" onclick="cycleSpeed()"></button></div>
+    <div id="botCap" role="status"><span class="ico">🤖</span><span id="botMsg"></span><button id="botSpd" onclick="cycleSpeed()"></button><button id="botRush" onclick="rushBot()" hidden>⏩ نوبت من</button></div>
   </div>
   <div class="legend d-flex justify-content-center align-items-center flex-wrap" id="legend"></div>
 </section>
@@ -535,6 +538,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
     <button id="action" class="btn primary w-100" onclick="act()"></button>
     <button id="extra" class="btn w-100 mt-2" onclick="blitz()">⚡ حملهٔ سریع</button>
     <button id="next" class="btn w-100 mt-2" onclick="advance()"></button>
+    <div class="d-flex gap-2 mt-2"><button id="skipBtn" class="btn flex-fill" onclick="skipTurn()">⏭ رد کردن نوبت</button><button id="giveUpBtn" class="btn flex-fill giveUp" onclick="surrender()">🏳️ تسلیم</button></div>
   </section>
 
   <section class="panel cards">
@@ -576,6 +580,8 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
     <button class="mib" id="mCards" onclick="openSheet('cards')" aria-label="کارت‌ها">🃏<span class="mcount" id="mCardN"></span></button>
     <button class="mib" onclick="openSheet('log')" aria-label="گزارش نبرد">📜</button>
     <button class="mib" onclick="rules.showModal()" aria-label="راهنما">ⓘ</button>
+    <button class="mib" id="mSkip" onclick="skipTurn()" aria-label="رد کردن نوبت">⏭</button>
+    <button class="mib" id="mGiveUp" onclick="surrender()" aria-label="تسلیم">🏳️</button>
     <button class="mib" onclick="showSetup()" aria-label="بازی جدید">↻</button>
   </div>
 </div>
@@ -678,7 +684,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
 <dialog id="historyDialog"><button class="btn float-end" onclick="historyDialog.close()">بستن</button><h2>گزارش نبرد</h2><div id="historyList"></div></dialog>
 
 <!-- dice tray -->
-<dialog id="tray" aria-labelledby="throwTitle"><h2 id="throwTitle"></h2><div id="sides"></div><div id="outcome" role="status"></div><small>برای رد کردن بزنید</small></dialog>
+<dialog id="tray" aria-labelledby="throwTitle"><h2 id="throwTitle"></h2><div id="sides"></div><div id="outcome" role="status"></div><small>برای رد کردن بزنید</small><div><button id="trayRush" class="btn btn-sm mt-2" onclick="event.stopPropagation(); rushBot()" hidden>⏩ نوبت من</button></div></dialog>
 
 <!-- rules -->
 <dialog id="rules">
@@ -689,7 +695,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <h3>چیدمان اولیه</h3>
   <p>در آغاز، کل نقشه نشان داده می‌شود، سپس سرزمین‌ها بُر می‌خورند و به‌طور تصادفی میان بازیکنان پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، هر بازیکن و ارتش بی‌طرف حدود یک‌سوم نقشه را می‌گیرند و هر سرزمین بی‌طرف ۲ سرباز دارد. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند: هر دو بازیکن تعداد برابری دژ می‌گیرند (این سربازها جدا از سربازهای اولیه است) و حدود یک‌سوم سرزمین‌های بی‌طرف هم ۳ سرباز دارند. روی هر سرزمین شما ۱ سرباز قرار می‌گیرد؛ سپس بازیکنان به نوبت باقی سربازهای اولیه را سه‌تا‌سه‌تا می‌چینند. بازیکن ۱ نوبت اول را بازی می‌کند.</p>
   <h3>۱. تقویت</h3>
-  <p>⏱ هر نوبت (و هر دست از چیدن اولیه) <b>۲ دقیقه</b> وقت دارد. اگر وقت تمام شود نوبت خودبه‌خود تمام می‌شود و سربازهای مانده به‌طور تصادفی چیده می‌شوند. بازیکنی که <b>دو نوبت پشت سر هم هیچ کاری نکند، می‌بازد</b>. «چیدن تصادفی» فقط سربازهای خود شما را می‌چیند.</p>
+  <p>⏱ هر نوبت (و هر دست از چیدن اولیه) <b class="turnMin">۳ دقیقه</b> وقت دارد (نقشهٔ جهان ۳ دقیقه، ایران ۲ دقیقه). اگر وقت تمام شود نوبت خودبه‌خود تمام می‌شود و سربازهای مانده به‌طور تصادفی چیده می‌شوند. بازیکنی که <b>دو نوبت پشت سر هم هیچ کاری نکند، می‌بازد</b>. «چیدن تصادفی» فقط سربازهای خود شما را می‌چیند.</p>
   <p>تعداد سرزمین‌های شما تقسیم بر ۳ (رو به پایین، دست‌کم ۳) به‌علاوهٔ پاداش هر قاره‌ای که کامل در اختیار دارید:</p>
   <div id="regionRules" class="mb-2"></div>
   <p>یکی از سربازهای خود را انتخاب کنید، تعداد را تعیین کنید و «استقرار نیرو» را بزنید. پیش از حمله باید همهٔ نیروها مستقر شوند.</p>
@@ -703,8 +709,8 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   <p>در مرحلهٔ تقویت، در فهرست «سرزمین‌ها» (بخش کارت‌ها) با دکمهٔ 💰 می‌توانید یکی از سرزمین‌هایتان را بفروشید. سرزمین با همهٔ سربازانش به <b>ارتش بی‌طرف</b> می‌رسد و نصف آن سربازها (گرد به بالا) به نیروی تازهٔ شما اضافه می‌شود. در هر نوبت هر تعداد سرزمین را می‌توانید بفروشید، به شرط آن‌که سرزمین فروخته‌شده با دست‌کم یکی دیگر از سرزمین‌های شما هم‌مرز باشد (مثلاً اگر عراق و ایران مال شما باشد، ایران را می‌توانید بفروشید). به سرزمینی که همین نوبت فروخته‌اید (با نشان ⏳) تا نوبت بعدی‌تان نمی‌توانید حمله کنید. با زدن نام هر سرزمین در فهرست، نقشه به آن می‌رود.</p>
   <h3>۲. حمله</h3>
   <p>از سرزمینی با دست‌کم ۲ سرباز به سرزمین همسایهٔ حریف یا بی‌طرف حمله کنید. همسایه یعنی مرز مشترک یا راه دریایی (خط‌چین طلایی). آلاسکا و کامچاتکا از دو لبهٔ نقشه به هم راه دارند.</p>
-  <p>مهاجم ۱ تا ۳ تاس می‌ریزد (حداکثر تعداد سربازها منهای یک). مدافع ۱ تاس، یا با ۲ سرباز یا بیشتر ۲ تاس می‌ریزد. بزرگ‌ترین تاس‌ها و سپس دومی‌ها جفت‌جفت مقایسه می‌شوند؛ در هر جفت تاس کوچک‌تر یک سرباز از دست می‌دهد و <b>تساوی به نفع مدافع است</b>.</p>
-  <p>پس از فتح، دست‌کم به تعداد تاس‌های آخرین حمله سرباز وارد سرزمین تازه می‌شود. «حملهٔ سریع» آن‌قدر با بیشترین تاس حمله می‌کند تا سرزمین فتح شود یا فقط ۱ سرباز بماند. ارتش بی‌طرف هرگز حمله نمی‌کند.</p>
+  <p>مهاجم ۱ تا ۳ تاس می‌ریزد (حداکثر تعداد سربازها منهای یک). مدافع به تعداد سربازهایش تا <b>۳ تاس</b> می‌ریزد. بزرگ‌ترین تاس‌ها، سپس دومی‌ها و سومی‌ها جفت‌جفت مقایسه می‌شوند؛ در هر جفت تاس کوچک‌تر یک سرباز از دست می‌دهد و <b>تساوی به نفع مدافع است</b>.</p>
+  <p>پس از فتح، خودتان انتخاب می‌کنید چند سرباز وارد سرزمین تازه شود (دست‌کم ۱ سرباز). «حملهٔ سریع» آن‌قدر با بیشترین تاس حمله می‌کند تا سرزمین فتح شود یا فقط ۱ سرباز بماند. ارتش بی‌طرف هرگز حمله نمی‌کند.</p>
   <h3>۳. جابه‌جایی</h3>
   <p>در این مرحله هر چند بار که بخواهید می‌توانید بین دو سرزمین خود که از راه سرزمین‌های خودتان به هم وصل‌اند سرباز جابه‌جا کنید (دست‌کم ۱ سرباز در مبدأ بماند). هر بار مبدأ، مقصد و تعداد را انتخاب کنید و «جابه‌جایی» را بزنید؛ وقتی کارتان تمام شد «پایان نوبت» را بزنید.</p>
   <h3>نمایش سربازها</h3>
@@ -1027,9 +1033,47 @@ function newGame(names, useNeutral, startArmies, mode = 'local', level = 1, spee
 /* ===================== TURN CLOCK =====================
    Every turn (and every hand of the opening placement) has two minutes. When time runs out the device of the player
    on turn finishes it for them. A player who lets two turns in a row run out without doing anything loses. */
-const TURN_MS = 120000;
+const TURN_MS = MAP_ID === 'world' ? 180000 : 120000;   // world map: 3 minutes a turn, Iran: 2
+const TURN_MIN = fa(TURN_MS / 60000) + ' دقیقه';
 function clockLeft() { return S && S.deadline ? Math.max(0, S.deadline - Date.now()) : TURN_MS; }
 function clockRuns() { return !!S && !S.over && !isBot(S.cur) && !dealing && !(handoff.open && (S.mode || 'local') === 'local'); }
+function finishReinforce(p) {   // a turn cut short: trade a full hand, then place the new soldiers at random
+  if (S.phase !== 'reinforce') return;
+  if (mustTrade()) { const set = findSet(S.players[p].cards); if (set) { pickedCards = new Set(set); tradeSelected(true); } }
+  const mine = territoriesOf(p);
+  while (S.reinf > 0) { S.armies[mine[Math.floor(Math.random() * mine.length)]]++; S.reinf--; }
+}
+function canSkip() { return !!S && !S.over && !S.busy && !locked() && S.phase !== 'setup' && !dealing; }
+function skipTurn() {   // one click: the turn ends now (new soldiers not yet placed go to random territories)
+  if (!canSkip()) return;
+  const p = S.cur;
+  S.acted = true; finishReinforce(p);
+  S.sel = S.tgt = null;
+  log('⏭ نوبتش را رد کرد.');
+  endTurn();
+}
+const surrenderer = () => S.mode === 'online' ? NET.me : S.mode === 'bot' ? 0 : S.cur;
+function surrender() {
+  if (!S || S.over || dealing) return;
+  const p = surrenderer();
+  if (!confirm(`🏳️ ${pname(p)}، مطمئنید که تسلیم می‌شوید؟ بازی را می‌بازید.`)) return;
+  if (S.mode === 'online' && S.cur !== NET.me) {   // the board belongs to the player on turn: ask that device to end the game
+    if (NET.conn) NET.conn.send({ t:'surrender' });
+    return toast('🏳️ تسلیم شما فرستاده شد…');
+  }
+  doSurrender(p);
+}
+function doSurrender(p) {
+  if (!S || S.over) return;
+  if (S.busy) return setTimeout(() => doSurrender(p), 250);   // let a battle on screen finish first
+  gameOver(1 - p, p, `🏳️ ${pspan(p)} تسلیم شد. ${pspan(1 - p)} برنده شد!`);
+}
+function turnButtons() {
+  const skipOk = canSkip(), live = !!S && !S.over && !dealing;
+  $('skipBtn').disabled = $('mSkip').disabled = !skipOk;
+  $('giveUpBtn').hidden = $('mGiveUp').hidden = !live;
+  if (!S || !isBot(S.cur) || S.over) $('botRush').hidden = true;
+}
 function timeoutTurn() {
   const p = S.cur;
   if (S.phase === 'setup') return autoSetup(true);
@@ -1039,11 +1083,7 @@ function timeoutTurn() {
     S.cur = 1 - p;   // the winner's name goes on the last line
     return gameOver(1 - p, p, `⏱ ${pspan(p)} دو نوبت پشت سر هم کاری نکرد و بازی را باخت. ${pspan(1 - p)} برنده شد!`);
   }
-  if (S.phase === 'reinforce') {   // what must happen anyway: trade a full hand, place the soldiers at random
-    if (mustTrade()) { const set = findSet(S.players[p].cards); if (set) { pickedCards = new Set(set); tradeSelected(true); } }
-    const mine = territoriesOf(p);
-    while (S.reinf > 0) { S.armies[mine[Math.floor(Math.random() * mine.length)]]++; S.reinf--; }
-  }
+  finishReinforce(p);
   log(`⏱ زمان نوبت تمام شد${S.acted ? '' : ` (نوبت بی‌کار ${fa(idle[p])} از ۲)`}.`);
   S.sel = S.tgt = null;
   endTurn(true);
@@ -1059,7 +1099,7 @@ function tickClock() {
   el.title = S.mode === 'online' && S.cur !== NET.me ? 'زمان باقی‌ماندهٔ نوبت حریف' : 'زمان باقی‌ماندهٔ نوبت شما';
   if (ms <= 0 && !S.busy && !locked()) timeoutTurn();   // only the device that plays this turn ends it
 }
-setInterval(() => { if (S) tickClock(); else $('turnClock').hidden = true; }, 500);
+setInterval(() => { if (S) { tickClock(); turnButtons(); } else $('turnClock').hidden = true; }, 500);
 
 /* ===================== HELPERS ===================== */
 function territoriesOf(p) { return IDS.filter(id => S.owner[id]===p); }
@@ -1200,7 +1240,7 @@ function setupPlace(id) {   // one army of the opening placement, three per hand
 /* ===================== COMBAT ===================== */
 function attackOnce(dice) {
   const from = S.sel, to = S.tgt;
-  const a = Math.min(dice, 3, S.armies[from]-1), d = Math.min(2, S.armies[to]);
+  const a = Math.min(dice, 3, S.armies[from]-1), d = Math.min(3, S.armies[to]);   // the defender rolls up to 3 dice
   if (a < 1) return { won:false, a:0, al:0, dl:0 };
   const ar = rollDice(a), dr = rollDice(d);
   let al = 0, dl = 0; const res = [];
@@ -1237,7 +1277,7 @@ function conquer(from, to, diceUsed) {
   const prev = S.owner[to];
   S.owner[to] = S.cur; S.armies[to] = 0; S.conquered = true;
   log(`🏴 ${tname(to)} را از ${pspan(prev)} گرفت!`);
-  const min = Math.min(diceUsed, S.armies[from]-1), max = S.armies[from]-1;
+  const min = 1, max = S.armies[from]-1;   // at least 1 soldier moves in
   const finish = n => {
     S.armies[from] -= n; S.armies[to] += n;
     S.busy = false; S.tgt = null;
@@ -1280,13 +1320,14 @@ function cube(value, index, side) {
   return `<div class="drop" style="--delay:${index*65+side*35}ms;--x:${-x}deg;--y:${-y}deg;--spin:${side?-720:720}deg"><div class="cube">${faces}</div></div>`;
 }
 function playBattle(from, to, AL, DL, rounds, cb, won = S.armies[to] <= 0) {
-  if (!ANIM) return cb();
+  if (!ANIM || botRush) return cb();
   S.busy = true;
   const L = S.lastDice;
   $('throwTitle').innerHTML = `${tname(from)} ← ${tname(to)}` + (rounds > 1 ? `<div class="cap gold mt-1">حملهٔ سریع · ${fa(rounds)} دور</div>` : '');
   $('sides').innerHTML = [[L.attacker, L.ar, 'مهاجم'], [L.defender, L.dr, 'مدافع']].map(([p,d,label],side) =>
     `<div class="throwSide" style="--team:${COLORS[p]}">${label} · ${pname(p)}<div class="lineup" aria-hidden="true">${d.map((v,i)=>cube(v,i,side)).join('')}</div><div id="best${side}" class="small">…</div></div>`).join('');
   $('outcome').textContent = 'تاس‌ها در حال چرخش‌اند…';
+  $('trayRush').hidden = !isBot(S.cur);
   tray.showModal();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const timers = []; let done = false;
@@ -1453,11 +1494,11 @@ function introSlides() {
     { t: `نقشه و ${RW}‌ها`, a: `<div class="ichips">${regions}</div>`,
       b: `${MAPDEF.blurb || 'جهان ۶۰ سرزمین در ۷ قاره دارد.'} در بازی بعدی می‌توانید نقشهٔ <b>جهان</b> یا <b>ایران</b> را انتخاب کنید. فقط به <b>همسایه</b> می‌توانید حمله کنید: سرزمینی که با شما مرز دارد یا با <b>خط‌چین دریایی</b> وصل است.<br>اگر <b>همهٔ</b> سرزمین‌های یک قاره مال شما باشد، هر نوبت سرباز پاداش می‌گیرید (عددهای بالا).` },
     { t: 'آغاز بازی', a: `<div class="irow"><span class="ibig">🔀</span>${figSvg('infantry', 0)}<span class="ibadge" style="background:${COLORS[0]}">${fa(3)}</span></div>`,
-      b: `اول کل نقشه نشان داده می‌شود، بعد سرزمین‌ها <b>بُر می‌خورند</b> و پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، یک‌سوم نقشه بی‌طرف است. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند.<br>سپس هر بازیکن سربازهای اولیه را <b>سه‌تا‌سه‌تا</b> روی سرزمین‌های خودش می‌چیند (یا «چیدن تصادفی» را می‌زند، که فقط سربازهای خودش را می‌چیند). هر نوبت <b>۲ دقیقه</b> وقت دارد و کسی که دو نوبت پشت سر هم کاری نکند می‌بازد.` },
+      b: `اول کل نقشه نشان داده می‌شود، بعد سرزمین‌ها <b>بُر می‌خورند</b> و پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، یک‌سوم نقشه بی‌طرف است. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند.<br>سپس هر بازیکن سربازهای اولیه را <b>سه‌تا‌سه‌تا</b> روی سرزمین‌های خودش می‌چیند (یا «چیدن تصادفی» را می‌زند، که فقط سربازهای خودش را می‌چیند). هر نوبت <b>${TURN_MIN}</b> وقت دارد و کسی که دو نوبت پشت سر هم کاری نکند می‌بازد.` },
     { t: 'مرحلهٔ ۱: تقویت', a: `<div class="irow">${figSvg('infantry', 0)}<span class="iplus">+${fa(5)}</span>${figSvg('infantry', 0)}${figSvg('infantry', 0)}</div>`,
       b: `اول هر نوبت سرباز تازه می‌گیرید: <b>تعداد سرزمین‌ها ÷ ۳</b> (دست‌کم ۳) به‌اضافهٔ پاداش قاره‌ها.<br>روی یکی از سرزمین‌های خودتان بزنید، تعداد را انتخاب کنید و <b>«استقرار نیرو»</b> را بزنید. کارت‌ها و فروش سرزمین هم در همین مرحله است.` },
-    { t: 'مرحلهٔ ۲: حمله', a: `<div class="idice"><div>${die(6, 'a')}${die(4, 'a')}${die(2, 'a')}<small>مهاجم</small></div><b class="ivs">در برابر</b><div>${die(5, 'd')}${die(4, 'd')}<small>مدافع</small></div></div>`,
-      b: `از سرزمینی با <b>دست‌کم ۲ سرباز</b>، سرزمین خودتان را بزنید و بعد همسایهٔ دشمن را. مهاجم تا <b>۳ تاس</b> و مدافع تا <b>۲ تاس</b> می‌ریزد؛ بزرگ‌ترین‌ها با هم مقایسه می‌شوند و هر کدام کمتر بود یک سرباز می‌بازد. <b>مساوی به نفع مدافع است.</b><br>در تصویر: ۶ از ۵ بیشتر است، پس <b>مدافع</b> یک سرباز می‌بازد؛ ۴ و ۴ مساوی است، پس <b>مهاجم</b> یک سرباز می‌بازد. وقتی سرزمین خالی شد، مال شماست. «⚡ حملهٔ سریع» تا آخر می‌جنگد.` },
+    { t: 'مرحلهٔ ۲: حمله', a: `<div class="idice"><div>${die(6, 'a')}${die(4, 'a')}${die(2, 'a')}<small>مهاجم</small></div><b class="ivs">در برابر</b><div>${die(5, 'd')}${die(4, 'd')}${die(3, 'd')}<small>مدافع</small></div></div>`,
+      b: `از سرزمینی با <b>دست‌کم ۲ سرباز</b>، سرزمین خودتان را بزنید و بعد همسایهٔ دشمن را. مهاجم تا <b>۳ تاس</b> و مدافع هم تا <b>۳ تاس</b> می‌ریزد؛ بزرگ‌ترین‌ها با هم مقایسه می‌شوند و هر کدام کمتر بود یک سرباز می‌بازد. <b>مساوی به نفع مدافع است.</b><br>در تصویر: ۶ از ۵ بیشتر است، پس <b>مدافع</b> یک سرباز می‌بازد؛ ۴ و ۴ مساوی است و ۲ از ۳ کمتر است، پس <b>مهاجم</b> دو سرباز می‌بازد. وقتی سرزمین خالی شد، مال شماست. «⚡ حملهٔ سریع» تا آخر می‌جنگد.` },
     { t: 'مرحلهٔ ۳: جابه‌جایی', a: `<div class="irow">${figSvg('infantry', 0)}${figSvg('infantry', 0)}<span class="iarrow">←</span>${figSvg('infantry', 0)}</div>`,
       b: `حالا می‌توانید بین سرزمین‌های خودتان که <b>از راه سرزمین‌های خودتان به هم وصل‌اند</b> سرباز جابه‌جا کنید، <b>هر چند بار که بخواهید</b> (دست‌کم ۱ سرباز در مبدأ می‌ماند).<br>وقتی کارتان تمام شد <b>«پایان نوبت»</b> را بزنید.` },
     { t: 'کارت‌ها', a: `<div class="icards">${['inf', 'cav', 'art', 'wild'].map(k => `<div class="gcard ${k === 'wild' ? 'wild' : ''}"><div class="sym">${cardArt(k, 0)}</div><b>${CARD_NAME[k]}</b></div>`).join('')}</div>`,
@@ -1627,11 +1668,20 @@ function botFortify(p) {   // returns [from, to, armies] or null; does not move 
 /* ----- showing the bot's moves ----- */
 const SPEEDS = [1.7, 1, .5], SPEED_NAMES = ['آهسته', 'معمولی', 'سریع'];
 const speedIdx = () => Math.max(0, SPEEDS.indexOf(S && S.speed || 1));
-const wait = ms => pause(ms * (S && S.speed || 1));
+let botRush = false;   // «نوبت من»: the bot plays the rest of its turn with no pauses or animations
+const wait = ms => botRush ? null : pause(ms * (S && S.speed || 1));
+function rushBot() {
+  if (!S || !isBot(S.cur) || S.over) return;
+  botRush = true; $('botRush').hidden = true;
+  say('⏩ ربات بقیهٔ نوبتش را فوری انجام می‌دهد…');
+  if (tray.open) tray.click();   // skip the dice on screen
+  if (!botBusy) botTurn();
+}
 function say(html) {
   if (!ANIM) return;
   $('botMsg').innerHTML = html;
   $('botSpd').textContent = '⏱ ' + SPEED_NAMES[speedIdx()];
+  $('botRush').hidden = !(S && isBot(S.cur) && !S.over && !botRush && !dealing);
   $('botCap').classList.add('show');
 }
 const unsay = () => $('botCap').classList.remove('show');
@@ -1652,7 +1702,7 @@ async function botTurn(force) {   // force: let the bot play whoever is on turn 
   botBusy = true;
   const game = S, p = S.cur, lvl = S.level ?? 1;
   const alive = () => S === game && !S.over;
-  const show = ids => { if (ANIM) focusOn(ids); };
+  const show = ids => { if (ANIM && !botRush) focusOn(ids); };
   try {
     if (S.phase === 'setup') {
       say('سربازهایش را می‌چیند…');
@@ -1729,6 +1779,7 @@ async function botTurn(force) {   // force: let the bot play whoever is on turn 
     endTurn();
   } finally {
     botBusy = false;
+    if (!S || !isBot(S.cur)) botRush = false;
     if (ANIM) setTimeout(() => { if (!botBusy) unsay(); }, 600);
   }
 }
@@ -1997,6 +2048,7 @@ function onNet(m) {
   if (m.t === 'ping') { if (S && S.mode === 'online' && Number.isInteger(m.rev) && m.rev < (S.rev || 0)) resync(); return; }
   if (m.t === 'welcome') return;
   if (m.t === 'bye') return oppLeft(false);
+  if (m.t === 'surrender') { if (S && S.mode === 'online' && !S.over && S.cur === NET.me) doSurrender(1 - NET.me); return; }
   if (m.t === 'chat') return recvChat(m);
   if (m.t === 'hello' && NET.me === 0 && !(S && S.mode === 'online')) {
     NET.guestName = clean(m.name) || 'مهمان';
@@ -2578,6 +2630,7 @@ function renderLog() {
 function render() {
   if (!S) return;
   renderMap(); renderScore(); renderLegend(); renderCommand(); renderHand(); renderTerrList(); renderLog(); renderChat();
+  turnButtons();
   if (S.mode === 'online') netSync();
   else try { if (ANIM) localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {}
   if (ANIM && isBot(S.cur) && !S.over && !botBusy) setTimeout(botTurn, 700);
@@ -3087,6 +3140,7 @@ try {
 document.querySelector('.subtitle').textContent = MAP_INFO[MAP_ID].sub;
 $('mapSeg').innerHTML = MAP_IDS.map(m => `<button type="button" class="${m === MAP_ID ? 'on' : ''}" aria-pressed="${m === MAP_ID}" onclick="pickMap('${m}')"><i>${MAP_INFO[m].icon}</i><span>نقشهٔ ${MAP_INFO[m].name}<small>${m === 'iran' ? '۳۰ استان در ۶ منطقه' : '۶۰ سرزمین در ۷ قاره'}</small></span></button>`).join('');
 document.title = 'جهان‌گشا | ' + MAP_INFO[MAP_ID].sub;
+document.querySelectorAll('.turnMin').forEach(e => e.textContent = TURN_MIN);
 if (MAP_ID === 'iran') { const r = $('startArmies'); r.min = 18; r.max = 40; r.value = 25; $('startArmiesVal').textContent = fa(25); }
 if (S) render(); else showSetup();
 try {
