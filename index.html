@@ -315,27 +315,50 @@ input[type=range]{accent-color:var(--color);width:100%}
 .pdie.lost{opacity:.35}
 /* dialogs */
 dialog{color:inherit;width:min(520px,94vw);padding:24px;overflow:auto;line-height:1.95}
-dialog::backdrop{background:#020a11c9;backdrop-filter:blur(5px)}
+dialog::backdrop{background:#020a11db}
+body:has(dialog[open]) #wx *{animation-play-state:paused!important}   /* weather rests behind a window */
 .mapPick{display:flex;gap:8px}
-.lookPick .sws{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px}
-.lookPick .sw{width:28px;height:28px;border-radius:50%;border:2px solid #0b1d29;background:var(--c);box-shadow:0 0 0 1.5px #3c5868;padding:0;cursor:pointer;position:relative}
+#setupDlg{width:min(880px,96vw);padding:16px 18px;line-height:1.5}
+#setupDlg h2{font-size:22px}
+#setupDlg .seg{margin-bottom:8px}
+#setupDlg .players{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+#setupDlg .players>[data-for]{display:none}
+#setupDlg[data-mode="local"] .players>[data-for~="local"],#setupDlg[data-mode="bot"] .players>[data-for~="bot"],#setupDlg[data-mode="online"] .players>[data-for~="online"]{display:block}
+#setupDlg .pcard{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#0c1f2b}
+#setupDlg .pname{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:13.5px;white-space:nowrap}
+#setupDlg .pname input{flex:1;min-width:0;padding:5px 9px}
+#setupDlg .lookDot{color:var(--color);font-size:16px}
+#setupDlg .opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:10px;font-size:13.5px}
+#setupDlg .opts .neu{display:flex;gap:7px;align-items:center;cursor:pointer;flex:1 1 260px}
+#setupDlg .opts .neu input{width:auto;accent-color:var(--color)}
+#setupDlg .opts .arm{flex:1 1 220px}
+#setupDlg .opts .arm b{margin-inline-start:6px}
+#setupDlg #netStatus{font-size:13px}
+@media (min-width:760px){#setupDlg .players{grid-template-columns:1fr 1fr}}
+@media (max-height:760px){#setupDlg .lookPick .fg svg{height:44px}#setupDlg .mapPick button{padding-block:5px}}
+#intro{overflow-x:hidden}
+@media (max-width:430px){.mib{width:32px!important;height:32px!important;font-size:14px!important}#mTop{gap:6px!important;padding-inline:8px!important}#mTop .gap-1{gap:3px!important}}
+@media (max-width:520px){#setupDlg{padding:12px 12px}#setupDlg h2{font-size:19px}#setupDlg .mapPick small,#setupDlg .mapPick span>small{display:none}#setupDlg .pcard{padding:7px 8px}#setupDlg .pname{margin-bottom:5px}#setupDlg .lookPick .sws{margin-bottom:5px}}
+@media (max-height:680px){#setupDlg .lookPick .fg svg{height:36px}#setupDlg .lookPick .fg small{font-size:9.5px}#setupDlg .opts{margin-bottom:6px}}
+.lookPick .sws{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.lookPick .sw{width:25px;height:25px;border-radius:50%;border:2px solid #0b1d29;background:var(--c);box-shadow:0 0 0 1.5px #3c5868;padding:0;cursor:pointer;position:relative}
 .lookPick .sw.on{box-shadow:0 0 0 2.5px #fff;transform:scale(1.12)}
 .lookPick .sw:disabled{cursor:not-allowed;opacity:.28}
 .lookPick .sw:disabled::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900}
 .lookPick .swName{font-weight:800;font-size:13px;margin-inline-start:4px}
 .lookPick .fgs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .lookPick .fg{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px 5px;border-radius:10px;border:1.5px solid #294354;background:#0f2431;color:#cfe2ea;cursor:pointer;min-width:0}
-.lookPick .fg svg{width:100%;max-width:52px;height:56px}
+.lookPick .fg svg{width:100%;max-width:52px;height:52px}
 .lookPick .fg small{font-size:10.5px;line-height:1.25;text-align:center}
 .lookPick .fg small i{font-style:normal;color:#ffb4a4}
 .lookPick .fg.on{border-color:var(--gold);background:#1b3443;box-shadow:0 0 0 1px var(--gold) inset}
 .lookPick .fg:disabled{cursor:not-allowed;opacity:.45}
 .btn.giveUp{border-color:#6b3b3b;color:#ffb4a4}
 .btn.giveUp:hover{background:#3a1e1e}
-#botRush{border:1px solid #64e5cd;background:#173a45;color:#bff6ea;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px;white-space:nowrap}
+#botRush{border:1px solid var(--color);background:#173a45;color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px;white-space:nowrap}
 #turnClock{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;background:#0b1d29e8;border:1px solid #375062;border-radius:999px;padding:3px 14px;font-weight:800;font-size:15px;color:#eaf1f3;pointer-events:none;box-shadow:0 4px 14px #0007;font-variant-numeric:tabular-nums}
 #turnClock.low{border-color:#ff9078;color:#ffb4a4;animation:pulse 1s infinite}
-@media (max-width:650px), (max-height:520px) and (max-width:1100px){#turnClock{top:calc(var(--topH, 52px) + 6px);font-size:14px}}
+@media (max-width:650px), (max-height:520px) and (max-width:1100px), (orientation:portrait) and (max-width:1100px){#turnClock{top:calc(var(--topH, 52px) + 6px);font-size:14px}}
 .mapPick button{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;padding:8px;border-radius:11px;border:1px solid #375062;background:#122536;color:#eaf1f3;font-weight:700}
 .mapPick button i{font-style:normal;font-size:22px}
 .mapPick button small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
@@ -391,7 +414,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
 .form-control:focus{background:#091a26;color:#fff;border-color:var(--color);box-shadow:none}
 /* 3D dice tray */
 #tray{width:min(520px,96vw);text-align:center;padding:22px;background:radial-gradient(ellipse at center,#214355,#091c2b);border:1px solid #66828f;box-shadow:0 24px 90px #0008;cursor:pointer}
-#tray::backdrop{background:#031019aa;backdrop-filter:blur(3px)}
+#tray::backdrop{background:#031019c4}
 #throwTitle{font-size:22px;margin:0 0 16px}
 #sides{display:flex;justify-content:space-evenly;gap:12px}
 .throwSide{flex:1;background:#04152180;border-radius:14px;padding:12px 4px;color:var(--team);font-weight:bold;font-size:16px}
@@ -449,7 +472,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
 #mTop,#mBar,#mShade,.mClose{display:none}
 @keyframes sheetUp{from{transform:translateY(40%);opacity:0}}
 @keyframes pulse{50%{box-shadow:0 0 0 6px #ffda8b22}}
-@media (max-width:650px), (max-height:520px) and (max-width:1100px){
+@media (max-width:650px), (max-height:520px) and (max-width:1100px), (orientation:portrait) and (max-width:1100px){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   body{touch-action:manipulation}
   main{padding:0!important;max-width:none}
@@ -478,6 +501,7 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
   .mwho{min-width:0;line-height:1.4;overflow:hidden}
   .mwho b{font-size:15px}
   .mwho small{display:block;font-size:11px;white-space:nowrap}
+  .mwho .l1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mib{width:36px;height:36px;border-radius:10px;border:1px solid #375062;background:#122536;color:#eaf1f3;font-size:16px;position:relative;padding:0;flex:none}
   .mib.on{background:var(--color);color:#08202a}
   .mib.alert{border-color:var(--gold);animation:pulse 1.2s infinite}
@@ -631,29 +655,30 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
     <button class="btn" data-m="bot" onclick="setMode('bot')">🤖 با ربات</button>
     <button class="btn" data-m="online" onclick="setMode('online')">🌐 آنلاین</button>
   </div>
-  <label class="form-label"><span class="turn lookDot" id="dot0">●</span> <span id="name0Label">نام بازیکن ۱</span></label>
-  <input class="form-control mb-2" id="name0" value="بازیکن اول" maxlength="24">
-  <div class="lookPick mb-3" id="look0"></div>
-  <div data-for="local">
-    <label class="form-label"><span class="lookDot" id="dot1">●</span> نام بازیکن ۲</label>
-    <input class="form-control mb-2" id="name1" value="بازیکن دوم" maxlength="24">
-    <div class="lookPick mb-3" id="look1"></div>
+  <div class="players">
+  <div class="pcard" id="pc0">
+    <label class="pname"><span class="lookDot" id="dot0">●</span><span id="name0Label">نام بازیکن ۱</span><input class="form-control" id="name0" value="بازیکن اول" maxlength="24"></label>
+    <div class="lookPick" id="look0"></div>
   </div>
-  <div data-for="bot">
-    <label class="form-label"><span style="color:#ff9078">●</span> سختی ربات</label>
+  <div class="pcard" id="pc1" data-for="local">
+    <label class="pname"><span class="lookDot" id="dot1">●</span><span>نام بازیکن ۲</span><input class="form-control" id="name1" value="بازیکن دوم" maxlength="24"></label>
+    <div class="lookPick" id="look1"></div>
+  </div>
+  <div class="pcard" data-for="bot">
+    <div class="small mb-1"><span class="lookDot" id="dotBot">●</span> سختی ربات <span class="muted" id="botNation"></span></div>
     <div class="seg" id="levelSeg">
       <button class="btn" data-l="0" onclick="setLevel(0)">آسان</button>
       <button class="btn on" data-l="1" onclick="setLevel(1)">معمولی</button>
       <button class="btn" data-l="2" onclick="setLevel(2)">سخت</button>
     </div>
-    <label class="form-label">سرعت نمایش حرکت‌های ربات</label>
+    <div class="small mb-1">سرعت نمایش حرکت‌های ربات</div>
     <div class="seg" id="speedSeg">
       <button class="btn" data-s="0" onclick="setSpeed(0)">آهسته</button>
       <button class="btn on" data-s="1" onclick="setSpeed(1)">معمولی</button>
       <button class="btn" data-s="2" onclick="setSpeed(2)">سریع</button>
     </div>
   </div>
-  <div data-for="online">
+  <div class="pcard" data-for="online">
     <div class="seg">
       <button class="btn" onclick="hostRoom()">ساختن اتاق</button>
       <input class="form-control" id="roomCode" placeholder="کد اتاق" maxlength="6" style="flex:1.1">
@@ -661,13 +686,11 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
     </div>
     <div id="netStatus">یک نفر اتاق می‌سازد و کد آن را برای دیگری می‌فرستد. هر دو دستگاه باید به اینترنت وصل باشند.</div>
   </div>
-  <div data-for="local bot host">
-  <label class="d-flex gap-2 align-items-start mb-3" style="cursor:pointer">
-    <input type="checkbox" id="useNeutral" checked style="width:auto;margin-top:7px;accent-color:#64e5cd">
-    <span>ارتش بی‌طرف <small>(قانون کلاسیک دو نفره: یک‌سوم نقشه در آغاز بی‌طرف است)</small></span>
-  </label>
-  <label class="w-100 mb-3">سرباز اولیهٔ هر بازیکن <b class="float-end gold" id="startArmiesVal">۴۰</b>
-    <input type="range" id="startArmies" min="30" max="60" value="40" oninput="$('startArmiesVal').textContent=fa(this.value)"></label>
+  </div>
+  <div class="opts" data-for="local bot host">
+    <label class="neu"><input type="checkbox" id="useNeutral" checked><span>ارتش بی‌طرف <small class="muted">(یک‌سوم نقشه در آغاز بی‌طرف است)</small></span></label>
+    <label class="arm">سرباز اولیهٔ هر بازیکن <b class="gold" id="startArmiesVal">۴۰</b>
+      <input type="range" id="startArmies" min="30" max="60" value="40" oninput="$('startArmiesVal').textContent=fa(this.value)"></label>
   </div>
   <div class="d-flex gap-2">
     <button class="btn" id="setupCancel" onclick="setupDlg.close()">انصراف</button>
@@ -1003,7 +1026,7 @@ LAKE = LAKE.map(l => densify(l).map(warp));
 const PALETTE = [
   { n:'فیروزه‌ای', c:'#64e5cd', f:'#238c86' }, { n:'سرخ', c:'#ff9078', f:'#cd5e4d' }, { n:'زرین', c:'#ffd166', f:'#b8862a' },
   { n:'بنفش', c:'#c3a0ff', f:'#7652c8' }, { n:'آبی', c:'#7db4ff', f:'#3c6cc4' }, { n:'سبز', c:'#a2e070', f:'#4d9a2e' }, { n:'صورتی', c:'#ff92c9', f:'#c24f8b' } ];
-const SOLDIERS = [ { id:'infantry', n:'تفنگدار' }, { id:'guard', n:'گارد' }, { id:'immortal', n:'جاویدان' }, { id:'swordsman', n:'شمشیرزن' }, { id:'grenadier', n:'نارنجک‌انداز' } ];
+const SOLDIERS = [ { id:'achaemenid', n:'هخامنشی' }, { id:'roman', n:'رومی' }, { id:'mongol', n:'مغول' }, { id:'ottoman', n:'عثمانی' }, { id:'viking', n:'وایکینگ' } ];   // each nation: <id>, <id>Cav, <id>Art
 const NEUTRAL_LOOK = { c:'#acb9be', f:'#667984', fig:'militia', name:'بی‌طرف' };
 const DEFAULT_LOOKS = [{ c:0, s:0 }, { c:1, s:1 }];
 const COLORS = [PALETTE[0].c, PALETTE[1].c, NEUTRAL_LOOK.c], FILLS = [PALETTE[0].f, PALETTE[1].f, NEUTRAL_LOOK.f];
@@ -1437,45 +1460,15 @@ function useCard() {
 /* ===================== CARD ART (artillery, cavalry, infantry, joker) ===================== */
 const CARD_DEFS = `<linearGradient id="brass" x2="0" y2="100%"><stop stop-color="#fff1b8"/><stop offset=".35" stop-color="#e3b44e"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
 <radialGradient id="iron" cx=".35" cy=".35"><stop stop-color="#9aa6ac"/><stop offset="1" stop-color="#1c2328"/></radialGradient>
+<linearGradient id="coatW" x2="100%" y2="100%"><stop stop-color="#f1f3f2"/><stop offset=".6" stop-color="#c9cdcb"/><stop offset="1" stop-color="#8f9593"/></linearGradient>
+<linearGradient id="coatB" x2="100%" y2="100%"><stop stop-color="#4b4440"/><stop offset=".6" stop-color="#2a2522"/><stop offset="1" stop-color="#151210"/></linearGradient>
+<linearGradient id="coatD" x2="100%" y2="100%"><stop stop-color="#e3c48f"/><stop offset=".6" stop-color="#c09a5e"/><stop offset="1" stop-color="#8a6a3a"/></linearGradient>
 <linearGradient id="coat" x2="100%" y2="100%"><stop stop-color="#b07a46"/><stop offset=".6" stop-color="#7b4c26"/><stop offset="1" stop-color="#4a2c14"/></linearGradient>
 <radialGradient id="goldStar" cx=".45" cy=".4"><stop stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd659"/><stop offset="1" stop-color="#b9781a"/></radialGradient>`;
 function cardArt(type, p = 0) {
   const ink = 'stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
-  if (type === 'inf') return `<svg class="art inf" viewBox="-22 -38 44 64" aria-hidden="true"><g class="bob"><use href="#infantry" fill="url(#uniform${p})"/></g></svg>`;
-  if (type === 'art') {
-    const spokes = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `M48 52L${(48 + 13 * Math.cos(a)).toFixed(1)} ${(52 + 13 * Math.sin(a)).toFixed(1)}`; }).join('');
-    return `<svg class="art cannon" viewBox="0 6 100 64" aria-hidden="true">
-      <ellipse cx="50" cy="66" rx="42" ry="3.5" fill="#000" opacity=".3"/>
-      <g class="puff" fill="#e8eef0"><circle cx="90" cy="26" r="6"/><circle cx="96" cy="20" r="4.5"/><circle cx="85" cy="20" r="4"/></g>
-      <path d="M46 50L9 62Q6 66 12 66L52 57Z" fill="url(#wood)" ${ink}/>
-      <g class="barrel" transform="rotate(-16 46 46)">
-        <path d="M22 39Q13 39 13 46Q13 53 22 53L80 50.5Q83 50 83 46Q83 42 80 41.5Z" fill="url(#brass)" ${ink}/>
-        <path d="M33 39.8V52.3M59 40.8V51.3" stroke="#8a6420" stroke-width="2.4"/>
-        <rect x="79" y="39.5" width="7" height="13" rx="2" fill="url(#brass)" ${ink}/>
-        <circle cx="11" cy="46" r="3.6" fill="url(#brass)" stroke="#081e2b" stroke-width="1.2"/>
-        <path d="M24 42.3L78 43.6" stroke="#fffbe0" stroke-width="1.5" opacity=".75"/>
-      </g>
-      <circle cx="48" cy="52" r="15.5" fill="none" stroke="#081e2b" stroke-width="5.5"/>
-      <circle cx="48" cy="52" r="15.5" fill="none" stroke="url(#wood)" stroke-width="3.6"/>
-      <path d="${spokes}" stroke="#6b4423" stroke-width="2.2"/>
-      <circle cx="48" cy="52" r="4" fill="url(#brass)" stroke="#081e2b" stroke-width="1.2"/>
-      <g stroke="#081e2b" stroke-width="1"><circle cx="78" cy="62" r="4" fill="url(#iron)"/><circle cx="87" cy="62" r="4" fill="url(#iron)"/><circle cx="82.5" cy="55.5" r="4" fill="url(#iron)"/></g>
-    </svg>`;
-  }
-  if (type === 'cav') return `<svg class="art horse" viewBox="4 -8 92 88" aria-hidden="true"><g class="bob">
-      <ellipse cx="50" cy="77" rx="34" ry="3" fill="#000" opacity=".3"/>
-      <path d="M25 38C16 40 12 50 14 63C18 57 21 50 27 46Z" fill="#2a1a0e" ${ink}/>
-      <path d="M24 40C24 34 30 31 38 31L56 31C60 31 63 28 65 24L70 14C71 11 74 9 77 10L79 6L80.5 11C84 13 88 17 89.5 21C90.5 24 88.5 26.5 85 25.5L79 23.5C76 26.5 73 31 71 36C70 42 68 46 65 48.5L67 61L68.5 72L71.5 75H65.5L63 62L60 51.5L57 52L57.5 64L56 75H50.5L52.5 63.5L51 52.5L37 52L36 62L34.5 74H29L30 62L28.5 50C26 48.5 24 46 24 40Z" fill="url(#coat)" ${ink}/>
-      <path d="M64 27C66 20 70 14 75 11L72.5 18.5C70.5 22.5 68.5 26.5 66.5 30.5Z" fill="#2a1a0e" stroke="none"/>
-      <circle cx="82" cy="16" r="1.1" fill="#081e2b"/>
-      <path d="M41 30H58L57 39H42Z" fill="${COLORS[p]}" ${ink}/>
-      <path d="M47 30L49 43L54.5 46.5" fill="none" stroke="#1d262b" stroke-width="3.4"/>
-      <path d="M44.5 31L54.5 31L53 13.5L46 13.5Z" fill="url(#uniform${p})" ${ink}/>
-      <path d="M52 17.5L58.5 9.5" stroke="#081e2b" stroke-width="4"/><path d="M52 17.5L58.5 9.5" stroke="${COLORS[p]}" stroke-width="2.4"/>
-      <path d="M58 10L69 -5" stroke="#dfe8ec" stroke-width="2"/><path d="M56.5 11.5L60 8.5" stroke="#e8c262" stroke-width="2.2"/>
-      <circle cx="49.5" cy="8.5" r="4.3" fill="url(#skin)" ${ink}/>
-      <path d="M45 6.5V0.5Q49.5 -1.5 54 0.5V6.5Z" fill="#1d262b" ${ink}/><path d="M49.5 -1V-5" stroke="#e8c262" stroke-width="1.6"/>
-    </g></svg>`;
+  if (type === 'inf') return `<svg class="art inf" viewBox="-22 -40 44 66" aria-hidden="true"><g class="bob"><use href="#${unitFig(p)}" fill="url(#uniform${p})"/></g></svg>`;
+  if (type === 'cav' || type === 'art') return `<svg class="art ${type === 'cav' ? 'horse' : 'cannon'}" viewBox="-30 -34 60 60" aria-hidden="true"><g class="bob"><use href="#${unitFig(p, type === 'cav' ? 'Cav' : 'Art')}" fill="url(#uniform${p})"/></g></svg>`;
   const pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 13 : 30; return `${(50 + r * Math.cos(a)).toFixed(1)},${(40 + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
   return `<svg class="art joker" viewBox="10 4 80 72" aria-hidden="true"><g class="spin"><polygon points="${pts}" fill="url(#goldStar)" ${ink}/></g>
     <g fill="#fffbe0"><path d="M20 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M80 52l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg>`;
@@ -1535,23 +1528,23 @@ const die = (n, side) => `<span class="idie ${side}">${fa(n)}</span>`;
 function introSlides() {
   const regions = Object.values(REGIONS).map(r => `<span class="ichip"><i style="background:${r.color}"></i>${r.name} <b>+${fa(r.bonus)}</b></span>`).join('');
   return [
-    { t: 'به جهان‌گشا خوش آمدید!', a: `<div class="iglobe">${figSvg('infantry', 0)}${figSvg('guard', 1)}${figSvg('militia', 2, 'small')}</div>`,
+    { t: 'به جهان‌گشا خوش آمدید!', a: `<div class="iglobe">${figSvg(FIGURE[0], 0)}${figSvg(FIGURE[1], 1)}${figSvg('militia', 2, 'small')}</div>`,
       b: `دو فرمانده برای فتح جهان می‌جنگند. <b>هدف:</b> گرفتن <b class="gold">همهٔ سرزمین‌های حریف</b>؛ لازم نیست سرزمین‌های بی‌طرف (خاکستری) را بگیرید.<br>بازی نوبتی است و هر نوبت سه مرحله دارد: <b>تقویت</b>، <b>حمله</b> و <b>جابه‌جایی</b>.` },
     { t: `نقشه و ${RW}‌ها`, a: `<div class="ichips">${regions}</div>`,
       b: `${MAPDEF.blurb || 'جهان ۶۰ سرزمین در ۷ قاره دارد.'} در بازی بعدی می‌توانید نقشهٔ <b>جهان</b> یا <b>ایران</b> را انتخاب کنید. فقط به <b>همسایه</b> می‌توانید حمله کنید: سرزمینی که با شما مرز دارد یا با <b>خط‌چین دریایی</b> وصل است.<br>اگر <b>همهٔ</b> سرزمین‌های یک قاره مال شما باشد، هر نوبت سرباز پاداش می‌گیرید (عددهای بالا).` },
-    { t: 'آغاز بازی', a: `<div class="irow"><span class="ibig">🔀</span>${figSvg('infantry', 0)}<span class="ibadge" style="background:${COLORS[0]}">${fa(3)}</span></div>`,
+    { t: 'آغاز بازی', a: `<div class="irow"><span class="ibig">🔀</span>${figSvg(FIGURE[0], 0)}<span class="ibadge" style="background:${COLORS[0]}">${fa(3)}</span></div>`,
       b: `اول کل نقشه نشان داده می‌شود، بعد سرزمین‌ها <b>بُر می‌خورند</b> و پخش می‌شوند. اگر ارتش بی‌طرف روشن باشد، یک‌سوم نقشه بی‌طرف است. برخی سرزمین‌ها <b>دژ</b> هستند و با ۳ سرباز شروع می‌کنند.<br>سپس هر بازیکن سربازهای اولیه را <b>سه‌تا‌سه‌تا</b> روی سرزمین‌های خودش می‌چیند (یا «چیدن تصادفی» را می‌زند، که فقط سربازهای خودش را می‌چیند). هر نوبت <b>${TURN_MIN}</b> وقت دارد و کسی که دو نوبت پشت سر هم کاری نکند می‌بازد.` },
-    { t: 'مرحلهٔ ۱: تقویت', a: `<div class="irow">${figSvg('infantry', 0)}<span class="iplus">+${fa(5)}</span>${figSvg('infantry', 0)}${figSvg('infantry', 0)}</div>`,
+    { t: 'مرحلهٔ ۱: تقویت', a: `<div class="irow">${figSvg(FIGURE[0], 0)}<span class="iplus">+${fa(5)}</span>${figSvg(FIGURE[0], 0)}${figSvg(FIGURE[0], 0)}</div>`,
       b: `اول هر نوبت سرباز تازه می‌گیرید: <b>تعداد سرزمین‌ها ÷ ۳</b> (دست‌کم ۳) به‌اضافهٔ پاداش قاره‌ها.<br>روی یکی از سرزمین‌های خودتان بزنید، تعداد را انتخاب کنید و <b>«استقرار نیرو»</b> را بزنید. کارت‌ها و فروش سرزمین هم در همین مرحله است.` },
     { t: 'مرحلهٔ ۲: حمله', a: `<div class="idice"><div>${die(6, 'a')}${die(4, 'a')}${die(2, 'a')}<small>مهاجم</small></div><b class="ivs">در برابر</b><div>${die(5, 'd')}${die(4, 'd')}${die(3, 'd')}<small>مدافع</small></div></div>`,
       b: `از سرزمینی با <b>دست‌کم ۲ سرباز</b>، سرزمین خودتان را بزنید و بعد همسایهٔ دشمن را. مهاجم تا <b>۳ تاس</b> و مدافع هم تا <b>۳ تاس</b> می‌ریزد؛ بزرگ‌ترین‌ها با هم مقایسه می‌شوند و هر کدام کمتر بود یک سرباز می‌بازد. <b>مساوی به نفع مدافع است.</b><br>در تصویر: ۶ از ۵ بیشتر است، پس <b>مدافع</b> یک سرباز می‌بازد؛ ۴ و ۴ مساوی است و ۲ از ۳ کمتر است، پس <b>مهاجم</b> دو سرباز می‌بازد. وقتی سرزمین خالی شد، مال شماست. «⚡ حملهٔ سریع» تا آخر می‌جنگد.` },
-    { t: 'مرحلهٔ ۳: جابه‌جایی', a: `<div class="irow">${figSvg('infantry', 0)}${figSvg('infantry', 0)}<span class="iarrow">←</span>${figSvg('infantry', 0)}</div>`,
+    { t: 'مرحلهٔ ۳: جابه‌جایی', a: `<div class="irow">${figSvg(FIGURE[0], 0)}${figSvg(FIGURE[0], 0)}<span class="iarrow">←</span>${figSvg(FIGURE[0], 0)}</div>`,
       b: `حالا می‌توانید بین سرزمین‌های خودتان که <b>از راه سرزمین‌های خودتان به هم وصل‌اند</b> سرباز جابه‌جا کنید، <b>هر چند بار که بخواهید</b> (دست‌کم ۱ سرباز در مبدأ می‌ماند).<br>وقتی کارتان تمام شد <b>«پایان نوبت»</b> را بزنید.` },
     { t: 'کارت‌ها', a: `<div class="icards">${['inf', 'cav', 'art', 'wild'].map(k => `<div class="gcard ${k === 'wild' ? 'wild' : ''}"><div class="sym">${cardArt(k, 0)}</div><b>${CARD_NAME[k]}</b></div>`).join('')}</div>`,
       b: `در هر نوبتی که دست‌کم یک سرزمین بگیرید، <b>یک کارت</b> می‌برید. سه کارت <b>هم‌نماد</b>، یا <b>از هر نماد یکی</b>، یا دو کارت با یک <b>جوکر</b> را معاوضه کنید: ۴، ۶، ۸، ۱۰، ۱۲، ۱۵ و بعد هر بار ۵ تا بیشتر. با ۵ کارت باید معاوضه کنید.<br><b>یک کارت تنها</b> از سرزمین خودتان هم سربازهایش را فقط همان‌جا می‌گذارد: پیاده ۱، سوار ۲، توپ ۳.` },
     { t: 'فروش سرزمین', a: `<div class="irow"><span class="ibig">💰</span>${figSvg('militia', 2)}<span class="ibig">⏳</span></div>`,
       b: `در مرحلهٔ تقویت، از فهرست «سرزمین‌ها» (بخش کارت‌ها) با 💰 می‌توانید سرزمینی را که <b>با یکی دیگر از سرزمین‌هایتان هم‌مرز است</b> به ارتش بی‌طرف بفروشید. نصف سربازهایش به‌صورت نیروی تازه برمی‌گردد.<br>به سرزمینی که فروخته‌اید (با ⏳) <b>تا نوبت بعد</b> نمی‌توانید حمله کنید.` },
-    { t: 'شکل ارتش‌ها', a: `<div class="iarmy"><div>${figSvg('infantry', 0)}<small>۱ تا ۷</small></div><div>${figSvg('cavalry', 0, 'wide')}<small>۸ تا ۱۰</small></div><div>${figSvg('cannon', 0, 'wide')}<small>بیش از ۱۰</small></div></div>`,
+    { t: 'شکل ارتش‌ها', a: `<div class="iarmy"><div>${figSvg(FIGURE[0], 0)}<small>۱ تا ۷</small></div><div>${figSvg(FIGURE[0] + 'Cav', 0, 'wide')}<small>۸ تا ۱۰</small></div><div>${figSvg(FIGURE[0] + 'Art', 0, 'wide')}<small>بیش از ۱۰</small></div></div>`,
       b: `هر بازیکن سرباز ویژهٔ خودش را دارد (فقط ظاهر فرق دارد). با بزرگ شدن ارتش، شکلش عوض می‌شود: <b>پیاده</b>، بعد <b>سوار</b> و بعد <b>توپ</b>. عدد دقیق همیشه روی نشان کنار آن است.` },
     { t: 'حالت‌ها و ابزارها', a: `<div class="irow ibig">👥 🤖 🌐 💬</div>`,
       b: `<b>👥 دو نفره</b> روی یک دستگاه، <b>🤖 با ربات</b> (آسان، معمولی، سخت) و <b>🌐 آنلاین</b> با کد اتاق و گفتگوی 💬.<br>بزرگ‌نمایی: دکمه‌های <b>+ −</b>، دو انگشت، یا Ctrl + چرخ موس؛ <b>⤢</b> کل نقشه؛ <b>☁</b> جلوه‌های آب‌وهوا. هر وقت خواستید، <b>ⓘ راهنما</b> همهٔ قوانین را دارد.` },
@@ -2175,105 +2168,7 @@ const figureDefs = '<defs>' + COLORS.map((c,i) => `<linearGradient id="uniform${
 <linearGradient id="skin" x2="100%"><stop stop-color="#f3d2ad"/><stop offset="1" stop-color="#c8936a"/></linearGradient>
 <linearGradient id="wood" x2="100%" y2="100%"><stop stop-color="#9a6a3c"/><stop offset="1" stop-color="#5a3a1e"/></linearGradient>
 ${CARD_DEFS}
-<g id="infantry" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
-<path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
-<ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
-<path d="M-11 15.5Q0 12.8 11 15.5" fill="none" stroke="#9fc0cc" stroke-width=".8" opacity=".7"/>
-<path d="M-8.5 11.5H-2.5L-2 15.8H-10Q-10.5 13 -8.5 11.5ZM2.5 11.5H8.5Q10.5 13 10 15.8H2Z" fill="#1d262b"/>
-<path d="M-8 -1L-8.8 12.5H-2.6L0 3.5L2.6 12.5H8.8L8 -1Z"/>
-<path d="M0 3.5L2.6 12.5H8.8L8 -1H2Z" fill="#000" opacity=".2" stroke="none"/>
-<path d="M-9 -13.5Q-10.5 -6 -9 0.5H9Q10.5 -6 9 -13.5Q0 -16.5 -9 -13.5Z"/>
-<path d="M2 -15.2Q7 -15 9 -13.5Q10.5 -6 9 0.5H3Z" fill="#000" opacity=".2" stroke="none"/>
-<path d="M-7.5 -13.5L5.5 -2.5M7.5 -13.5L-5 -2.5" fill="none" stroke="#3b3020" stroke-width="2"/>
-<rect x="-9.6" y="-2.6" width="19.2" height="3.4" rx=".8" fill="#2e271c"/>
-<rect x="-8.4" y="-2" width="4" height="4.6" rx="1" fill="#4a3f2b" stroke-width="1"/>
-<rect x="4.4" y="-2" width="4" height="4.6" rx="1" fill="#4a3f2b" stroke-width="1"/>
-<rect x="-1.6" y="-2.3" width="3.2" height="2.8" rx=".5" fill="#e8c262" stroke-width=".8"/>
-<path d="M-12.5 8.5L-8.5 10.5L5.5 -12L2.5 -14Z" fill="url(#wood)"/>
-<path d="M-3.5 -1.5L0 .5L4.5 -7.5L1.5 -9.2Z" fill="#2c363c"/>
-<path d="M4 -13L12.5 -29.5" stroke="#1d262b" stroke-width="2.4"/>
-<path d="M12 -29L13.9 -34L13.3 -28.6Z" fill="#dfe8ec" stroke-width=".8"/>
-<path d="M-9 -12.5Q-13.5 -4 -7 1.5L-4 -1Q-8.5 -5 -6 -10.5Z"/>
-<path d="M8.5 -12.8Q12 -6.5 5.5 -7.2L3 -10.3Q5.3 -10.4 4.8 -13.5Z"/>
-<path d="M8.5 -12.8Q12 -6.5 5.5 -7.2L6 -9Q8.6 -9.5 7.6 -13Z" fill="#000" opacity=".2" stroke="none"/>
-<circle cx="-5" cy="0" r="2.2" fill="url(#skin)" stroke-width="1"/>
-<circle cx="3.8" cy="-9.4" r="2.2" fill="url(#skin)" stroke-width="1"/>
-<path d="M-6.5 -11.5H-3.5" stroke="#e8c262" stroke-width="1.6"/>
-<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/>
-<ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
-<path d="M-5 -20.8H5V-19.3H-5Z" fill="#000" opacity=".32" stroke="none"/>
-<path d="M-4.6 -18.6Q0 -12.2 4.6 -18.6" fill="none" stroke="#3b3020" stroke-width=".9"/>
-<path d="M-8.4 -20.5Q-8.6 -29.5 0 -29.6Q8.6 -29.5 8.4 -20.5L10.4 -19.2Q0 -21.6 -10.4 -19.2Z"/>
-<path d="M2.5 -29.3Q8.6 -28.2 8.4 -20.5L10.4 -19.2Q6 -20.2 3 -20.5Z" fill="#000" opacity=".22" stroke="none"/>
-<path d="M-8.4 -22.4Q0 -24.4 8.4 -22.4" fill="none" stroke-width=".9" opacity=".7"/>
-<path d="M-5.4 -25.2Q-3.6 -27.8 -.2 -28.2" fill="none" stroke="#fff" stroke-width="1.3" opacity=".75"/>
-</g>
-<g id="guard" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
-<path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
-<ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
-<path d="M-11 15.5Q0 12.8 11 15.5" fill="none" stroke="#9fc0cc" stroke-width=".8" opacity=".7"/>
-<path d="M11.2 15.5V-33" stroke="#081e2b" stroke-width="3.4"/><path d="M11.2 15.5V-33" stroke="#7d5430" stroke-width="1.8"/>
-<path d="M11.2 -40.5L13.4 -33.5H9Z" fill="#dfe8ec" stroke-width=".9"/>
-<path d="M9.4 -32.6H13" stroke="#e8c262" stroke-width="1.6"/>
-<path d="M-8 11.5H-2.5L-2.2 15.8H-9.6Q-10 13 -8 11.5ZM2.5 11.5H8Q10 13 9.6 15.8H2.2Z" fill="#1d262b"/>
-<path d="M-7.6 -1L-8.2 12.5H-2.6L0 4L2.6 12.5H8.2L7.6 -1Z"/>
-<path d="M-10.2 -2.5L-11.5 7.5Q-7.5 9 -4 7L0 1L4 7Q7.5 9 11.5 7.5L10.2 -2.5Z"/>
-<path d="M0 1L4 7Q7.5 9 11.5 7.5L10.2 -2.5H2Z" fill="#000" opacity=".2" stroke="none"/>
-<path d="M-8.8 -13.5Q-10.2 -6 -9.4 -1.5H9.4Q10.2 -6 8.8 -13.5Q0 -16.5 -8.8 -13.5Z"/>
-<path d="M2 -15.2Q7 -15 8.8 -13.5Q10.2 -6 9.4 -1.5H3Z" fill="#000" opacity=".2" stroke="none"/>
-<path d="M-7.6 -13.2L7.8 -2.6" fill="none" stroke="#e8c262" stroke-width="2.4"/>
-<path d="M-1.3 -12.5V-3M1.3 -12.5V-3" stroke="#fff6cf" stroke-width=".9" opacity=".8"/>
-<rect x="-9.6" y="-3" width="19.2" height="2.6" rx=".8" fill="#2e271c"/>
-<path d="M8.5 -12.8Q13 -9 12.4 -4.5L9.6 -4.2Q9.8 -8.2 6 -11Z"/>
-<path d="M8.5 -12.8Q13 -9 12.4 -4.5L10.8 -4.3Q11 -8.5 7.6 -12Z" fill="#000" opacity=".2" stroke="none"/>
-<circle cx="11.2" cy="-4.6" r="2.2" fill="url(#skin)" stroke-width="1"/>
-<path d="M-8.6 -12.8Q-12.5 -9 -11 -4L-8 -5Q-9 -8.5 -6 -11Z"/>
-<circle cx="-10.5" cy="-4.5" r="7" fill="#24333b"/>
-<circle cx="-10.5" cy="-4.5" r="5.4" stroke-width="1"/>
-<path d="M-10.5 -9.9V.9M-15.9 -4.5H-5.1" stroke="#e8c262" stroke-width="1" opacity=".9"/>
-<circle cx="-10.5" cy="-4.5" r="1.9" fill="#e8c262" stroke-width=".9"/>
-<path d="M-14.5 -8Q-13 -9.6 -11 -9.9" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>
-<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/>
-<ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
-<path d="M-3.6 -17Q0 -15.3 3.6 -17" fill="none" stroke="#3b2a1c" stroke-width="1.3"/>
-<path d="M-6 -22.4L-7.2 -33.5H7.2L6 -22.4Z"/>
-<path d="M2.5 -33.5H7.2L6 -22.4H2Z" fill="#000" opacity=".22" stroke="none"/>
-<path d="M-7.2 -33.5H7.2" stroke-width="1.8"/>
-<path d="M-6.6 -24.6H6.6" stroke="#e8c262" stroke-width="1.1"/>
-<path d="M-7.6 -22.6Q0 -20.4 7.6 -22.6L7 -20.8Q0 -18.9 -7 -20.8Z" fill="#1d262b"/>
-<circle cy="-29" r="2" fill="#e8c262" stroke-width=".9"/>
-<path d="M-.4 -33.6Q-4.2 -37.5 -1.4 -41.6Q1.8 -39.5 1.4 -35.8Q.9 -34.4 -.4 -33.6Z" fill="#fff6cf" stroke-width="1"/>
-<path d="M-4.4 -31.5Q-3.6 -32.8 -2.2 -33" fill="none" stroke="#fff" stroke-width="1" opacity=".7"/>
-</g>
-<g id="militia" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
-<path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
-<ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
-<path d="M-11 15.5Q0 12.8 11 15.5" fill="none" stroke="#9fc0cc" stroke-width=".8" opacity=".7"/>
-<path d="M-12.5 -22L-6.5 -6" stroke="#5a3a1e" stroke-width="5"/>
-<path d="M-12.5 -22L-6.5 -6" stroke="#8a5c33" stroke-width="3"/>
-<path d="M-14.6 -24.5L-12.8 -20.2M-12.4 -25.4L-11.6 -20.8M-10.4 -25L-10.6 -20.6" stroke="#f2ead2" stroke-width="1.3"/>
-<path d="M-6.5 12H-1.8L-1.6 15.8H-8Q-8.3 13.5 -6.5 12ZM1.8 12H6.5Q8.3 13.5 8 15.8H1.6Z" fill="#3a2c20"/>
-<path d="M-9 -12.5Q-12.8 0 -10.6 12.5Q0 14.5 10.6 12.5Q12.8 0 9 -12.5Q0 -16 -9 -12.5Z"/>
-<path d="M1.5 -15Q7 -14.6 9 -12.5Q12.8 0 10.6 12.5Q6 13.6 2.5 13.7Z" fill="#000" opacity=".22" stroke="none"/>
-<path d="M0 -12V13.6" stroke-width="1" opacity=".6"/>
-<path d="M-9.4 -1.2Q0 1.6 9.4 -1.2" fill="none" stroke="#c9b48a" stroke-width="1.6"/>
-<path d="M2 -.2L3 4.5M3.2 -.3L5 4" stroke="#c9b48a" stroke-width="1"/>
-<path d="M9.6 -27Q19.5 -8.5 9.6 11" fill="none" stroke="#5a3a1e" stroke-width="3.2"/>
-<path d="M9.6 -27Q19.5 -8.5 9.6 11" fill="none" stroke="#a7743f" stroke-width="1.7"/>
-<path d="M9.6 -27V11" stroke="#efe6cc" stroke-width=".7"/>
-<path d="M8.6 -11.8Q12.6 -10.4 12.8 -7.6L10.8 -6.4Q9.6 -8.6 6.6 -9.2Z"/>
-<circle cx="12.4" cy="-7.4" r="2.2" fill="url(#skin)" stroke-width="1"/>
-<path d="M-7.6 -18.2Q-8.8 -31 0 -31.8Q8.8 -31 7.6 -18.2Q7 -12.6 0 -12Q-7 -12.6 -7.6 -18.2Z"/>
-<path d="M1.5 -31.6Q8.8 -30.4 7.6 -18.2Q7 -12.8 2.6 -12.2Q5.6 -20 1.5 -31.6Z" fill="#000" opacity=".22" stroke="none"/>
-<ellipse cy="-19.2" rx="4.3" ry="4.9" fill="url(#skin)" stroke-width="1"/>
-<path d="M-4.4 -21.2Q0 -25.6 4.4 -21.2Q0 -22.6 -4.4 -21.2Z" fill="#000" opacity=".38" stroke="none"/>
-<path d="M-2.6 -15.8Q0 -14 2.6 -15.8" fill="none" stroke="#5e4630" stroke-width="1.6"/>
-<path d="M-5 -27.6Q-3 -30.2 .2 -30.6" fill="none" stroke="#fff" stroke-width="1.1" opacity=".55"/>
-</g>
-<g id="immortal" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<g id="achaemenid" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
 <path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
 <ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
@@ -2290,70 +2185,217 @@ ${CARD_DEFS}
 <path d="M-16 -13H-5.5V5.5Q-10.7 8.5 -16 5.5Z" fill="#b8863c"/>
 <path d="M-14 -11V4.5M-10.7 -11V6.4M-7.5 -11V4.5M-15 -7H-6.5M-15 -2H-6.5M-15 3H-6.5" stroke="#7a5420" stroke-width=".8"/>
 <path d="M-16 -13H-5.5" stroke="#e8c262" stroke-width="1.6"/>
-<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/>
-<ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
+<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/><ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
 <path d="M-4.6 -18Q-4.4 -11.5 0 -11Q4.4 -11.5 4.6 -18Q0 -15.6 -4.6 -18Z" fill="#2e2016"/>
-<path d="M-6.2 -22.4Q-7.6 -34.5 0 -35.6Q7.6 -34.5 6.2 -22.4Z"/>
-<path d="M2 -35.3Q7.6 -34 6.2 -22.4H2.5Z" fill="#000" opacity=".22" stroke="none"/>
+<path d="M-6.2 -22.4Q-7.6 -34.5 0 -35.6Q7.6 -34.5 6.2 -22.4Z"/><path d="M2 -35.3Q7.6 -34 6.2 -22.4H2.5Z" fill="#000" opacity=".2" stroke="none"/>
 <path d="M-6.4 -24.2H6.4" stroke="#e8c262" stroke-width="1.4"/>
 <path d="M-4 -31Q-2.6 -33.6 0 -34" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>
 </g>
-<g id="swordsman" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<g id="achaemenidCav"><g transform="translate(0 20) scale(.6) translate(-52 -76)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="77" rx="34" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M25 38C16 40 12 50 14 63C18 57 21 50 27 46Z" fill="#2a1a0e"/>
+<path d="M24 40C24 34 30 31 38 31L56 31C60 31 63 28 65 24L70 14C71 11 74 9 77 10L79 6L80.5 11C84 13 88 17 89.5 21C90.5 24 88.5 26.5 85 25.5L79 23.5C76 26.5 73 31 71 36C70 42 68 46 65 48.5L67 61L68.5 72L71.5 75H65.5L63 62L60 51.5L57 52L57.5 64L56 75H50.5L52.5 63.5L51 52.5L37 52L36 62L34.5 74H29L30 62L28.5 50C26 48.5 24 46 24 40Z" fill="url(#coat)"/>
+<path d="M64 27C66 20 70 14 75 11L72.5 18.5C70.5 22.5 68.5 26.5 66.5 30.5Z" fill="#2a1a0e" stroke="none"/>
+<circle cx="82" cy="16" r="1.2" fill="#081e2b" stroke="none"/>
+<path d="M40 30H59L58 41Q49.5 44 41 41Z"/><path d="M40.8 39.4Q49.5 42.2 58.2 39.4" fill="none" stroke="#e8c262" stroke-width="1.6"/>
+<path d="M47 30L49 43L54.5 46.5" fill="none" stroke="#1d262b" stroke-width="3.6"/>
+<path d="M44.5 31L54.5 31L53 13.5L46 13.5Z"/><path d="M44.6 22H54.4" stroke="#e8c262" stroke-width="1.6"/><path d="M52 17.5L58.5 9.5" stroke="#081e2b" stroke-width="4.2"/><path d="M52 17.5L58.5 9.5" stroke="#c8936a" stroke-width="2.2"/><path d="M50 26L72 -8" stroke="#081e2b" stroke-width="3.4"/><path d="M50 26L72 -8" stroke="#8a5c33" stroke-width="1.8"/><path d="M72 -8L75.5 -14.5L70 -10Z" fill="#dfe8ec" stroke-width="1"/><circle cx="49.5" cy="8.5" r="4.3" fill="url(#skin)"/>
+<path d="M46 10Q46 15.6 49.5 15.6Q53 15.6 53 10Q49.5 12 46 10Z" fill="#2e2016"/>
+<path d="M45 6.6Q44 -2.6 49.5 -3.4Q55 -2.6 54 6.6Z"/><path d="M44.8 4.8H54.2" stroke="#e8c262" stroke-width="1.4"/>
+</g></g><g id="achaemenidArt"><g transform="translate(0 20) scale(.56) translate(-48 -66)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="66" rx="42" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M80 46L100 38" stroke="#081e2b" stroke-width="3.4"/><path d="M80 46L100 38" stroke="url(#wood)" stroke-width="2"/>
+<path d="M28 26H70L76 48H26Z"/><path d="M30 31H71M28 40H74" stroke="#e8c262" stroke-width="1.6"/><path d="M28 26H70" stroke="#e8c262" stroke-width="2.4"/>
+<circle cx="48" cy="50" r="15" fill="none" stroke="#081e2b" stroke-width="5.4"/><circle cx="48" cy="50" r="15" fill="none" stroke="url(#wood)" stroke-width="3.4"/><path d="M48 50L60.6 50.0M48 50L56.9 58.9M48 50L48.0 62.6M48 50L39.1 58.9M48 50L35.4 50.0M48 50L39.1 41.1M48 50L48.0 37.4M48 50L56.9 41.1" stroke="#6b4423" stroke-width="2.2"/><circle cx="48" cy="50" r="3.6" fill="url(#brass)"/>
+<path d="M63 50L90 47L66 54Z" fill="#dfe8ec" stroke-width="1.2"/><path d="M33 50L8 47L30 54Z" fill="#dfe8ec" stroke-width="1.2"/>
+<circle cx="50" cy="15" r="5" fill="url(#skin)"/><path d="M44.8 11Q44 2.4 50 1.6Q56 2.4 55.2 11Z"/><path d="M46.8 16Q50 23 53.2 16Q50 18 46.8 16Z" fill="#2e2016"/>
+<path d="M46 20H55V27H46Z"/>
+</g></g>
+<g id="roman" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
 <path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
 <ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
 <path d="M-11 15.5Q0 12.8 11 15.5" fill="none" stroke="#9fc0cc" stroke-width=".8" opacity=".7"/>
-<path d="M-8.5 11.5H-2.5L-2 15.8H-10Q-10.5 13 -8.5 11.5ZM2.5 11.5H8.5Q10.5 13 10 15.8H2Z" fill="#1d262b"/>
-<path d="M-8 -1L-8.8 12.5H-2.6L0 3.5L2.6 12.5H8.8L8 -1Z"/>
-<path d="M0 3.5L2.6 12.5H8.8L8 -1H2Z" fill="#000" opacity=".2" stroke="none"/>
-<path d="M-9 -13.5Q-10.5 -6 -9 0.5H9Q10.5 -6 9 -13.5Q0 -16.5 -9 -13.5Z"/>
-<path d="M2 -15.2Q7 -15 9 -13.5Q10.5 -6 9 0.5H3Z" fill="#000" opacity=".2" stroke="none"/>
-<rect x="-9.6" y="-2.6" width="19.2" height="3.2" rx=".8" fill="#2e271c"/>
-<path d="M8.5 -12.8Q14.5 -16 13.4 -21.5L10.6 -21.8Q10.6 -17.5 6 -14.5Z"/>
-<path d="M12.4 -23.6L16.6 -40" stroke="#081e2b" stroke-width="3.6"/><path d="M12.4 -23.6L16.6 -40" stroke="#e7eef1" stroke-width="2"/>
-<path d="M9.4 -24.4L15.4 -22.6" stroke="#e8c262" stroke-width="2"/>
-<circle cx="12" cy="-22" r="2.2" fill="url(#skin)" stroke-width="1"/>
-<path d="M-8.8 -12.8Q-12 -8 -9 -3L-6 -4.5Q-8 -8 -6 -11Z"/>
-<circle cx="-6.5" cy="-3.5" r="8.4" fill="#24333b"/>
-<circle cx="-6.5" cy="-3.5" r="6.6" stroke-width="1"/>
-<path d="M-6.5 -10.1V3.1M-13.1 -3.5H.1" stroke="#081e2b" stroke-width=".8" opacity=".5"/>
-<circle cx="-6.5" cy="-3.5" r="2.3" fill="#e8c262" stroke-width=".9"/>
-<path d="M-11.6 -8Q-9.8 -10.2 -7.2 -10.4" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>
-<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/>
-<ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
-<path d="M-3.4 -16.6Q0 -15 3.4 -16.6" fill="none" stroke="#3b2a1c" stroke-width="1.2"/>
-<path d="M-6.6 -20.6Q-6.4 -30.5 0 -33.8Q6.4 -30.5 6.6 -20.6Z" fill="#8d9ca5"/>
-<path d="M1.5 -33Q6.4 -30 6.6 -20.6H2Z" fill="#000" opacity=".25" stroke="none"/>
-<path d="M-7 -22.6H7V-20.2H-7Z"/>
-<path d="M0 -21V-16.6" stroke="#6b7a83" stroke-width="1.8"/>
-<path d="M-3.8 -27.5Q-2.6 -30.6 -.6 -31.6" fill="none" stroke="#fff" stroke-width="1.1" opacity=".7"/>
-</g>
-<g id="grenadier" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
-<path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
-<ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
-<path d="M-11 15.5Q0 12.8 11 15.5" fill="none" stroke="#9fc0cc" stroke-width=".8" opacity=".7"/>
-<path d="M-8.5 11.5H-2.5L-2 15.8H-10Q-10.5 13 -8.5 11.5ZM2.5 11.5H8.5Q10.5 13 10 15.8H2Z" fill="#1d262b"/>
-<path d="M-8 -1L-8.8 12.5H-2.6L0 3.5L2.6 12.5H8.8L8 -1Z"/>
-<path d="M0 3.5L2.6 12.5H8.8L8 -1H2Z" fill="#000" opacity=".2" stroke="none"/>
-<path d="M-9 -13.5Q-10.5 -6 -9 0.5H9Q10.5 -6 9 -13.5Q0 -16.5 -9 -13.5Z"/>
-<path d="M2 -15.2Q7 -15 9 -13.5Q10.5 -6 9 0.5H3Z" fill="#000" opacity=".2" stroke="none"/>
-<path d="M-7.5 -13.5L5.5 -2.5M7.5 -13.5L-5 -2.5" fill="none" stroke="#f2ead2" stroke-width="2"/>
-<rect x="-9.6" y="-2.6" width="19.2" height="3.4" rx=".8" fill="#f2ead2"/>
-<rect x="-1.6" y="-2.3" width="3.2" height="2.8" rx=".5" fill="#e8c262" stroke-width=".8"/>
-<path d="M-10.5 12L-13 -30" stroke="#081e2b" stroke-width="4"/><path d="M-10.5 12L-12.2 -14" stroke="#8a5c33" stroke-width="2.4"/><path d="M-12.2 -14L-13 -30" stroke="#3a454b" stroke-width="2"/>
-<path d="M-8.8 -12.8Q-13.5 -7 -11 -2L-8 -3Q-9.5 -7 -6 -11Z"/>
-<circle cx="-11" cy="-2.4" r="2.2" fill="url(#skin)" stroke-width="1"/>
+<path d="M-8.5 12.5H-2.6L-2.4 15.8H-9.6Q-9.8 13.6 -8.5 12.5ZM2.6 12.5H8.5Q9.8 13.6 9.6 15.8H2.4Z" fill="#5a3a1e"/>
+<path d="M-7.2 2L-7.8 13H-3L-1 4.5H1L3 13H7.8L7.2 2Z" fill="url(#skin)"/>
+<path d="M-9 -13.5Q-10.8 -4 -9.8 4.2Q0 6.6 9.8 4.2Q10.8 -4 9 -13.5Q0 -16.5 -9 -13.5Z"/><path d="M2 -15.2Q7 -15 9 -13.5Q10.8 -4 9.8 4.2Q6 5.4 3 5.6Z" fill="#000" opacity=".2" stroke="none"/>
+<path d="M-9.3 -10.6H9.3M-9.6 -7.2H9.6M-9.7 -3.8H9.7" stroke="#d5dde1" stroke-width="2.2"/>
 <path d="M8.5 -12.8Q12 -6.5 9.5 0L6.8 -.4Q8 -6 6 -11Z"/>
-<circle cx="8.4" cy="0" r="2.2" fill="url(#skin)" stroke-width="1"/>
-<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/>
-<ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
-<path d="M-3.8 -17.2Q0 -15.6 3.8 -17.2" fill="none" stroke="#3b2a1c" stroke-width="1.4"/>
-<path d="M-6.8 -21.6Q-9 -37 0 -38Q9 -37 6.8 -21.6Z" fill="#1d2226"/>
-<path d="M-4.5 -34Q-2 -36.6 1 -36.6" fill="none" stroke="#5a656b" stroke-width="1.2"/>
-<path d="M-2.4 -27.6H2.4V-23.6Q0 -22.6 -2.4 -23.6Z" fill="#e8c262" stroke-width=".8"/>
-<path d="M5.8 -31Q10.6 -35 8.8 -40.5Q5 -37 5.2 -32Z"/>
+<path d="M10.4 1.5L12.6 13" stroke="#081e2b" stroke-width="3.2"/><path d="M10.4 1.5L12.6 13" stroke="#e7eef1" stroke-width="1.8"/>
+<path d="M8 1.2L12.6 .2" stroke="#e8c262" stroke-width="1.8"/>
+<circle cx="9.6" cy="0" r="2.2" fill="url(#skin)" stroke-width="1"/>
+<path d="M-16.5 -14Q-9.5 -16.4 -3 -14V10Q-9.5 12.4 -16.5 10Z"/><path d="M-9.7 -15.2Q-6 -15 -3 -14V10Q-6 11 -9.7 11.2Z" fill="#000" opacity=".2" stroke="none"/>
+<path d="M-16 -12.4Q-9.5 -14.6 -3.5 -12.4M-16 8.4Q-9.5 10.6 -3.5 8.4" fill="none" stroke="#e8c262" stroke-width="1.2"/>
+<path d="M-14.5 -2H-5" stroke="#e8c262" stroke-width="1.4"/><path d="M-9.7 -10V6" stroke="#e8c262" stroke-width="1.1"/>
+<circle cx="-9.7" cy="-2" r="2.4" fill="#e8c262" stroke-width=".9"/>
+<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/><ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
+<path d="M-3.4 -16.8Q0 -15.4 3.4 -16.8" fill="none" stroke="#3b2a1c" stroke-width="1"/>
+<path d="M-6.6 -20.2Q-7 -30.4 0 -30.8Q7 -30.4 6.6 -20.2L5 -17.4V-21.2H-5V-17.4Z" fill="#c2ccd2"/>
+<path d="M-7.4 -21.4H7.4" stroke-width="1.8"/>
+<path d="M-6 -29.6Q0 -41 6 -29.6Q3.2 -33.6 0 -34Q-3.2 -33.6 -6 -29.6Z"/>
+<path d="M-3.8 -27.4Q-2.8 -29.6 -.6 -30" fill="none" stroke="#fff" stroke-width="1" opacity=".7"/>
 </g>
+<g id="romanCav"><g transform="translate(0 20) scale(.6) translate(-52 -76)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="77" rx="34" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M25 38C16 40 12 50 14 63C18 57 21 50 27 46Z" fill="#8b8f92"/>
+<path d="M24 40C24 34 30 31 38 31L56 31C60 31 63 28 65 24L70 14C71 11 74 9 77 10L79 6L80.5 11C84 13 88 17 89.5 21C90.5 24 88.5 26.5 85 25.5L79 23.5C76 26.5 73 31 71 36C70 42 68 46 65 48.5L67 61L68.5 72L71.5 75H65.5L63 62L60 51.5L57 52L57.5 64L56 75H50.5L52.5 63.5L51 52.5L37 52L36 62L34.5 74H29L30 62L28.5 50C26 48.5 24 46 24 40Z" fill="url(#coatW)"/>
+<path d="M64 27C66 20 70 14 75 11L72.5 18.5C70.5 22.5 68.5 26.5 66.5 30.5Z" fill="#8b8f92" stroke="none"/>
+<circle cx="82" cy="16" r="1.2" fill="#081e2b" stroke="none"/>
+<path d="M40 30H59L58 41Q49.5 44 41 41Z"/><path d="M40.8 39.4Q49.5 42.2 58.2 39.4" fill="none" stroke="#e8c262" stroke-width="1.6"/><path d="M36 28Q40 22 46 24V40Q40 42 36 38Z"/><circle cx="41" cy="32" r="2" fill="#e8c262"/>
+<path d="M47 30L49 43L54.5 46.5" fill="none" stroke="#1d262b" stroke-width="3.6"/>
+<path d="M44.5 31L54.5 31L53 13.5L46 13.5Z"/><path d="M44.6 18.6H54M44.8 22.2H54.2M45 25.8H54.4" stroke="#d5dde1" stroke-width="1.8"/><path d="M52 17.5L58.5 9.5" stroke="#081e2b" stroke-width="4.2"/><path d="M52 17.5L58.5 9.5" stroke="#c8936a" stroke-width="2.2"/><path d="M50 26L72 -8" stroke="#081e2b" stroke-width="3.4"/><path d="M50 26L72 -8" stroke="#8a5c33" stroke-width="1.8"/><path d="M72 -8L75.5 -14.5L70 -10Z" fill="#dfe8ec" stroke-width="1"/><circle cx="49.5" cy="8.5" r="4.3" fill="url(#skin)"/>
+<path d="M45 7.4Q44.6 -.6 49.5 -1Q54.4 -.6 54 7.4L52.6 9.4V6H46.4V9.4Z" fill="#c2ccd2"/>
+<path d="M45.6 0Q49.5 -9.6 53.4 0Q51.6 -3.2 49.5 -3.4Q47.4 -3.2 45.6 0Z"/>
+</g></g><g id="romanArt"><g transform="translate(0 20) scale(.56) translate(-48 -66)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="66" rx="42" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M30 30V8" stroke="#081e2b" stroke-width="2.6"/><path d="M22 8H38" stroke="#081e2b" stroke-width="2.4"/><path d="M23 9.2H37V26L30 22.6L23 26Z"/><circle cx="30" cy="15.4" r="2.6" fill="#e8c262"/>
+<path d="M50 62L42 40M50 62L58 40M50 62V40M36 64L50 60L64 64" stroke="#081e2b" stroke-width="4.6"/><path d="M50 62L42 40M50 62L58 40M50 62V40M36 64L50 60L64 64" stroke="url(#wood)" stroke-width="2.8"/>
+<g transform="rotate(-8 52 38)"><rect x="24" y="34" width="62" height="8" rx="2" fill="url(#wood)"/>
+<path d="M64 38Q58 18 68 12M64 38Q58 58 68 64" fill="none" stroke="#081e2b" stroke-width="4.2"/><path d="M64 38Q58 18 68 12M64 38Q58 58 68 64" fill="none" stroke="#8a5c33" stroke-width="2.4"/>
+<path d="M68 12L34 37.4L68 64" fill="none" stroke="#efe6cc" stroke-width="1.1"/>
+<rect x="56" y="31" width="14" height="14" rx="2"/>
+<path d="M34 37.6H94" stroke="#081e2b" stroke-width="2.8"/><path d="M34 37.6H94" stroke="#a7743f" stroke-width="1.4"/><path d="M94 34.4L100 37.6L94 40.8Z" fill="#dfe8ec" stroke-width="1"/></g>
+</g></g>
+<g id="mongol" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
+<path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
+<ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
+<path d="M-11 15.5Q0 12.8 11 15.5" fill="none" stroke="#9fc0cc" stroke-width=".8" opacity=".7"/>
+<path d="M-6.5 12H-1.8L-1.6 15.8H-8Q-8.3 13.5 -6.5 12ZM1.8 12H6.5Q8.3 13.5 8 15.8H1.6Z" fill="#3a2c20"/>
+<path d="M-9 -13.5Q-11.5 0 -10.4 12.5Q0 14.2 10.4 12.5Q11.5 0 9 -13.5Q0 -16.5 -9 -13.5Z"/>
+<path d="M2 -15.2Q7 -15 9 -13.5Q11.5 0 10.4 12.5Q6 13.4 3 13.6Z" fill="#000" opacity=".2" stroke="none"/>
+<path d="M-10.4 12.5Q0 14.2 10.4 12.5" fill="none" stroke="#6b4a2a" stroke-width="2.4"/>
+<path d="M-9.8 -1.6Q0 1 9.8 -1.6" fill="none" stroke="#e8c262" stroke-width="2.2"/>
+<path d="M-2 -14.8L4.6 -.8" stroke="#6b4a2a" stroke-width="1.8"/>
+<path d="M-12 -8Q-16 -13 -14 -22L-11.2 -21Q-13 -14 -9.4 -9.6Z" fill="#5a3a1e"/>
+<path d="M-14.6 -22L-15.6 -26M-13 -22.4L-13.2 -26.6M-11.6 -21.6L-10.6 -25.6" stroke="#f2ead2" stroke-width="1.2"/>
+<path d="M8.5 -12.8Q14.5 -16 13.4 -21.5L10.6 -21.8Q10.6 -17.5 6 -14.5Z"/>
+<path d="M12.6 -23.4Q16.4 -30 15.2 -39" fill="none" stroke="#081e2b" stroke-width="3.6"/><path d="M12.6 -23.4Q16.4 -30 15.2 -39" fill="none" stroke="#e7eef1" stroke-width="2"/>
+<path d="M10 -23.8L15.2 -22.6" stroke="#e8c262" stroke-width="2"/>
+<circle cx="12" cy="-22" r="2.2" fill="url(#skin)" stroke-width="1"/>
+<path d="M-8.8 -12.8Q-12.4 -8 -9.6 -2L-6.8 -3.2Q-8.6 -8 -6 -11Z"/><circle cx="-8.4" cy="-2.4" r="2.2" fill="url(#skin)" stroke-width="1"/>
+<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/><ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
+<path d="M-4.2 -16.4Q-2 -17.6 0 -16.6Q2 -17.6 4.2 -16.4Q4 -13.2 3 -12.4M-4.2 -16.4Q-4 -13.2 -3 -12.4" fill="none" stroke="#2e2016" stroke-width="1.2"/>
+<path d="M-5.6 -22.6Q-4.4 -33 0 -36.4Q4.4 -33 5.6 -22.6Z"/><path d="M1 -35.6Q4.4 -33 5.6 -22.6H2Z" fill="#000" opacity=".2" stroke="none"/>
+<circle cy="-37" r="1.6" fill="#e8c262" stroke-width=".8"/>
+<path d="M-7.6 -24.4Q0 -27 7.6 -24.4V-20.6Q0 -22.8 -7.6 -20.6Z" fill="#7a5532"/>
+<path d="M-6 -23.6V-21.4M-3 -24.4V-22M0 -24.8V-22.4M3 -24.4V-22M6 -23.6V-21.4" stroke="#a37a4e" stroke-width=".8"/>
+</g>
+<g id="mongolCav"><g transform="translate(0 20) scale(.6) translate(-52 -76)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="77" rx="34" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M25 38C16 40 12 50 14 63C18 57 21 50 27 46Z" fill="#3a2a18"/>
+<path d="M24 40C24 34 30 31 38 31L56 31C60 31 63 28 65 24L70 14C71 11 74 9 77 10L79 6L80.5 11C84 13 88 17 89.5 21C90.5 24 88.5 26.5 85 25.5L79 23.5C76 26.5 73 31 71 36C70 42 68 46 65 48.5L67 61L68.5 72L71.5 75H65.5L63 62L60 51.5L57 52L57.5 64L56 75H50.5L52.5 63.5L51 52.5L37 52L36 62L34.5 74H29L30 62L28.5 50C26 48.5 24 46 24 40Z" fill="url(#coatD)"/>
+<path d="M64 27C66 20 70 14 75 11L72.5 18.5C70.5 22.5 68.5 26.5 66.5 30.5Z" fill="#3a2a18" stroke="none"/>
+<circle cx="82" cy="16" r="1.2" fill="#081e2b" stroke="none"/>
+<path d="M41 30H58L57 39H42Z" fill="#7a5532"/>
+<path d="M47 30L49 43L54.5 46.5" fill="none" stroke="#1d262b" stroke-width="3.6"/>
+<path d="M44.5 31L54.5 31L53 13.5L46 13.5Z"/><path d="M44.6 25.4H54.4" stroke="#e8c262" stroke-width="1.8"/>
+<path d="M52 18L60 15" stroke="#081e2b" stroke-width="4.2"/><path d="M52 18L60 15" stroke="#c8936a" stroke-width="2.2"/>
+<path d="M60 2Q67 14 60 28" fill="none" stroke="#081e2b" stroke-width="3.6"/><path d="M60 2Q67 14 60 28" fill="none" stroke="#8a5c33" stroke-width="2"/><path d="M60 2V28" stroke="#efe6cc" stroke-width=".9"/>
+<path d="M54 15L66 15" stroke="#e7eef1" stroke-width="1.2"/><circle cx="49.5" cy="8.5" r="4.3" fill="url(#skin)"/>
+<path d="M45.4 6.8Q46.4 -2 49.5 -5Q52.6 -2 53.6 6.8Z"/><path d="M44 5.6Q49.5 3.4 55 5.6V8.2Q49.5 6.4 44 8.2Z" fill="#7a5532"/>
+</g></g><g id="mongolArt"><g transform="translate(0 20) scale(.56) translate(-48 -66)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="66" rx="42" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M18 64H82M26 64L50 16L74 64" stroke="#081e2b" stroke-width="5"/><path d="M18 64H82M26 64L50 16L74 64" stroke="url(#wood)" stroke-width="3.2"/>
+<path d="M36 46H64" stroke="#081e2b" stroke-width="4.4"/><path d="M36 46H64" stroke="url(#wood)" stroke-width="2.6"/>
+<path d="M30 34L86 4" stroke="#081e2b" stroke-width="5"/><path d="M30 34L86 4" stroke="url(#wood)" stroke-width="3.2"/>
+<path d="M86 4L92 22" stroke="#efe6cc" stroke-width="1.2"/><circle cx="92.4" cy="24" r="3.6" fill="url(#iron)"/>
+<path d="M22 30H40V48H22Z"/><path d="M22 36H40M22 42H40" stroke="#081e2b" stroke-width="1" opacity=".5"/>
+<circle cx="50" cy="16" r="3" fill="url(#brass)"/>
+<g><circle cx="80" cy="61" r="3.6" fill="url(#iron)"/><circle cx="87.6" cy="61" r="3.6" fill="url(#iron)"/></g>
+</g></g>
+<g id="ottoman" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
+<path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
+<ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
+<path d="M-11 15.5Q0 12.8 11 15.5" fill="none" stroke="#9fc0cc" stroke-width=".8" opacity=".7"/>
+<path d="M-6.5 12H-1.8L-1.6 15.8H-8Q-8.3 13.5 -6.5 12ZM1.8 12H6.5Q8.3 13.5 8 15.8H1.6Z" fill="#3a2c20"/>
+<path d="M-9 -13.5Q-11.5 0 -10.4 12.5Q0 14.2 10.4 12.5Q11.5 0 9 -13.5Q0 -16.5 -9 -13.5Z"/>
+<path d="M2 -15.2Q7 -15 9 -13.5Q11.5 0 10.4 12.5Q6 13.4 3 13.6Z" fill="#000" opacity=".2" stroke="none"/>
+<path d="M-9.9 -1.4Q0 1.2 9.9 -1.4" fill="none" stroke="#e8c262" stroke-width="2.6"/>
+<path d="M-1.4 -14V12.6" stroke="#e8c262" stroke-width=".9" opacity=".8"/>
+<path d="M-10.5 12L-13 -30" stroke="#081e2b" stroke-width="4"/><path d="M-10.5 12L-12.2 -14" stroke="#8a5c33" stroke-width="2.4"/><path d="M-12.2 -14L-13 -30" stroke="#3a454b" stroke-width="2"/>
+<path d="M-8.8 -12.8Q-13.5 -7 -11 -2L-8 -3Q-9.5 -7 -6 -11Z"/><circle cx="-11" cy="-2.4" r="2.2" fill="url(#skin)" stroke-width="1"/>
+<path d="M8.5 -12.8Q12 -6.5 9.5 0L6.8 -.4Q8 -6 6 -11Z"/><circle cx="8.4" cy="0" r="2.2" fill="url(#skin)" stroke-width="1"/>
+<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/><ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
+<path d="M-4.6 -16.4Q-2 -15.4 0 -16.8Q2 -15.4 4.6 -16.4Q3 -14.2 0 -15.4Q-3 -14.2 -4.6 -16.4Z" fill="#2e2016" stroke-width=".8"/>
+<path d="M4.6 -33.6Q12.6 -30 11 -17.6Q8.6 -23.6 4.8 -25.2Z" fill="#e9e0c6"/>
+<path d="M-5.8 -22.2L-6.8 -36.4Q0 -38.6 6.8 -36.4L5.8 -22.2Z" fill="#f4eedc"/><path d="M2 -37.6Q5 -37.4 6.8 -36.4L5.8 -22.2H2.4Z" fill="#000" opacity=".2" stroke="none"/>
+<path d="M-6.6 -23.6Q0 -25.8 6.6 -23.6V-20.8Q0 -23 -6.6 -20.8Z"/>
+<path d="M-1.2 -24.6L0 -33L1.2 -24.6Z" fill="#e8c262" stroke-width=".8"/>
+</g>
+<g id="ottomanCav"><g transform="translate(0 20) scale(.6) translate(-52 -76)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="77" rx="34" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M25 38C16 40 12 50 14 63C18 57 21 50 27 46Z" fill="#111"/>
+<path d="M24 40C24 34 30 31 38 31L56 31C60 31 63 28 65 24L70 14C71 11 74 9 77 10L79 6L80.5 11C84 13 88 17 89.5 21C90.5 24 88.5 26.5 85 25.5L79 23.5C76 26.5 73 31 71 36C70 42 68 46 65 48.5L67 61L68.5 72L71.5 75H65.5L63 62L60 51.5L57 52L57.5 64L56 75H50.5L52.5 63.5L51 52.5L37 52L36 62L34.5 74H29L30 62L28.5 50C26 48.5 24 46 24 40Z" fill="url(#coatB)"/>
+<path d="M64 27C66 20 70 14 75 11L72.5 18.5C70.5 22.5 68.5 26.5 66.5 30.5Z" fill="#111" stroke="none"/>
+<circle cx="82" cy="16" r="1.2" fill="#081e2b" stroke="none"/>
+<path d="M40 30H59L58 41Q49.5 44 41 41Z"/><path d="M40.8 39.4Q49.5 42.2 58.2 39.4" fill="none" stroke="#e8c262" stroke-width="1.6"/>
+<path d="M47 30L49 43L54.5 46.5" fill="none" stroke="#1d262b" stroke-width="3.6"/>
+<path d="M44.5 31L54.5 31L53 13.5L46 13.5Z"/><path d="M44.6 23H54.4" stroke="#e8c262" stroke-width="2"/><path d="M52 17.5L58.5 9.5" stroke="#081e2b" stroke-width="4.2"/><path d="M52 17.5L58.5 9.5" stroke="#c8936a" stroke-width="2.2"/><path d="M50 26L72 -8" stroke="#081e2b" stroke-width="3.4"/><path d="M50 26L72 -8" stroke="#8a5c33" stroke-width="1.8"/><path d="M72 -8L75.5 -14.5L70 -10Z" fill="#dfe8ec" stroke-width="1"/><path d="M67.5 0L74 3L68.4 -1.6Z" stroke-width="1"/><circle cx="49.5" cy="8.5" r="4.3" fill="url(#skin)"/>
+<path d="M46.4 10.6Q48 9.6 49.5 10.6Q51 9.6 52.6 10.6" fill="none" stroke="#2e2016" stroke-width="1.2"/>
+<path d="M44.6 6Q43.6 -.6 49.5 -1.2Q55.4 -.6 54.4 6Q49.5 4.4 44.6 6Z" fill="#f4eedc"/>
+<path d="M47.4 -.8Q49.5 -7 51.6 -.8Z"/>
+</g></g><g id="ottomanArt"><g transform="translate(0 20) scale(.56) translate(-48 -66)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="66" rx="42" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M24 56V18" stroke="#081e2b" stroke-width="2.6"/><path d="M24 18L42 23L24 29Z"/>
+<path d="M46 50L9 62Q6 66 12 66L52 57Z" fill="url(#wood)"/>
+<g transform="rotate(-16 46 46)"><path d="M22 39Q13 39 13 46Q13 53 22 53L80 50.5Q83 50 83 46Q83 42 80 41.5Z" fill="url(#brass)"/>
+<path d="M33 39.8V52.3M59 40.8V51.3" stroke="#8a6420" stroke-width="2.6"/><rect x="79" y="39.5" width="7" height="13" rx="2" fill="url(#brass)"/>
+<circle cx="11" cy="46" r="3.6" fill="url(#brass)"/><path d="M24 42.3L78 43.6" stroke="#fffbe0" stroke-width="1.6" opacity=".75"/></g>
+<circle cx="48" cy="52" r="15.5" fill="none" stroke="#081e2b" stroke-width="5.4"/><circle cx="48" cy="52" r="15.5" fill="none" stroke="url(#wood)" stroke-width="3.4"/><path d="M48 52L61.0 52.0M48 52L57.2 61.2M48 52L48.0 65.0M48 52L38.8 61.2M48 52L35.0 52.0M48 52L38.8 42.8M48 52L48.0 39.0M48 52L57.2 42.8" stroke="#6b4423" stroke-width="2.2"/><circle cx="48" cy="52" r="3.6" fill="url(#brass)"/>
+<g><circle cx="78" cy="62" r="4.2" fill="url(#iron)"/><circle cx="87" cy="62" r="4.2" fill="url(#iron)"/><circle cx="82.5" cy="55.5" r="4.2" fill="url(#iron)"/></g>
+</g></g>
+<g id="viking" stroke="#081e2b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cy="19.5" rx="17" ry="4.5" fill="#000" opacity=".35" stroke="none"/>
+<path d="M-15 15.5V18Q0 23.5 15 18V15.5Z" fill="url(#plinth)"/>
+<ellipse cy="15.5" rx="15" ry="4" fill="#3e5864"/>
+<path d="M-11 15.5Q0 12.8 11 15.5" fill="none" stroke="#9fc0cc" stroke-width=".8" opacity=".7"/>
+<path d="M-8.5 11.5H-2.5L-2 15.8H-10Q-10.5 13 -8.5 11.5ZM2.5 11.5H8.5Q10.5 13 10 15.8H2Z" fill="#1d262b"/>
+<path d="M-8 -1L-8.8 12.5H-2.6L0 3.5L2.6 12.5H8.8L8 -1Z" fill="#3a3f44"/>
+<path d="M-9 -13.5Q-11 -4 -10 5Q0 7.4 10 5Q11 -4 9 -13.5Q0 -16.5 -9 -13.5Z"/><path d="M2 -15.2Q7 -15 9 -13.5Q11 -4 10 5Q6 6.2 3 6.4Z" fill="#000" opacity=".2" stroke="none"/>
+<rect x="-10" y="-1.8" width="20" height="3" rx=".8" fill="#4a3424"/>
+<path d="M8.5 -12.8Q14.5 -16 13.4 -21.5L10.6 -21.8Q10.6 -17.5 6 -14.5Z"/>
+<path d="M12 -22L15.6 -37" stroke="#081e2b" stroke-width="3.4"/><path d="M12 -22L15.6 -37" stroke="#8a5c33" stroke-width="1.9"/>
+<path d="M14.6 -34.6Q20.6 -36.4 21.4 -30.4Q18.4 -31.4 14 -30.8Z" fill="#c9d3d8"/>
+<circle cx="12" cy="-22" r="2.2" fill="url(#skin)" stroke-width="1"/>
+<circle cx="-6.5" cy="-3" r="9"/><path d="M-6.5 -12A9 9 0 0 1 -6.5 6Z" fill="#000" opacity=".2" stroke="none"/>
+<path d="M-6.5 -12V6M-15.5 -3H2.5M-12.9 -9.4L-.1 3.4M-12.9 3.4L-.1 -9.4" stroke="#081e2b" stroke-width=".7" opacity=".45"/>
+<circle cx="-6.5" cy="-3" r="9" fill="none" stroke="#8a6420" stroke-width="1.2"/>
+<circle cx="-6.5" cy="-3" r="2.6" fill="#c9d3d8" stroke-width=".9"/>
+<path d="M-2.6 -16.2H2.6V-13.6Q0 -12.5 -2.6 -13.6Z" fill="#c8936a"/><ellipse cy="-19.4" rx="5.2" ry="5.6" fill="url(#skin)"/>
+<path d="M-5 -18.6Q-5.6 -10.6 0 -9.4Q5.6 -10.6 5 -18.6Q0 -15 -5 -18.6Z" fill="#d4a24c"/>
+<path d="M-6.6 -20.6Q-6.4 -30.5 0 -32.6Q6.4 -30.5 6.6 -20.6Z" fill="#9aa8b0"/><path d="M1.5 -32Q6.4 -30 6.6 -20.6H2Z" fill="#000" opacity=".2" stroke="none"/>
+<path d="M-7 -22.6H7V-20.2H-7Z" fill="#6f7d85"/><path d="M0 -21V-16.4" stroke="#6f7d85" stroke-width="1.8"/>
+<path d="M0 -32.6V-22.6" stroke="#6f7d85" stroke-width="1.1"/>
+</g>
+<g id="vikingCav"><g transform="translate(0 20) scale(.6) translate(-52 -76)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="77" rx="34" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M25 38C16 40 12 50 14 63C18 57 21 50 27 46Z" fill="#5a3a1e"/>
+<path d="M24 40C24 34 30 31 38 31L56 31C60 31 63 28 65 24L70 14C71 11 74 9 77 10L79 6L80.5 11C84 13 88 17 89.5 21C90.5 24 88.5 26.5 85 25.5L79 23.5C76 26.5 73 31 71 36C70 42 68 46 65 48.5L67 61L68.5 72L71.5 75H65.5L63 62L60 51.5L57 52L57.5 64L56 75H50.5L52.5 63.5L51 52.5L37 52L36 62L34.5 74H29L30 62L28.5 50C26 48.5 24 46 24 40Z" fill="url(#coat)"/>
+<path d="M64 27C66 20 70 14 75 11L72.5 18.5C70.5 22.5 68.5 26.5 66.5 30.5Z" fill="#5a3a1e" stroke="none"/>
+<circle cx="82" cy="16" r="1.2" fill="#081e2b" stroke="none"/>
+<path d="M41 30H58L57 39H42Z" fill="#5a4630"/><circle cx="40" cy="33" r="7.2"/><circle cx="40" cy="33" r="2.2" fill="#c9d3d8"/>
+<path d="M47 30L49 43L54.5 46.5" fill="none" stroke="#1d262b" stroke-width="3.6"/>
+<path d="M44.5 31L54.5 31L53 13.5L46 13.5Z"/><rect x="44.6" y="24.6" width="9.8" height="2.2" fill="#4a3424" stroke-width="1"/>
+<path d="M52 17.5L58 11" stroke="#081e2b" stroke-width="4.2"/><path d="M52 17.5L58 11" stroke="#c8936a" stroke-width="2.2"/>
+<path d="M56 14L64 -4" stroke="#081e2b" stroke-width="3.2"/><path d="M56 14L64 -4" stroke="#8a5c33" stroke-width="1.7"/>
+<path d="M62.6 -1.6Q70 -2 70.4 5Q67 3.4 61.2 1.6Z" fill="#c9d3d8"/><circle cx="49.5" cy="8.5" r="4.3" fill="url(#skin)"/>
+<path d="M46 9.6Q46 15.8 49.5 16.2Q53 15.8 53 9.6Q49.5 12 46 9.6Z" fill="#d4a24c"/>
+<path d="M45 7Q45 -1 49.5 -2.6Q54 -1 54 7Z" fill="#9aa8b0"/><path d="M49.5 5.4V9.6" stroke="#6f7d85" stroke-width="1.6"/>
+</g></g><g id="vikingArt"><g transform="translate(0 20) scale(.56) translate(-48 -66)" stroke="#081e2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="66" rx="42" ry="4" fill="#000" opacity=".35" stroke="none"/>
+<path d="M52 50V4" stroke="#081e2b" stroke-width="3.4"/><path d="M52 50V4" stroke="#8a5c33" stroke-width="2"/>
+<path d="M34 10H70L68 40H36Z" fill="#f4eedc"/><path d="M40 10L38.6 40M46 10L45.4 40M52 10V40M58 10L58.6 40M64 10L65.4 40" stroke="#081e2b" stroke-width=".8" opacity=".25"/>
+<path d="M40 10L38.6 40H45.4L46 10ZM52 10V40H58.6L58 10ZM64 10L65.4 40H68L70 10Z"/>
+<path d="M30 8H74" stroke="#081e2b" stroke-width="2.6"/><path d="M30 8H74" stroke="#8a5c33" stroke-width="1.4"/>
+<path d="M8 44Q20 62 50 62Q80 62 92 44L84 48Q50 52 16 48Z" fill="url(#wood)"/>
+<path d="M14 47Q50 55 86 47" fill="none" stroke="#5a3a1e" stroke-width="1.2"/>
+<path d="M92 44Q98 34 94 26Q100 22 103 27Q100 30 98 32Q99 40 92 46Z" fill="url(#wood)"/><circle cx="99.6" cy="26.2" r="1" fill="#081e2b" stroke="none"/>
+<path d="M8 44Q2 36 6 30Q9 34 10 40Z" fill="url(#wood)"/>
+<g><circle cx="24" cy="49" r="5"/><circle cx="36" cy="51" r="5"/><circle cx="48" cy="51.6" r="5"/><circle cx="60" cy="51.6" r="5"/><circle cx="72" cy="50.6" r="5"/></g>
+<g fill="#e8c262" stroke="none"><circle cx="24" cy="49" r="1.4"/><circle cx="36" cy="51" r="1.4"/><circle cx="48" cy="51.6" r="1.4"/><circle cx="60" cy="51.6" r="1.4"/><circle cx="72" cy="50.6" r="1.4"/></g>
+</g></g>
 <g id="standard" stroke="#081e2b" stroke-linejoin="round">
 <path d="M0 0V22" stroke-width="1.6" stroke-linecap="round"/><circle r="1.4" fill="#e8c262" stroke-width=".8"/>
 <path d="M.6 1.2Q5 -.2 9 1.6T16.5 1.8V9.4Q12.5 7.6 9 9.2T.6 9Z" stroke-width="1.1"/>
@@ -2362,9 +2404,11 @@ ${CARD_DEFS}
 <pattern id="grid" width="58" height="68" x="10" y="20" patternUnits="userSpaceOnUse"><path d="M58 0H0V68" fill="none" stroke="#a9d8e6" opacity=".16"/></pattern>
 ${MAP_FIGS}
 </defs>`;
-const FIGURE = ['infantry', 'guard', 'militia'];   // set per game by applyLooks(); the neutral hooded archer never changes
+const FIGURE = ['achaemenid', 'roman', 'militia'];   // set per game by applyLooks(); the neutral hooded archer never changes
 // 1–4 soldiers: one rifleman · 5–7: two · 8–10: a horseman · 11 or more: a cannon
-const TIERS = { 1:{ pos:[[-4,-6]], bx:3 }, 2:{ pos:[[-10,-7],[-1,-6]], bx:6 }, 3:{ fig:'cavalry', pos:[[-4,-6]], bx:10 }, 4:{ fig:'cannon', pos:[[-4,-5]], bx:11 } };
+const TIERS = { 1:{ pos:[[-4,-6]], bx:3 }, 2:{ pos:[[-10,-7],[-1,-6]], bx:6 }, 3:{ fig:'Cav', pos:[[-4,-6]], bx:10 }, 4:{ fig:'Art', pos:[[-4,-5]], bx:11 } };
+// the neutral army keeps the plain horseman and cannon; each nation has its own
+const unitFig = (p, f) => !f ? FIGURE[p] : p === 2 ? (f === 'Cav' ? 'cavalry' : 'cannon') : FIGURE[p] + f;
 
 function buildMap() {
   const svg = $('map');
@@ -2427,7 +2471,7 @@ function renderMap() {
     const tier = n > 10 ? 4 : n > 7 ? 3 : n >= 5 ? 2 : 1, T = TIERS[tier], w = n > 9 ? 20 : 14;
     const key = tier + '|' + p + '|' + n;
     if (e.key !== key) {
-      e.troops.innerHTML = T.pos.map(([x,y]) => `<use href="#${T.fig || FIGURE[p]}" transform="translate(${x} ${y}) scale(.5)" fill="url(#uniform${p})"/>`).join('');
+      e.troops.innerHTML = T.pos.map(([x,y]) => `<use href="#${unitFig(p, T.fig)}" transform="translate(${x} ${y}) scale(.5)" fill="url(#uniform${p})"/>`).join('');
       e.rect.setAttribute('x', T.bx); e.rect.setAttribute('width', w); e.rect.setAttribute('fill', COLORS[p]);
       e.num.setAttribute('x', T.bx + w/2); e.num.textContent = fa(n);
       e.key = key;
@@ -2713,8 +2757,8 @@ function renderTerrList() {
 function renderMobile(c) {
   const p = S.over ? S.winner : S.cur;
   const sides = hasNeutral() ? [0,1,2] : [0,1];
-  $('mWho').innerHTML = `<div class="l1"><b style="color:${COLORS[p]}">${pname(p)}</b> <span class="muted">· ${c.title}${S.phase!=='setup'&&!S.over?' · نوبت '+fa(S.turn):''}</span></div>
-    <small>${sides.map(i => `<span style="color:${COLORS[i]}">● ${fa(territoriesOf(i).length)}</span>`).join(' &nbsp;')} <span class="muted">سرزمین</span></small>`;
+  $('mWho').innerHTML = `<div class="l1"><b style="color:${COLORS[p]}">${pname(p)}</b></div>
+    <small><span class="gold">${c.title}${S.phase!=='setup'&&!S.over?' · نوبت '+fa(S.turn):''}</span> · ${sides.map(i => `<span style="color:${COLORS[i]}">● ${fa(territoriesOf(i).length)}</span>`).join(' &nbsp;')} <span class="muted">سرزمین</span></small>`;
   const hand = S.players[S.cur].cards;
   $('mCardN').textContent = fa(hand.length); $('mCardN').hidden = !hand.length;
   $('mCards').classList.toggle('alert', S.phase === 'reinforce' && hasAnySet(hand));
@@ -2815,10 +2859,13 @@ function setPick(i, key, v) {
   renderPickers();
 }
 function renderPickers() {
+  const bl = freeLook(pick[0], DEFAULT_LOOKS[1]);
+  $('dotBot').style.color = PALETTE[bl.c].c; $('botNation').textContent = '· ' + SOLDIERS[bl.s].n + '، ' + PALETTE[bl.c].n;
   [0, 1].forEach(i => {
     const t = takenFor(i), me = pick[i], col = PALETTE[me.c];
     document.querySelectorAll(`#pickU${i} stop`).forEach((st, k) => st.setAttribute('stop-color', k === 0 ? '#f9ffff' : k === 3 ? col.f : col.c));
-    $('dot' + i).style.color = col.c;
+    $('pc' + i).style.setProperty('--color', col.c);
+    if (i === 0) setupDlg.style.setProperty('--color', col.c);
     const sw = PALETTE.map((p, k) => {
       const taken = t && t.c === k;
       return `<button type="button" class="sw ${k === me.c ? 'on' : ''}" style="--c:${p.c}" ${taken ? 'disabled' : ''} onclick="setPick(${i},'c',${k})" title="${p.n}${taken ? ' (گرفته شده)' : ''}" aria-label="رنگ ${p.n}${taken ? '، گرفته شده' : ''}" aria-pressed="${k === me.c}"></button>`;
@@ -2877,7 +2924,7 @@ function startFromSetup() {
 /* ===================== ZOOM & PAN ===================== */
 let ZOOM = 1, baseW = 0, lastVW = innerWidth;
 const ZMAX = 4;
-const mobileMode = () => matchMedia('(max-width:650px), (max-height:520px) and (max-width:1100px)').matches;
+const mobileMode = () => matchMedia('(max-width:650px), (max-height:520px) and (max-width:1100px), (orientation:portrait) and (max-width:1100px)').matches;
 function mapBaseWidth() {   // the map's width at zoom 1, as the stylesheet sets it
   const svg = $('map'), w = svg.style.width, m = svg.style.minWidth;
   svg.style.width = svg.style.minWidth = '';
@@ -3273,15 +3320,16 @@ function paintTerrain() {
 
 /* ----- weather: plain HTML layers animated only with transform and opacity (handled by the graphics card) ----- */
 const AMBIENT_CLOUDS = MAPDEF.clouds || [[-150,12,1.2],[-38,32,1],[-20,-15,.9],[70,-28,1.2],[160,-22,1],[-112,-32,1],[2,-42,1.1],[95,-42,.9],[-168,38,.8],[140,24,.9]];
+const LITE = (() => { try { return mobileMode() || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4; } catch { return false; } })();   // phones and slower machines get lighter weather
 function buildWeather() {
   const pct = ll => { const [x, y] = P(ll); return `left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%`; };
   const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
   let h = AMBIENT_CLOUDS.map(([lon, lat, s]) => `<div class="wx-haze" style="${pct([lon, lat])};--s:${s};animation-delay:-${rnd(0, 40)}s"></div>`).join('');
   DECOR.forEach(([k, lon, lat, s]) => {
-    if (k === 'snow') h += `<div class="wx-snow" style="${pct([lon, lat])};--s:${s}">${Array.from({ length: 9 }, () =>
+    if (k === 'snow') h += `<div class="wx-snow" style="${pct([lon, lat])};--s:${s}">${Array.from({ length: LITE ? 5 : 9 }, () =>
       `<i style="left:${rnd(0, 92)}%;animation-delay:-${rnd(0, 4)}s;animation-duration:${rnd(3.2, 4.6)}s"></i>`).join('')}</div>`;
     if (k === 'rain') h += `<div class="wx-storm" style="${pct([lon, lat])};--s:${s}"><div class="wx-rain"><i></i></div><div class="wx-cloud"></div></div>`;
-    if (k === 'wind') h += `<div class="wx-wind" style="${pct([lon, lat])};--s:${s}">${[0, 1, 2, 3].map(n =>
+    if (k === 'wind') h += `<div class="wx-wind" style="${pct([lon, lat])};--s:${s}">${(LITE ? [0, 2] : [0, 1, 2, 3]).map(n =>
       `<i style="top:${n * 26}%;left:${rnd(0, 30)}%;animation-delay:-${rnd(0, 3)}s"></i>`).join('')}</div>`;
   });
   $('wx').innerHTML = h;
