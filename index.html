@@ -159,7 +159,7 @@ small,.muted{color:var(--muted)}
 .seaWrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0;contain:layout style}
 .sea.moving #stage{will-change:transform}
-.sea.moving #wx *,.sea.moving .arrow{animation-play-state:paused!important}
+.sea.moving .arrow{animation-play-state:paused!important}
 .sea.wheel-zoom #stage{transition:transform .1s cubic-bezier(.18,.82,.32,1)}
 .sea.anim #stage{transition:transform .26s cubic-bezier(.22,.82,.32,1)}
 #stage>#terrain,#stage>#map,#stage>#wx{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -574,14 +574,12 @@ dialog h3{font-size:17px;color:var(--gold);margin:16px 0 6px;font-weight:800}
 #outcome{margin-top:16px;color:#ffda8b;font-size:17px;font-weight:bold;min-height:1.8em}
 @media(prefers-reduced-motion:reduce){.drop,.cube{animation:none}}
 /* ---------- responsive ---------- */
-@media(min-width:961px) and (min-height:521px){   /* laptop and desktop: full viewport fit with zero outer page scroll */
-  html,body{height:100%;overflow:hidden}
-  main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 1.4vw 10px}
-  header{min-height:54px;margin-bottom:10px;flex:none}
-  .layout{flex:1;min-height:0;align-items:stretch}
-  .board{height:100%;min-height:0}
+@media(min-width:961px) and (min-height:521px) and (orientation:landscape), (min-width:1101px) and (min-height:521px){   /* laptop and desktop: sticky viewport-height map, normal page scroll */
+  .layout{align-items:start}
+  .board{position:sticky;top:12px;height:calc(100vh - 85px);height:calc(100dvh - 85px);min-height:0}
   .sea{min-height:0}
-  .side{height:100%;min-height:0;overflow-y:auto;scrollbar-width:thin;padding-inline-end:2px}
+  .side>*{flex-shrink:0}
+  .side .log{flex:0 0 auto}
 }
 @media(max-width:1150px){.layout{grid-template-columns:minmax(0,1fr) 280px}.command,.log,.cards{padding:14px}.team small{font-size:12px}}
 @media(max-width:960px){
